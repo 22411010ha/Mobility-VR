@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>モビリティ共存都市 Ver.20.5 Sidewalk Avoidance</title></head><body>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>モビリティ共存都市 Ver.21.3 LiDAR Point Cloud Edition</title></head><body>
 <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#bce2f7} a-scene{width:100%;height:100%} #hud,#panel{position:fixed;z-index:10;color:white;background:#122631ed;border:1px solid #ffffff30;border-radius:12px;padding:12px;box-sizing:border-box;font-size:13px} #hud{top:12px;left:12px;width:244px} #panel{top:12px;right:12px;width:300px;max-height:calc(100vh - 85px);overflow:auto} summary{cursor:pointer;font-weight:bold} #map{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0} button,select{background:#31515f;color:white;border:1px solid #66828e;border-radius:5px;padding:6px;font:inherit;cursor:pointer} #panel button,#panel select,#panel label{max-width:100%} #panel select{width:100%;margin-top:4px} #drive14{display:block;width:100%;margin-top:8px} #map button{font-size:10px;padding:5px 0;white-space:nowrap} #map button.active{background:#137b80;border-color:#a1f5e9} .buttons{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0} #panel .buttons{flex-direction:column} .speed{display:grid;grid-template-columns:1fr auto;margin:7px 0;font-size:12px} .speed input{grid-column:1/-1;width:100%;accent-color:#54d4c6;margin:0} output{color:#a1f5e9} #info{font-size:12px;line-height:1.6} #status{font-size:11px;white-space:pre-line;color:#bee4e6;margin-top:6px} #error{display:none;position:fixed;inset:40% 15% auto;background:#fff;color:#a00;padding:20px;z-index:20} @media(max-width:650px){#hud{width:180px;font-size:11px;padding:8px}#panel{width:200px;padding:8px;font-size:11px}.speed{font-size:10px}} 
@@ -57,9 +57,9 @@ body.clean #menu-open12{display:none}body.menu-open12 #hud,body.menu-open12 #hid
 #bike-bars16 .stem16{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:16px;height:48px;border-radius:10px;background:linear-gradient(180deg,rgba(66,74,80,.98),rgba(23,27,31,.98))}
 #bike-bars16 .grip16{position:absolute;bottom:50px;width:100px;height:18px;border-radius:12px;background:linear-gradient(180deg,rgba(38,44,48,.98),rgba(18,21,25,.98))}
 #bike-bars16 .grip16.left{left:0;transform:rotate(16deg)}#bike-bars16 .grip16.right{right:0;transform:rotate(-16deg)}
-body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!important}
+body.menu-open12 #cockpit-ui16{display:none!important}
 #cockpit-ui16{z-index:8}
-body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!important}
+body.menu-open12 #cockpit-ui16{display:none!important}
 #cockpit-ui16{z-index:8}.mirror16{top:12px}.mirror16.side16{top:auto;bottom:205px}#dash-wheel16{z-index:2}#dash-readout16{z-index:3}.mirror-body16{font-size:12px}
 
 #density20,#performance20{margin:9px 0;padding:8px;border:1px solid #ffffff30;border-radius:6px}#density20 .density-presets20{display:flex;flex-direction:row;gap:4px}#density20 .density-presets20 button{flex:1;min-width:0;padding:6px 3px}#density20 small,#perf-detail20{line-height:1.6;display:block;white-space:normal}#density20 input[type=range]{max-width:100%;box-sizing:border-box}
@@ -68,8 +68,13 @@ body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!impor
 #risk-ui22{margin:9px 0;padding:8px;background:#0b1e27;border:1px solid #52717c;border-radius:6px;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
 #risk-ui22 strong{font-size:12px}#risk-ui22 .risk-label22{margin-top:5px;color:#bfd0d2}#risk-ui22 small{font-size:10px;color:#bacbd1;display:block}#risk-ui22 details{margin-top:4px}
 #risk-ui22 [data-level="0"],#risk-summary22[data-level="0"]{color:#b7e8c6}#risk-ui22 [data-level="1"],#risk-summary22[data-level="1"]{color:#f7e39a}#risk-ui22 [data-level="2"],#risk-summary22[data-level="2"]{color:#ffc58d}#risk-ui22 [data-level="3"],#risk-ui22 [data-level="4"],#risk-summary22[data-level="3"],#risk-summary22[data-level="4"]{color:#ffaaa4;font-weight:700}
+
+#fullscreen28,#immersive28{position:fixed;right:12px;bottom:12px;z-index:13;min-height:36px;background:#142a36e8;color:white;border:1px solid #8ca4ae;border-radius:6px;padding:7px 12px}#immersive28{right:136px}#immersive28[hidden],#lidar-layer28[hidden]{display:none!important}body.menu-open12 #fullscreen28,body.menu-open12 #immersive28{visibility:hidden} .a-enter-vr,.a-enter-ar,.a-enter-vr-button,.a-enter-ar-button{display:none!important}
+#lidar-layer28{position:fixed;inset:0;z-index:7;pointer-events:none;background:#050b12}#lidar-canvas28{width:100%;height:100%;display:block}#lidar-title28{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#07151ee6;border:1px solid #44717c;padding:8px 15px;border-radius:7px;font:12px system-ui;color:#d8f6fd;text-align:center;white-space:normal;max-width:55%}body.lidar-view28 #cockpit-ui16{visibility:hidden}body.lidar-view28 #crosshair13{display:none}#lidar-view28{width:100%;margin:5px 0}#speed-cap28{padding:8px;border:1px solid #ffffff30;border-radius:6px;margin:8px 0}#speed-cap28 small{display:block;line-height:1.5;color:#c3d9df}#speed-cap28 input{max-width:100%}
+
+#lidar-gl29,#lidar-canvas28{position:absolute;inset:0;width:100%;height:100%;display:block}#lidar-canvas28{background:transparent}#lidar-title28{z-index:2}#lidar-settings29{margin:6px 0 10px;border:1px solid #ffffff30;border-radius:6px;padding:7px}#lidar-settings29 label{display:block;margin:6px 0}#lidar-stats29{font-size:11px;line-height:1.5;margin:5px 0;color:#bce8ed}.lidar-legend29{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;margin-top:6px}.lidar-legend29 span::before{content:'';display:inline-block;width:8px;height:8px;border:1px solid var(--c);margin-right:4px;background:var(--c)}
 </style>
-<details id="hud" open><summary>モビリティ共存都市 20.5<span id="risk-summary22" data-level="-1">事故リスク —</span></summary><section id="risk-ui22"><strong>事故リスク（簡易予測）</strong><div class="risk-label22">ヒューマノイドのリスク</div><div id="risk-human22" data-level="-1">計算中</div><div class="risk-label22" id="risk-own-label22">体験視点のリスク</div><div id="risk-own22" data-level="-1">計算中</div><small id="risk-state22">約0.3秒ごとに更新</small><details><summary>判定基準</summary><small>高：1.5秒以内の接触予測、中：3秒以内、注意：間隔0.5m以下、接触判定：簡易判定範囲が重複。現在の速度・進行方向・車体サイズから推定。対象は周辺の移動主体、駐車車両、コーン。建物・信号違反・天候などは未評価。事故発生確率や実測データではありません。</small></details></section><small>物理：Java版基準 / 歩行4.317・走行5.612m/s / ジャンプ1.2522m</small><div id="map"></div><div id="info">読み込み中…</div><div class="buttons"><button id="aerial">鳥瞰視点</button><button id="street">歩行者視点</button></div><label>体験視点<select id="view-mode"><option value="walk">歩行者（1.6m）</option><option value="child">子ども（1.05m）</option><option value="chair">車椅子（1.2m）</option><option value="bus">自動運転バス乗客（追従視点）</option><option value="bike">自転車（追従視点）</option><option value="road">キックボード（追従視点）</option><option value="human">ヒューマノイド（追従視点）</option></select></label><div id="view-note"></div><div class="buttons"><button id="perspective-toggle" type="button">F5 / V：一人称</button></div><div class="buttons"><button id="demo13" type="button">体験施設へ移動</button><button id="shot13" type="button">撮影</button></div><small id="new-keys13"></small><div id="perspective-note" style="font-size:11px;color:#bce6e3" aria-live="polite">一人称視点</div><small>WASD / 矢印：移動・画面クリック：視点（ドラッグも可）<br>Space：ジャンプ / Shift：ダッシュ / C：しゃがむ<br>F5 / V：一人称・三人称（背後・正面）<br>M：鳥瞰 / H：UI / L：LiDAR / P：停止・再生<br>R：現在地区の開始位置 / 1～0：地区移動<br>T：時間帯 / Y：天候<br>鳥瞰時 Space：上昇 / C：下降<br>設定操作後はワールドをクリックしてください。</small><details id="human-ui" open><summary>ヒューマノイド研究</summary>
+<details id="hud" open><summary>モビリティ共存都市 21.3<span id="risk-summary22" data-level="-1">事故リスク —</span></summary><section id="risk-ui22"><strong>事故リスク（簡易予測）</strong><div class="risk-label22">ヒューマノイドのリスク</div><div id="risk-human22" data-level="-1">計算中</div><div class="risk-label22" id="risk-own-label22">体験視点のリスク</div><div id="risk-own22" data-level="-1">計算中</div><small id="risk-state22">約0.3秒ごとに更新</small><details><summary>判定基準</summary><small>高：1.5秒以内の接触予測、中：3秒以内、注意：間隔0.5m以下、接触判定：簡易判定範囲が重複。現在の速度・進行方向・車体サイズから推定。対象は周辺の移動主体、駐車車両、コーン。建物・信号違反・天候などは未評価。事故発生確率や実測データではありません。</small></details></section><small>物理：Java版基準 / 歩行4.317・走行5.612m/s / ジャンプ1.2522m</small><div id="map"></div><div id="info">読み込み中…</div><div class="buttons"><button id="aerial">鳥瞰視点</button><button id="street">歩行者視点</button></div><label>体験視点<select id="view-mode"><option value="walk">歩行者（1.6m）</option><option value="child">子ども（1.05m）</option><option value="chair">車椅子（1.2m）</option><option value="bus">自動運転バス乗客（追従視点）</option><option value="bike">自転車（追従視点）</option><option value="road">キックボード（追従視点）</option><option value="human">ヒューマノイド（追従視点）</option></select></label><div id="view-note"></div><div class="buttons"><button id="perspective-toggle" type="button">F5 / V：一人称</button></div><div class="buttons"><button id="demo13" type="button">体験施設へ移動</button><button id="shot13" type="button">撮影</button></div><small id="new-keys13"></small><div id="perspective-note" style="font-size:11px;color:#bce6e3" aria-live="polite">一人称視点</div><small>WASD / 矢印：移動・画面クリック：視点（ドラッグも可）<br>Space：ジャンプ / Shift：ダッシュ / C：しゃがむ<br>F5 / V：一人称・三人称（背後・正面）<br>M：鳥瞰 / H：UI / L：LiDAR範囲 / K：バスLiDAR視点 / P：停止・再生<br>R：現在地区の開始位置 / 1～0：地区移動<br>T：時間帯 / Y：天候<br>鳥瞰時 Space：上昇 / C：下降<br>設定操作後はワールドをクリックしてください。</small><details id="human-ui" open><summary>ヒューマノイド研究</summary>
 <label class="field">形態・移動方式<select id="human-form"></select></label>
 <label class="field">利用目的<select id="human-role"></select></label>
 <label class="field">走行空間・速度範囲<select id="human-band"></select></label>
@@ -85,7 +90,7 @@ body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!impor
 <label>時間帯<select id="time-mode"><option value="day">昼</option><option value="dawn">朝</option><option value="dusk">夕方</option><option value="night">夜</option></select></label>
 <label>天候<select id="weather-mode"><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option><option value="snow">雪</option><option value="fog">霧</option></select></label>
 <label>描画品質<select id="quality-mode"><option value="medium">標準</option><option value="high" selected>高（反射・近距離の影）</option><option value="low">軽量</option></select></label>
-<input type="checkbox" id="sound-toggle" hidden><div id="audio-note" hidden></div><div id="perf"></div><details open id="performance20"><summary>FPS・描画最適化</summary><label><input id="auto-fps20" type="checkbox"> FPS優先の自動画質調整（任意）</label><label>目標FPS<select id="target-fps20"><option value="30">30</option><option value="60" selected>60</option><option value="120">120</option></select></label><small id="perf-detail20">初期化中</small><small style="display:block">初期設定はVer.19と同等の内部解像度・影の更新（画質優先）。自動調整をONにした時だけ内部解像度を75～100%に調整します。目標FPSは保証値ではありません。ミラーの表示サイズ・画角は維持します。</small></details><details><summary>高精細GLBモデル差し替え</summary><small>自分で入手した単体GLBを選択。車両の長さ・進行方向を合わせます。元モデルに戻せます。</small><label>車種<select id="asset-type"><option value="car">一般車</option><option value="bus">自動運転バス</option><option value="tram">路面電車</option><option value="robot">配送ロボット</option></select></label><label>車体前方<select id="asset-angle"><option value="0">-Z</option><option value="180">+Z</option><option value="-90">-X</option><option value="90">+X</option></select></label><input type="file" id="asset-file" accept=".glb" style="max-width:100%"><div class="buttons"><button id="asset-load">適用</button><button id="asset-clear">元に戻す</button></div><small id="asset-status"></small></details><small>環境条件は研究用の演出です。</small></details><details open><summary>交通ネットワーク</summary><div id="net14">地区間の走行</div><div id="density20"><label class="speed">車両系の交通量 <output id="traffic-road-value20">100%</output><input id="traffic-road20" type="range" min="0" max="500" step="5" value="100"></label><label class="speed">歩道の混在度 <output id="traffic-walk-value20">100%</output><input id="traffic-walk20" type="range" min="0" max="500" step="5" value="100"></label><div class="buttons density-presets20"><button type="button" data-density20="25">閑散</button><button type="button" data-density20="100">通常</button><button type="button" data-density20="250">混雑</button><button type="button" data-density20="500">最大</button></div><small style="display:block">歩道ロボット：自動回避・譲歩・停止</small><small id="density-count20" aria-live="polite">100%＝Ver.19の交通量</small><small style="display:block">0～500%（100%=Ver.19）。空いている道路・歩道へ順次配置。混雑で空きがない場合は目標未達になることがあります。鉄道・研究対象・試乗中の車両は別管理。</small></div><label>試乗する車両<select id="test-type15"><option value="car">一般車</option><option value="bus">自動運転バス</option><option value="moto">バイク</option><option value="bike">自転車</option><option value="road">電動キックボード</option><option value="tram">路面電車（自動走行）</option><option value="train">鉄道（松山・自動乗車体験）</option></select></label><button id="drive14" type="button">試乗車を用意して運転開始</button><small>E：近くの車両に乗車 / G：自動・手動切替 / V：視点</small></details><div id="speeds"></div><small style="display:block">乗り物の最高速度：100 km/h（仮想実験用）。上の速度設定は自動走行の目標速度です。手動運転はWで最大100 km/h、交差点・障害物などで減速します。</small><label><input id="lidar-toggle" type="checkbox" checked> LiDAR表示</label><br><label><input id="obstacle-toggle" type="checkbox" checked> 障害物</label><br><label><input id="snow-toggle" type="checkbox" checked> 男鹿の積雪</label><br><label><input id="rush-toggle" type="checkbox" checked> 広島の専用車線時間帯</label><div class="buttons"><button id="pause">一時停止</button><button id="reset">リセット</button></div><div id="status"></div></details><button id="hide-ui">UIを隠す</button><div id="error"></div>
+<input type="checkbox" id="sound-toggle" hidden><div id="audio-note" hidden></div><div id="perf"></div><details open id="performance20"><summary>FPS・描画最適化</summary><label><input id="auto-fps20" type="checkbox"> FPS優先の自動画質調整（任意）</label><label>目標FPS<select id="target-fps20"><option value="30">30</option><option value="60" selected>60</option><option value="120">120</option></select></label><small id="perf-detail20">初期化中</small><small style="display:block">初期設定はVer.19と同等の内部解像度・影の更新（画質優先）。自動調整をONにした時だけ内部解像度を75～100%に調整します。目標FPSは保証値ではありません。ミラーの表示サイズ・画角は維持します。</small></details><details><summary>高精細GLBモデル差し替え</summary><small>自分で入手した単体GLBを選択。車両の長さ・進行方向を合わせます。元モデルに戻せます。</small><label>車種<select id="asset-type"><option value="car">一般車</option><option value="bus">自動運転バス</option><option value="tram">路面電車</option><option value="robot">配送ロボット</option></select></label><label>車体前方<select id="asset-angle"><option value="0">-Z</option><option value="180">+Z</option><option value="-90">-X</option><option value="90">+X</option></select></label><input type="file" id="asset-file" accept=".glb" style="max-width:100%"><div class="buttons"><button id="asset-load">適用</button><button id="asset-clear">元に戻す</button></div><small id="asset-status"></small></details><small>環境条件は研究用の演出です。</small></details><details open><summary>交通ネットワーク</summary><div id="net14">地区間の走行</div><label style="display:block;margin:8px 0">幹線・外周道路の追加交通量 <output id="cruise-value27">24台</output><input id="cruise-count27" type="range" min="0" max="60" step="1" value="24" style="width:100%;display:block;accent-color:#54d4c6"></label><small style="display:block">幹線道路を周回する追加車両（空き区間に順次配置）</small><small>信号：地区間は青35秒・黄3秒・全赤2秒（各方向）、横断歩道は歩車分離。混雑時は安全待ちあり。</small><div id="density20"><label class="speed">車両系の交通量 <output id="traffic-road-value20">100%</output><input id="traffic-road20" type="range" min="0" max="500" step="5" value="100"></label><label class="speed">歩道の混在度 <output id="traffic-walk-value20">100%</output><input id="traffic-walk20" type="range" min="0" max="500" step="5" value="100"></label><div class="buttons density-presets20"><button type="button" data-density20="25">閑散</button><button type="button" data-density20="100">通常</button><button type="button" data-density20="250">混雑</button><button type="button" data-density20="500">最大</button></div><small style="display:block">歩道ロボット：自動回避・譲歩・停止</small><small id="density-count20" aria-live="polite">100%＝Ver.19の交通量</small><small style="display:block">0～500%（100%=Ver.19）。空いている道路・歩道へ順次配置。混雑で空きがない場合は目標未達になることがあります。鉄道・研究対象・試乗中の車両は別管理。</small></div><label>試乗する車両<select id="test-type15"><option value="car">一般車</option><option value="bus">自動運転バス</option><option value="moto">バイク</option><option value="bike">自転車</option><option value="road">電動キックボード</option><option value="tram">路面電車（自動走行）</option><option value="train">鉄道（松山・自動乗車体験）</option></select></label><button id="drive14" type="button">試乗車を用意して運転開始</button><small>E：近くの車両に乗車 / G：自動・手動切替 / V：視点</small></details><div id="speed-cap28"><strong>全エリア共通の車両速度制限</strong><label class="speed">最高速度 <output id="global-speed-value28">100 km/h</output><input id="global-speed28" type="range" min="0" max="100" step="1" value="100"></label><small>自動走行・手動運転共通。下の車種別設定との低い方が上限になります。歩行者・研究用ヒューマノイドは別設定（最大60km/h）。</small></div><div id="speeds"></div><small style="display:block">乗り物の最高速度：100 km/h（仮想実験用）。上の速度設定は自動走行の目標速度です。手動運転はWで最大100 km/h、交差点・障害物などで減速します。</small><label><input id="lidar-toggle" type="checkbox" checked> LiDAR範囲表示</label><button id="lidar-view28" type="button" disabled>バス乗車時のみ LiDAR視点（K）</button><details id="lidar-settings29"><summary>LiDAR点群・更新設定</summary><label>走査更新頻度<select id="lidar-hz29"><option value="5">5 Hz（軽量）</option><option value="10" selected>10 Hz（標準）</option><option value="15">15 Hz</option><option value="20">20 Hz</option><option value="30">30 Hz（高負荷）</option></select></label><label>点群密度<select id="lidar-density29"><option value="standard">標準・92,160方向</option><option value="high" selected>高密度・155,520方向</option><option value="ultra">超高密度・230,400方向</option></select></label><small>実際の走査頻度はPC性能に依存。視点描画は走査と独立。</small><div id="lidar-stats29">バス乗車中にKで開始</div><div class="lidar-legend29"><span style="--c:#ffdc46">自動車</span><span style="--c:#ff973d">バス・鉄道</span><span style="--c:#ed72ff">歩行者</span><span style="--c:#54caff">自転車・バイク</span><span style="--c:#4ff3be">キックボード</span><span style="--c:#b7a3ff">車椅子</span><span style="--c:#9cff66">ロボット</span><span style="--c:#ff697c">ヒューマノイド</span><span style="--c:#f1ae7b">障害物</span></div></details><br><label><input id="obstacle-toggle" type="checkbox" checked> 障害物</label><br><label><input id="snow-toggle" type="checkbox" checked> 男鹿の積雪</label><br><label><input id="rush-toggle" type="checkbox" checked> 広島の専用車線時間帯</label><div class="buttons"><button id="pause">一時停止</button><button id="reset">リセット</button></div><div id="status"></div></details><button id="hide-ui">UIを隠す</button><div id="error"></div>
 
 <div id="interact-layer13" aria-hidden="true"><div id="crosshair13">+</div><div id="interact-hint13"></div><div id="toast13"></div></div><div id="cockpit-ui16" hidden aria-hidden="true" data-mode="car">
  <div class="mirror16 side16" id="mirror-left16"><canvas class="mirror-canvas16" id="mirror-left-canvas16"></canvas><div class="mirror-title16" id="mirror-left-title16">左ミラー</div><div class="mirror-body16" id="mirror-left-text16">—</div></div>
@@ -104,7 +109,7 @@ body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!impor
 </div><button id="menu-open12" type="button" title="Escキーでゲームメニュー">Esc　ゲームメニュー</button>
 <div id="game-menu" hidden role="dialog" aria-modal="true" aria-labelledby="menu-title12">
  <div id="menu-card12" tabindex="-1">
-  <h1 id="menu-title12">ゲームメニュー</h1><p class="menu-sub12">MOBILITY WORLD 20.5　｜　一時停止中</p>
+  <h1 id="menu-title12">ゲームメニュー</h1><p class="menu-sub12">MOBILITY WORLD 21.3　｜　一時停止中</p>
   <section id="menu-home12">
    <button class="menu-btn12 menu-primary12" id="menu-resume12" type="button">ゲームに戻る</button>
    <button class="menu-btn12" id="menu-controls12" type="button">操作方法</button>
@@ -116,14 +121,14 @@ body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!impor
    <h2>操作方法</h2>
    <table aria-label="基本操作"><tbody>
    <tr><th><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 矢印キー</th><td>前後左右に移動</td></tr>
-   <tr><th>左クリック長押し＋マウス移動</th><td>ドラッグ中だけ視点操作</td></tr><tr><th>Space 2回</th><td>飛行ON/OFF（Space上昇、C下降）</td></tr><tr><th>E</th><td>近くの車両に乗車・運転／物体に干渉・着席</td></tr><tr><th>左 / 右クリック</th><td>中央の対象を選択 / 詳細情報</td></tr><tr><th>F1 / F2</th><td>全HUD非表示 / PNG撮影</td></tr>
+   <tr><th>左クリック長押し＋マウス移動</th><td>ドラッグ中だけ視点操作</td></tr><tr><th>Space 2回</th><td>飛行ON/OFF（Space上昇、C下降）</td></tr><tr><th>E</th><td>近くの車両に乗車・運転／物体に干渉・着席</td></tr><tr><th>左 / 右クリック</th><td>中央の対象を選択 / 詳細情報</td></tr><tr><th>F1 / F2</th><td>操作UI非表示（ミラー維持） / PNG撮影</td></tr>
    <tr><th><kbd>Space</kbd></th><td>ジャンプ（歩行者モード）</td></tr>
    <tr><th><kbd>Shift</kbd> / <kbd>Ctrl</kbd></th><td>ダッシュ（長押し）</td></tr>
    <tr><th><kbd>C</kbd></th><td>しゃがむ（長押し）</td></tr>
    <tr><th><kbd>F5</kbd> / <kbd>V</kbd></th><td>一人称 → 三人称背後 → 三人称正面</td></tr>
    <tr><th><kbd>M</kbd></th><td>鳥瞰視点／歩行者視点</td></tr>
    <tr><th><kbd>H</kbd></th><td>操作パネルの表示・非表示</td></tr>
-   <tr><th><kbd>L</kbd></th><td>LiDAR表示切り替え</td></tr>
+   <tr><th><kbd>L</kbd> / <kbd>K</kbd></th><td>LiDAR範囲 / 点群センサー視点</td></tr>
    <tr><th><kbd>P</kbd></th><td>交通シミュレーション停止・再生</td></tr>
    <tr><th><kbd>R</kbd></th><td>現在の地区の開始位置へ</td></tr>
    <tr><th><kbd>T</kbd> / <kbd>Y</kbd></th><td>時間帯／天候を順番に切り替え</td></tr>
@@ -139,7 +144,8 @@ body.menu-open12 #cockpit-ui16,body.fullclean13 #cockpit-ui16{display:none!impor
   <section id="menu-player-page13" hidden><h2>操作・画面設定</h2><label class="setting13">視点操作：左ドラッグ固定<input id="mouse-lock13" type="checkbox" hidden disabled></label><label class="setting13">マウス感度 <output id="sensitivity13-val"></output><input id="sensitivity13" type="range" min="25" max="250" step="5"></label><label class="setting13">視野角 <output id="fov13-val"></output><input id="fov13" type="range" min="50" max="110"></label><label class="setting13">歩行時の視点の揺れ<input id="bob13" type="checkbox"></label><label class="setting13">ダッシュ時のFOV拡大<input id="sprint-fov13" type="checkbox"></label><div hidden><output id="volume13-val">70%</output><input id="volume13" type="range" min="0" max="100" value="70"></div><details><summary>キー割り当て変更</summary><p class="menu-note12">ボタンを押して新しいキーを入力。予約キー・重複は不可。Escで入力をキャンセル。</p><div id="bindings13"></div></details><div id="save-status13" aria-live="polite"></div><button class="menu-btn12" id="defaults13" type="button">操作設定を初期化</button><button class="menu-btn12" id="menu-back-player13" type="button">戻る</button></section><section id="menu-options12" hidden><h2>環境・交通設定</h2><p class="menu-note12">変更はその場で既存の設定に反映されます。交通の動きはメニューを閉じるまで停止します。</p><div id="menu-panel-slot12"></div><button class="menu-btn12" id="menu-back-options12" type="button">戻る</button></section>
  </div>
 </div>
-<a-scene background="color: #BCE2F7" renderer="antialias: true; colorManagement: true" fog="type: linear; color: #BCE2F7; near: 240; far: 650" vr-mode-ui="enabled: true">
+<div id="lidar-layer28" hidden><canvas id="lidar-gl29"></canvas><canvas id="lidar-canvas28"></canvas><div id="lidar-title28">LiDAR センサー視点</div></div><button id="fullscreen28" type="button">⛶ 全画面</button><button id="immersive28" type="button" hidden>VRヘッドセット</button>
+<a-scene background="color: #BCE2F7" renderer="antialias: true; colorManagement: true" fog="type: linear; color: #BCE2F7; near: 240; far: 650" vr-mode-ui="enabled: false">
 <a-entity id="ambient-light" light="type: hemisphere; intensity: 1.15; color: #dbeaff; groundColor: #a1a49a"></a-entity><a-entity id="sun-light" light="type: directional; intensity: 1.5; color: #fff4df" position="-40 80 40"></a-entity><a-entity id="static-world"></a-entity><a-entity id="actors"></a-entity><a-entity id="rig" position="0 0 0"><a-entity id="player" camera="near: 0.05; far: 850" look-controls wasd-controls="enabled: false" position="0 1.76 0"></a-entity></a-entity></a-scene>
 <script>
 (()=>{const scene=document.querySelector('a-scene'),actorRoot=document.querySelector('#actors'),staticRoot=document.querySelector('#static-world');let world=actorRoot;
@@ -422,13 +428,14 @@ for(const d of zones){world=group(actorRoot,d.x,0,d.z);d.root=world;
   const sidewalks=d.strips.filter(s=>s.t==='walk'),lanes=d.strips.filter(s=>s.t==='lane'||s.t==='side');d.sidewalks=sidewalks;d.lanes=lanes;
   const crossLeft=sidewalks[0].right,crossRight=sidewalks.length>1?sidewalks.at(-1).left:d.right;d.crossLeft=crossLeft;d.crossRight=crossRight;
   for(let x=crossLeft+.25;x<crossRight-.1;x+=.65)local(d,x,.036,0,.36,.018,3.6,white);
-  for(const l of lanes)local(d,l.x,.038,-l.dir*3,l.w-.15,.015,.2,white);
+  const signalLanes24=d.strips.filter(l=>['lane','side','bike','tram'].includes(l.t));
+  for(const l of signalLanes24)local(d,l.x,.038,-l.dir*3,l.w-.15,.015,.2,white);
   for(const s of sidewalks){const side=Math.sign(s.x);for(const z of [-44,-24,24,44]){const xx=s.x+side*(s.w/2+1.8);tree(d,xx,z);cy(d.x+xx,2.3,d.z+z+4,.065,4.6,'#687b83');local(d,xx-side*.45,4.6,z+4,1,.12,.24,'#eff4e8');}}
   for(const side of [-1,1])for(const z of [-44,-19,19,44]){const edge=side<0?d.left:d.right;const h=d.theme==='urban'||d.theme==='station'||d.theme==='tram'?13+((d.i+z+44)%4)*4:4.5+((z+44)%3)*1.6;jpFacade(d,edge+side*13,z,12,h,14,d.theme==='urban'||d.theme==='station'||d.theme==='tram'||d.theme==='boulevard'?(z===19?'shop':'office'):'house');}
   const signX=sidewalks[0].x;sign(d,signX-1.1,3.0,48,`${d.i+1}  ${d.title}\n${d.desc}`,7.6,2);cy(d.x+signX-1.1,1.5,d.z+48,.075,3,'#6b7a83');
   // Per-lane vehicle signals over the midblock crossing stop lines; pedestrian signals unchanged.
   for(const dir of [-1,1]){
-    const approach=lanes.filter(v=>v.dir===dir);if(!approach.length)continue;
+    const approach=signalLanes24.filter(v=>v.dir===dir);if(!approach.length)continue;
     const s=dir===-1?sidewalks[0]:sidewalks.at(-1);
     const poleX=d.x+(dir===-1?d.left-.65:d.right+.65);
     overhead19(d.x,d.z-dir*3,0,dir,approach.map(l=>d.x+l.x),poleX,lamps=>d.lights.push(lamps));
@@ -451,13 +458,18 @@ for(const d of zones){world=group(actorRoot,d.x,0,d.z);d.root=world;
 // Japanese streetscape: instanced details, procedural signs, no external textures.
 function jpFacade(d,x,z,w,h,l,kind){
  const s=x<0?1:-1, fx=x+s*(w/2+.04);
- local(d,x,h/2,z,w,h,l,kind==='house'?'#e3dbcd':kind==='shop'?'#e6e7e4':'#aebcc3');
- local(d,x,h+.13,z,w+.4,.26,l+.4,'#69787d');
+ const idx=(d.i*3+Math.round((z+60)/5)+(x>0?3:0)+(Math.abs(x)>35?2:0))%8;
+ const houses=['#f1dfc4','#c5d4b6','#c6dce8','#e8c3b7','#e4d3ae','#bfc3d4','#eaded3','#d3b6a1'];
+ const offices=['#c5dce1','#d9c2a8','#b4c7b5','#d6b6ac','#d8d5c5','#aebed5','#c1c5d0','#e2d0b3'];
+ const accents=['#456b76','#8b5845','#54785c','#485b83','#b28144','#745e77','#b05b4d','#566a60'];
+ const accent=accents[idx], wall=(kind==='house'?houses:offices)[idx];
+ local(d,x,h/2,z,w,h,l,wall);
+ local(d,x,h+.13,z,w+.4,.26,l+.4,accent);
  if(kind==='house'){
   for(let j=-4;j<=4;j++)local(d,fx+s*.015, .55,z+j*1.2,.045,.95,1.16,'#b5afa4');
-  const roof='#4d5258';
+  const roof=['#4d5258','#485b65','#67483f','#59634b'][idx%4];
   for(const side of [-1,1])instance('box',roof,d.x+x+side*w*.25,h+.72,d.z+z,w*.55,.15,l+.75,0,0,-side*.27);
-  local(d,fx,1.1,z+.9,.07,2.15,.95,'#6e5240');
+  local(d,fx,1.1,z+.9,.07,2.15,.95,accent);
   for(const yy of [1.7,3.8])if(yy<h)for(const zz of [-3,1.5,4]){local(d,fx,yy,z+zz,.07,1.1,1.2,'#5c737a');local(d,fx+s*.05,yy,z+zz,.035,1.1,.06,'#e5e5dd');}
   local(d,fx+s*.36,.08,z+.9,.7,.16,1.5,'#a9a9a1');
   local(d,fx+s*.4,1.0,z-3,.45,.55,.85,'#d8dedc');local(d,fx+s*.65,1.0,z-3,.02,.40,.53,'#6e7c80');
@@ -466,12 +478,12 @@ function jpFacade(d,x,z,w,h,l,kind){
   for(let y=2;y<h-.4;y+=2.7)for(let zz=-l/2+1.2;zz<l/2-.6;zz+=2.2){local(d,fx,y,z+zz,.045,1.55,1.65,y<3?'#496b74':'#668995');local(d,fx+s*.035,y,z+zz,.035,1.55,.055,'#bfc8ca');}
   if(kind==='shop'){
    local(d,fx+s*.16,2.8,z,.35,.65,l,'#f5f5ee');
-   local(d,fx+s*.35,2.96,z,.05,.10,l,'#258c63');local(d,fx+s*.35,2.74,z,.05,.10,l,'#e77e42');
+   local(d,fx+s*.35,2.96,z,.05,.10,l,accent);local(d,fx+s*.35,2.74,z,.05,.10,l,'#e77e42');
    local(d,fx+s*.95,2.35,z,1.9,.15,l,'#e7e5db');
-   sign(d,fx+s*.39,3.02,z,'コンビニ / 24H',Math.min(l-1,8),.62,s*Math.PI/2,'#276b58');
+   sign(d,fx+s*.39,3.02,z,['コンビニ / 24H','喫茶店','薬局','書店','パン工房','花屋','定食屋','青果店'][idx],Math.min(l-1,8),.62,s*Math.PI/2,accent);
    for(let zz=-l/2+1;zz<l/2;zz+=2.5)local(d,fx+s*.15,.05,z+zz,.25,.1,1.1,'#f0e9d7');
   } else {
-   local(d,fx+s*.6,2.55,z,1.4,.2,4,'#667e89');
+   local(d,fx+s*.6,2.55,z,1.4,.2,4,accent);
    local(d,fx+s*.07,1.2,z,.06,2.2,1.8,'#37545e');for(let yy=3.4;yy<h;yy+=2.7)local(d,fx+s*.10,yy,z,.18,.13,l,'#c4cbd0');
   }
  }
@@ -529,7 +541,7 @@ for(const d of zones)japanDetails(d);
 // The district strips already extend from spine to spine. No fake dead-end roads.
 function roadEnds14(d){for(const dir of [-1,1]){const end=dir*60,j=junctions15.find(j=>j.x===d.x&&j.z===(d.z<0?(dir<0?-137:0):(dir>0?137:0)));
  for(const lane of d.strips.filter(l=>['lane','side','bike','tram'].includes(l.t))){for(let x=lane.left+.32;x<lane.right-.25;x+=.72)local(d,x,.028,end-dir*.9,.38,.012,2.0,white);if(lane.dir===dir)local(d,lane.x,.029,dir*57.6,lane.w-.18,.012,.24,white);}
- const approach=d.lanes.filter(l=>l.dir===dir);overhead19(d.x,d.z+dir*57.6,0,dir,approach.map(l=>d.x+l.x),d.x+(dir<0?d.left-.65:d.right+.65),lamps=>j.signals.push({axis:'ns',lamps}));
+ const approach=d.strips.filter(l=>['lane','side','bike','tram'].includes(l.t)&&l.dir===dir);overhead19(d.x,d.z+dir*57.6,0,dir,approach.map(l=>d.x+l.x),d.x+(dir<0?d.left-.65:d.right+.65),lamps=>j.signals.push({axis:'ns',lamps}));
  }}for(const d of zones)roadEnds14(d);
 // All district road edges, including Kyoto and parking/service lanes. Keep the intersection clear.
 for(const d of zones){const dr=d.strips.filter(l=>l.t!=='walk'&&l.t!=='median');for(const x of [dr[0].left,dr.at(-1).right])for(const z of [-30,30])local(d,x,.023,z,.13,.012,50,white);}
@@ -558,8 +570,11 @@ function car(x,z,color='#d9e4e6'){const a=group(world,x,0,z);curved6(a,0,.67,0,1
 function bicycle(x,z){const a=group(world,x,0,z);for(const zz of [-.61,.61])wheel(a,0,.32,zz,.32,.055);rod(a,[0,.32,.61],[0,.66,.14],.035,'#29a0a0');rod(a,[0,.66,.14],[0,.32,-.61],.035,'#29a0a0');rod(a,[0,.32,-.61],[0,1.01,-.47],.024,'#38454d');rod(a,[-.22,1.01,-.47],[.22,1.01,-.47],.025,'#38454d');box(a,0,.78,.16,.19,.06,.27,'#333');person(a,'motorbike','#658d4b',true);return a;}
 function railcar(x,z,train=false){const a=group(world,x,0,z);box(a,0,1.7,0,2.55,2.8,train?13:9,'#dce5df');box(a,0,.9,0,2.57,.8,train?13:9,train?'#3c79a2':'#56985a');for(const s of [-1,1])for(let j=-3;j<=3;j++)box(a,s*1.285,2.15,j*1.15,.035,.95,.92,'#415963');box(a,0,2.15,train?-6.51:-4.51,2.1,1.1,.04,'#415963');box(a,0,2.15,train?6.51:4.51,2.1,1.1,.04,'#415963');for(const s of [-1,1]){for(const zz of [-2.8,2.8])wheel(a,s*.95,.38,zz,.38,.2);box(a,s*.82,1.1,train?-6.54:-4.54,.25,.19,.06,'#fff0c2');box(a,s*.82,1.1,train?6.54:4.54,.25,.19,.06,'#c53940');}return a;}
 const MAX_VEHICLE_KMH21=100;
-const specs={bus:['自動運転バス',0,100,22],moto:['バイク',0,100,28],road:['車道キックボード',0,100,15],side:['歩道キックボード',0,100,5],walk:['歩行者',0,60,4],chair:['車椅子',0,100,3],robot:['配送ロボット',0,100,4],car:['自動車',0,100,28],bike:['自転車',0,100,15],tram:['路面電車',0,100,22],train:['鉄道',0,100,33]};const speeds={},inputs={};
-for(const [key,[label,min,max,initial]] of Object.entries(specs)){let row=document.createElement('label');row.className='speed';let out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=1;input.value=initial;input.setAttribute('aria-label',label);const update=()=>{speeds[key]=+input.value/3.6;out.textContent=input.value+' km/h';};input.addEventListener('input',update);row.append(document.createTextNode(label),out,input);document.querySelector('#speeds').append(row);update();inputs[key]={input,update,initial};}
+const specs={bus:['自動運転バス',0,100,22],moto:['バイク',0,100,28],road:['車道キックボード',0,100,15],side:['歩道キックボード',0,100,5],walk:['歩行者',0,60,4],chair:['車椅子',0,100,3],robot:['配送ロボット',0,100,4],car:['自動車',0,100,28],bike:['自転車',0,100,15],tram:['路面電車',0,100,22],train:['鉄道',0,100,33]};const speeds={},inputs={};let globalLimit28=100;
+for(const [key,[label,min,max,initial]] of Object.entries(specs)){let row=document.createElement('label');row.className='speed';let out=document.createElement('output'),input=document.createElement('input');input.type='range';input.min=min;input.max=max;input.step=1;input.value=initial;input.setAttribute('aria-label',label);const update=()=>{const requested=+input.value,limit=key==='walk'?60:globalLimit28,actual=Math.min(requested,limit);speeds[key]=actual/3.6;out.textContent=requested+' km/h'+(actual<requested?'（上限 '+actual+'）':'');};input.addEventListener('input',update);row.append(document.createTextNode(label),out,input);document.querySelector('#speeds').append(row);update();inputs[key]={input,update,initial};}
+function speedCap28(key){return Math.max(0,Math.min(100/3.6,speeds[key]??0));}
+function refreshSpeed28(){globalLimit28=Number(document.getElementById('global-speed28').value);document.getElementById('global-speed-value28').textContent=globalLimit28+' km/h';for(const o of Object.values(inputs))o.update();}
+document.getElementById('global-speed28').addEventListener('input',refreshSpeed28);
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=v=>{v=clamp(v,0,1);return v*v*(3-2*v);};
 // V11: every built-in model has its front along local -Z. Derive heading from movement, never from spawn defaults.
 function heading11(dx,dz){return Math.atan2(-dx,-dz);}
@@ -589,12 +604,18 @@ for(const d of zones){world=d.root;const neg=d.lanes.filter(l=>l.dir===-1),plus=
 }
 const on=['#36f46d','#ffca36','#ff4146'],off=['#174f32','#675421','#591f23'];
 function lightSet(el,i,active){const col=active?on[i]:off[i];el.setAttribute('material',{color:col,emissive:active?col:'#000000',emissiveIntensity:active?.5:0});}
-function paint(d,car,ped){const k=car+ped;if(d.lastSignal===k)return;d.lastSignal=k;for(const set of d.lights)set.forEach((el,i)=>lightSet(el,i,i===car));for(const set of d.peds){lightSet(set[0],0,ped);lightSet(set[1],2,!ped);}}
-function updateCross(d,dt){const c=d.cross;if(!c)return;const p=c.w.root.object3D.position;const speed=speeds.walk;c.riskV22=0;const oldX22=p.x;if(d.ped&&!c.done&&!c.active&&speed>.01){c.active=true;face11(c.w.root,c.dir,0);}
- if(c.active){const end=c.dir>0?c.to:c.from;let next=p.x+c.dir*speed*dt;const blockers=d.actors.filter(a=>a.key==='robot'&&!a.densityOff20&&a.el.object3D.visible!==false).map(a=>actorBox10(d,a));if(research.visible&&!research.compare&&research.zone===d&&research.band===0)blockers.push(humanBox23());let f=1;for(const b of blockers)f=Math.min(f,sweep23(d.x+p.x,d.z+p.z,next-p.x,0,.29,.29,b));next=p.x+(next-p.x)*f;if(playerBlock10(bounds10(d.x+next,p.y,d.z+p.z,.52,1.75,.52))){gait(c.w,dt,0);return;}face11(c.w.root,next-p.x,0);p.x=next;let arrived=c.dir>0?p.x>=end:p.x<=end;if(arrived){p.x=end;c.active=false;c.done=true;c.dir*=-1;}const s=d.sidewalks.find(s=>p.x>=s.left&&p.x<=s.right);p.y=s?(d.i===0?.22:.16):.04;c.riskV22=arrived||!dt?0:(p.x-oldX22)/dt;gait(c.w,dt,arrived?0:Math.abs(c.riskV22));}else gait(c.w,dt,0);}
-function updateSignal(d,dt){if(d.clock===undefined)d.clock=d.i*.9;const old=d.clock;d.clock+=dt;const wide=d.cross?Math.abs(d.cross.to-d.cross.from):0;const greenPed=Math.max(12,wide/Math.max(0.65,speeds.walk)+2);const end=22+greenPed;const period=end+4;
- if(d.clock>=end&&d.cross?.active)d.clock=end+.001;else if(d.clock>=period){d.clock=0;if(d.cross)d.cross.done=false;}
- d.car=d.clock<15?0:d.clock<18?1:2;d.ped=d.clock>=22&&d.clock<end;paint(d,d.car,d.ped);updateCross(d,dt);}
+function paint(d,car,ped,blink=false){const k=car+','+ped+','+blink+','+!!d.pedFlashing24;if(d.lastSignal===k)return;d.lastSignal=k;for(const set of d.lights)set.forEach((el,i)=>lightSet(el,i,i===car));for(const set of d.peds){lightSet(set[0],0,ped||blink);lightSet(set[1],2,!ped&&!d.pedFlashing24);}}
+function updateCross(d,dt){const c=d.cross;if(!c)return;const p=c.w.root.object3D.position;const speed=c.active&&speeds.walk===0?.65:speeds.walk;c.riskV22=0;const oldX22=p.x;if(d.ped&&!c.done&&!c.active&&speed>.01){c.active=true;face11(c.w.root,c.dir,0);}
+ if(c.active){const end=c.dir>0?c.to:c.from;let next=p.x+c.dir*speed*dt;const blockers=d.actors.filter(a=>!a.densityOff20&&a.el.object3D.visible!==false).map(a=>actorBox10(d,a));if(research.visible&&!research.compare&&research.zone===d&&research.band===0)blockers.push(humanBox23());let f=1;for(const b of blockers)f=Math.min(f,sweep23(d.x+p.x,d.z+p.z,next-p.x,0,.29,.29,b));next=p.x+(next-p.x)*f;if(playerBlock10(bounds10(d.x+next,p.y,d.z+p.z,.52,1.75,.52))){gait(c.w,dt,0);return;}face11(c.w.root,next-p.x,0);p.x=next;let arrived=c.dir>0?p.x>=end:p.x<=end;if(arrived){p.x=end;c.active=false;c.done=true;c.dir*=-1;}const s=d.sidewalks.find(s=>p.x>=s.left&&p.x<=s.right);p.y=s?(d.i===0?.22:.16):.04;c.riskV22=arrived||!dt?0:(p.x-oldX22)/dt;gait(c.w,dt,arrived?0:Math.abs(c.riskV22));}else gait(c.w,dt,0);}
+// Representative simulation seconds, not a universal Japanese standard.
+function crossingSchedule24(width){return {green:40,yellow:3,clear:2,ped:Math.max(18,Math.ceil(width/1.0)+2),flash:6,tail:2};}
+function crossingPhase24(t,c){const p=c.green+c.yellow+c.clear,f=p+c.ped,e=f+c.flash;return {car:t<c.green?0:t<c.green+c.yellow?1:2,ped:t>=p&&t<f,flashing:t>=f&&t<e,end:e,period:e+c.tail};}
+function updateSignal(d,dt){if(d.clock===undefined)d.clock=d.i*2.1;const wide=d.cross?Math.abs(d.cross.to-d.cross.from):0,c=crossingSchedule24(wide);d.clock+=dt;let q=crossingPhase24(d.clock,c);
+ // Keep red until the pedestrian who entered on green has cleared the road.
+ if(d.clock>=q.end&&d.cross?.active)d.clock=Math.min(d.clock,q.end+c.tail-.001);
+ else if(d.clock>=q.period){d.clock%=q.period;if(d.cross)d.cross.done=false;}
+ q=crossingPhase24(d.clock,c);d.car=q.car;d.ped=q.ped;d.pedFlashing24=q.flashing;d.signalRemain24=d.car===0?c.green-d.clock:d.car===1?c.green+c.yellow-d.clock:Math.max(0,q.period-d.clock);
+ paint(d,d.car,d.ped,q.flashing&&Math.floor(d.clock*2)%2===0);updateCross(d,dt);}
 // Train timing keeps the original crossing warning (4s) and clearance (3s).
 // 23..32 is the travel phase; its rate changes with the selected train speed.
 function railPhaseStep21(q,dt,speed){
@@ -623,29 +644,33 @@ function updateRail(d,t){if(!d.train)return;
  if(d.trainRide20)d.trainRide20.v=visible&&dt>0?Math.min(speeds.train,Math.max(0,(xAt(q)-xAt(old))/dt)):0;
  for(const {arm,side} of d.gates)arm.object3D.rotation.z=d.railClosed?0:-side*Math.PI/2;
 }
-function updateActors(d,dt){const obstacles=$('obstacle-toggle').checked;const reserve=$('rush-toggle').checked;for(const a of d.actors){if(a.densityOff20)continue;const p=a.el.object3D.position;if(a.manual14)continue;if(a.key==='robot'&&a.lane.t==='walk'){robotTick23(d,a,dt);continue;}if(a.route14){connectorTick14(d,a,dt);continue;}if(a.restricted){a.el.object3D.visible=!reserve;if(reserve){a.v=0;continue;}}const previous10=p.clone();if(a.key!=='robot')face11(a.el,0,a.dir);let v=speeds[a.key],limit=Infinity;const dir=a.dir;const isRoad=a.lane.t!=='walk';const ahead=(z)=>(z-p.z)*dir;if(networkActor14(a))limit=Math.min(limit,Math.max(0,ahead(dir*range)));
+function signalGap24(z,dir,front,line){const gap=(line-z)*dir-front-.12;return (line-z)*dir>=front-.05?Math.max(0,gap):Infinity;}
+function endStop24(a){return Math.max(50,57.6-a.front-.12);}
+function roadSignal24(a){return ['lane','side','bike','tram','edge'].includes(a.lane.t);}
+function updateActors(d,dt){const obstacles=$('obstacle-toggle').checked;const reserve=$('rush-toggle').checked;for(const a of d.actors){if(a.densityOff20)continue;const p=a.el.object3D.position;if(a.manual14)continue;a.v=Math.min(a.v||0,speeds[a.key]??0);if(a.lane.t==='walk'){sidewalkActor28(d,a,dt);continue;}if(a.route14){connectorTick14(d,a,dt);continue;}if(a.restricted){a.el.object3D.visible=!reserve;if(reserve){a.v=0;continue;}}const previous10=p.clone();if(a.key!=='robot')face11(a.el,0,a.dir);let v=speeds[a.key],limit=Infinity;const dir=a.dir;const isRoad=a.lane.t!=='walk';const ahead=(z)=>(z-p.z)*dir;const endStop=roadSignal24(a)?endStop24(a):range;if(roadSignal24(a))limit=Math.min(limit,Math.max(0,ahead(dir*endStop))); 
   if(isRoad&&d.cross?.active){const cp=d.cross.w.root.object3D.position;if(Math.abs(cp.x-p.x)<a.lane.w/2+1.2&&ahead(0)>0)limit=Math.min(limit,Math.max(0,ahead(0)-a.front-1.3));}
-  if(isRoad&&d.car!==0){const stop=-dir*3;const gap=ahead(stop)-a.front-.12;if(gap>=-.12)limit=Math.min(limit,Math.max(0,gap));}
+  if(roadSignal24(a)&&d.car!==0)limit=Math.min(limit,signalGap24(p.z,dir,a.front,-dir*3));
   if(d.railClosed&&isRoad){const stop=d.railZ-dir*2.5;const gap=ahead(stop)-a.front-.15;if(gap>=-.12)limit=Math.min(limit,Math.max(0,gap));}
   if(a.key==='bus'&&!a.served){const gap=ahead(d.busStop);if(gap>=-.10){limit=Math.min(limit,Math.max(0,gap));if(gap<.04){a.wait+=dt;if(a.wait>=4){a.served=true;a.wait=0;}}}}
-  if(isRoad||a.key==='walk'){for(const other of d.actors){if(other===a||other.densityOff20||(other.restricted&&reserve)||other.lane!==a.lane||other.dir!==dir)continue;const gap=ahead(other.el.object3D.position.z)-a.front-other.front-(isRoad?1.2:.28);if(ahead(other.el.object3D.position.z)>0)limit=Math.min(limit,Math.max(0,gap));}}
+  if(isRoad||a.key==='walk'){for(const other of d.actors){if(other===a||other.densityOff20||other.el.object3D.visible===false||(other.restricted&&reserve)||other.route14||other.dir!==dir||Math.abs(other.el.object3D.position.x-p.x)>(isRoad?(actorDims10[a.key]?.[0]||.7)/2+(actorDims10[other.key]?.[0]||.7)/2:.55))continue;const gap=ahead(other.el.object3D.position.z)-a.front-other.front-(isRoad?1.2:.28);if(ahead(other.el.object3D.position.z)>0)limit=Math.min(limit,Math.max(0,gap));}}
   if(research.visible&&!research.compare&&research.zone===d){const rp=researchRoot.position;const dx=Math.abs(d.x+p.x-rp.x),dz=(rp.z-d.z-p.z)*dir;const ownFront=research.role===1?1.2:.45;if(dx<(isRoad?1.15:.64)&&dz>0)limit=Math.min(limit,Math.max(0,dz-a.front-ownFront-research.gap));}
   if(!isRoad)limit=Math.min(limit,sidewalkYield23(d,a,p,dir));
   if(physics10&&!aerial&&!follow5&&!scene.is('vr-mode')){const st=physics10,bb=actorBox10(d,a),pc=st.config;const dx=Math.abs(d.x+p.x-st.x);const dz=(st.z-d.z-p.z)*dir;if(dx<(bb.x1-bb.x0)/2+pc.w/2&&dz>0&&st.y<bb.y1&&st.y+pc.h>bb.y0)limit=Math.min(limit,Math.max(0,dz-a.front-pc.w/2-.03));if(playerBlock10(bb))p.x=previous10.x;}
-  const brake=a.key==='walk'?1.6:a.key==='robot'||a.key==='chair'||a.key==='side'?1.5:3.0;const accel=isRoad?1.4:1.1;v=Math.min(v,Math.sqrt(2*brake*Math.max(0,limit)));const nextV=a.v+clamp(v-a.v,-brake*dt,accel*dt);const delta=Math.min(Math.max(0,nextV)*dt,limit);p.z+=dir*delta;a.v=delta/dt;if(isRoad&&roadBlocked14(d,a,p,a.el.object3D.rotation.y,false)){p.copy(previous10);a.v=0;}
+  const brake=a.key==='walk'?1.6:a.key==='robot'||a.key==='chair'||a.key==='side'?1.5:3.0;const accel=isRoad?1.4:1.1;v=Math.min(v,Math.sqrt(2*brake*Math.max(0,limit)));const nextV=a.v+clamp(v-a.v,-brake*dt,accel*dt);const delta=Math.min(Math.max(0,nextV)*dt,limit);p.z+=dir*delta;a.v=delta/dt;if(isRoad&&roadBlocked14(d,a,p,a.el.object3D.rotation.y,false,previous10)){p.copy(previous10);a.v=0;}
   // Use actual displacement after braking/collision, before the loop teleport. Stationary robots retain the lane heading.
   const dx11=p.x-previous10.x,dz11=p.z-previous10.z;
   if(Math.hypot(dx11,dz11)>1e-7)face11(a.el,dx11,dz11);else if(a.key!=='robot')face11(a.el,0,dir);
   for(const w of a.el._wheels6||[])w.pivot.object3D.rotation.x-=Math.hypot(dx11,dz11)/w.r;if(a.walker)gait(a.walker,dt,a.v);
-  if(p.z*dir>=range-.001&&networkActor14(a)){p.z=dir*range;a.v=0;beginConnector14(d,a);continue;}
-  if(p.z*dir>range){const start=-dir*range;const blocked=d.actors.some(o=>o!==a&&!o.densityOff20&&!(o.restricted&&reserve)&&o.lane===a.lane&&Math.abs(o.el.object3D.position.z-start)<a.front+o.front+1.2);if(!blocked){const test=p.clone();test.z=start;if(!playerBlock10(actorBox10(d,a,test))&&(isRoad||!roadBlocked14(d,a,test,heading11(0,dir),false))){p.z=start;face11(a.el,0,dir);a.served=false;a.wait=0;}else p.z=dir*range;}else p.z=dir*range;}
+  if(roadSignal24(a)&&p.z*dir>=endStop-.001){p.z=dir*endStop;a.v=0;if(networkActor14(a)){queueConnector26(d,a);continue;}if(junctionAspect24(d,dir)!==0||speeds[a.key]<=0)continue; // Dedicated bicycle/tram loop: do not pass the terminal red signal.
+    const start=-dir*range,test=p.clone();test.z=start;if(!roadBlocked14(d,a,test,heading11(0,dir),false)){p.z=start;face11(a.el,0,dir);a.served=false;a.wait=0;}continue;}
+  if(!roadSignal24(a)&&p.z*dir>range){const start=-dir*range;const blocked=d.actors.some(o=>o!==a&&!o.densityOff20&&!(o.restricted&&reserve)&&o.lane===a.lane&&Math.abs(o.el.object3D.position.z-start)<a.front+o.front+1.2);if(!blocked){const test=p.clone();test.z=start;if(!playerBlock10(actorBox10(d,a,test))&&!roadBlocked14(d,a,test,heading11(0,dir),false)){p.z=start;face11(a.el,0,dir);a.served=false;a.wait=0;}else p.z=dir*range;}else p.z=dir*range;}
  }}
 // Map & controls. Coordinates stay within the same continuous scene.
 const rig=$('rig'),player=$('player');let selected=5,aerial=false,paused=false,elapsed=0,hudTime=0;
 function orient(yaw,pitch){const lc=player.components['look-controls'];if(lc?.yawObject&&lc?.pitchObject){lc.yawObject.rotation.y=yaw;lc.pitchObject.rotation.x=pitch;}player.object3D.rotation.set(pitch,yaw,0,'YXZ');}
-function select(i,teleport=true){selected=i;const d=zones[i];for(const el of $('map').children)el.classList.toggle('active',Number(el.dataset.zone)===i);$('info').textContent=`${i+1}. ${d.title}｜${d.desc}`;if(teleport){trainPending20=false;resetView5();aerial=false;player.setAttribute('wasd-controls','enabled: false');player.object3D.position.set(0,1.6+(d.i===0?.22:.16),0);rig.object3D.position.set(d.x+d.sidewalks[0].x,0,d.z+40);orient(-.20,0);researchSetup(i);}}
+function select(i,teleport=true){selected=i;const d=zones[i];for(const el of $('map').children)el.classList.toggle('active',Number(el.dataset.zone)===i);$('info').textContent=`${i+1}. ${d.title}｜${d.desc}`;if(teleport){trainPending20=false;resetView5();aerial=false;player.setAttribute('wasd-controls','enabled: false');spawnAtSign28(d);researchSetup(i);}}
 for(const d of zones){const el=document.createElement('button');el.dataset.zone=d.i;el.textContent=`${d.i+1} ${d.name}`;el.addEventListener('click',()=>select(d.i));$('map').append(el);}
-$('aerial').onclick=()=>{resetView5();aerial=true;rig.object3D.position.set(0,0,0);player.object3D.position.set(0,290,165);player.setAttribute('wasd-controls','enabled: false');orient(0,-1.05);};$('street').onclick=()=>select(selected);$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'再生':'一時停止';};$('reset').onclick=()=>{trainPending20=false;resetDensity20();resetTraffic14();doorOpen13=false;doorAmount13=0;door13.position.x=bx13;liftY13=liftTarget13=.26;lift13.position.y=.18;drinks13=0;resetEnvironment5();elapsed=0;paused=false;$('pause').textContent='一時停止';for(const {input,update,initial} of Object.values(inputs)){input.value=initial;update();}for(const id of ['lidar-toggle','obstacle-toggle','snow-toggle','rush-toggle'])$(id).checked=true;for(const d of zones){d.clock=d.i*.9;d.lastSignal='';for(const a of d.actors){spawn11(a.el,a.x,a.y,a.initial,0,a.dir);a.v=a.wait=a.forwardV23=a.avoidVX23=a.avoidVZ23=0;a.avoidState23='準備';a.served=false;if(a.walker){a.walker.phase=0;gait(a.walker,0,0);}}if(d.cross){const c=d.cross;c.w.root.object3D.position.set(c.from,d.i===0?.22:.16,0);c.active=c.done=false;c.dir=1;c.w.root.object3D.rotation.y=-Math.PI/2;gait(c.w,0,0);}}research.compare=false;research.form=0;research.role=0;research.band=0;research.speed=4;research.gap=1.2;research.enabled=research.visible=true;for(const id of ['human-form','human-role','human-band'])$(id).value='0';$('human-gap').value='1.2';$('human-visible').checked=$('human-motion').checked=true;$('human-gap-toggle').checked=false;updateResearchUI();select(5);visibility();};
+$('aerial').onclick=()=>{resetView5();aerial=true;rig.object3D.position.set(0,0,0);player.object3D.position.set(0,290,165);player.setAttribute('wasd-controls','enabled: false');orient(0,-1.05);};$('street').onclick=()=>select(selected);$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'再生':'一時停止';};$('reset').onclick=()=>{setLidar28(false);trainPending20=false;resetDensity20();resetTraffic14();resetCruise27();doorOpen13=false;doorAmount13=0;door13.position.x=bx13;liftY13=liftTarget13=.26;lift13.position.y=.18;drinks13=0;resetEnvironment5();elapsed=0;paused=false;$('pause').textContent='一時停止';$('global-speed28').value=100;refreshSpeed28();for(const {input,update,initial} of Object.values(inputs)){input.value=initial;update();}for(const id of ['lidar-toggle','obstacle-toggle','snow-toggle','rush-toggle'])$(id).checked=true;for(const d of zones){d.clock=d.i*2.1;d.lastSignal='';for(const a of d.actors){spawn11(a.el,a.x,a.y,a.initial,0,a.dir);a.v=a.wait=a.forwardV23=a.avoidVX23=a.avoidVZ23=0;a.avoidState23='準備';a.served=false;if(a.walker){a.walker.phase=0;gait(a.walker,0,0);}}if(d.cross){const c=d.cross;c.w.root.object3D.position.set(c.from,d.i===0?.22:.16,0);c.active=c.done=false;c.dir=1;c.w.root.object3D.rotation.y=-Math.PI/2;gait(c.w,0,0);}}research.compare=false;research.form=0;research.role=0;research.band=0;research.speed=4;research.gap=1.2;research.enabled=research.visible=true;for(const id of ['human-form','human-role','human-band'])$(id).value='0';$('human-gap').value='1.2';$('human-visible').checked=$('human-motion').checked=true;$('human-gap-toggle').checked=false;updateResearchUI();select(5);visibility();updateLidarButton28();};
 function visibility(){snowRoot.visible=$('snow-toggle').checked;for(const d of zones){for(const c of d.cones)c.object3D.visible=$('obstacle-toggle').checked;for(const l of d.lidars)l.root.object3D.visible=$('lidar-toggle').checked;}}
 for(const id of ['lidar-toggle','obstacle-toggle','snow-toggle','rush-toggle'])$(id).addEventListener('change',visibility);
 scene.addEventListener('enter-vr',()=>{$('hide-ui').style.display='none';$('hud').style.display='none';$('panel').style.display='none';if(aerial)select(selected);});scene.addEventListener('exit-vr',()=>{$('hide-ui').style.display='block';$('hud').style.display='block';$('panel').style.display='block';});
@@ -734,7 +759,7 @@ function setView5(mode){resetMotion8();if(aerial)select(selected);view5=mode;fol
  const yaw=follow5.human?0:follow5.a.el.object3D.rotation.y;follow5.yaw14=yaw;orient(yaw,0);player.setAttribute('wasd-controls','enabled: false');$('view-note').textContent=mode==='bus'?'バス前方の追従視点（車内モデルなし）':'対象に追従中。ドラッグで周囲を観察。';viewTick5(0);
 }
 $('view-mode').onchange=()=>setView5($('view-mode').value);
-function viewTick5(dt){if(rideTick13())return;if(!follow5)return;let x,y,z,yaw,offset;
+function viewTick5(dt){if(rideTick13(dt))return;if(!follow5)return;let x,y,z,yaw,offset;
  if(follow5.human){if(!research.visible||research.compare){select(selected);return;}const p=researchRoot.position;x=p.x;y=p.y+(research.form>=2?1.05:1.75);z=p.z;yaw=researchRoot.rotation.y;const diff=angleDiff14(yaw,follow5.yaw14??yaw);follow5.yaw14=yaw;if(Math.abs(diff)>.00001){const lc=player.components['look-controls'];orient((lc?.yawObject?.rotation.y??player.object3D.rotation.y)+diff,lc?.pitchObject?.rotation.x??player.object3D.rotation.x);}offset=.48;}
  else{const {a,d}=follow5,p=a.el.object3D.position;x=d.x+p.x;z=d.z+p.z;y=p.y+(view5==='bus'?2.28:view5==='bike'?1.7:1.72);yaw=a.el.object3D.rotation.y;const diff=angleDiff14(yaw,follow5.yaw14??yaw);follow5.yaw14=yaw;if(Math.abs(diff)>.00001){const lc=player.components['look-controls'];orient((lc?.yawObject?.rotation.y??player.object3D.rotation.y)+diff,lc?.pitchObject?.rotation.x??player.object3D.rotation.x);}if(a.key==='bus'){const w=rideWorld16(d,a,ridePose16(a));seatAt13(w.x,w.y,w.z);return;}offset=.27;}
  rig.object3D.position.set(x-Math.sin(yaw)*offset,0,z-Math.cos(yaw)*offset);player.object3D.position.set(0,y,0);
@@ -837,7 +862,7 @@ window.addEventListener('pagehide',()=>{for(const r of replacements6.values())UR
 // V8 desktop exploration controls. Physics is intentionally simple (no rigid-body engine).
 const keys8=new Set();
 const moveKeys8=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight','KeyC','ControlLeft','ControlRight']);
-const shortcuts8=new Set(['KeyG','KeyE','F1','F2','F5','KeyV','KeyM','KeyH','KeyL','KeyP','KeyR','KeyT','KeyY',...Array.from({length:10},(_,i)=>'Digit'+i)]);
+const shortcuts8=new Set(['KeyG','KeyE','F1','F2','F5','KeyV','KeyM','KeyH','KeyL','KeyK','KeyP','KeyR','KeyT','KeyY',...Array.from({length:10},(_,i)=>'Digit'+i)]);
 let flight13=false,lastSpace13=-Infinity,seat13=null,unlockTime13=-Infinity;
 let spaceHeld15=false,spaceReleased15=false;
 function pressSpace15(now){if(spaceHeld15)return;spaceHeld15=true;if(aerial||follow5||seat13||view5!=='walk'){lastSpace13=-Infinity;spaceReleased15=false;return;}const gap=now-lastSpace13;if(spaceReleased15&&gap>=55&&gap<=300){lastSpace13=-Infinity;spaceReleased15=false;toggleFlight13();}else{lastSpace13=now;spaceReleased15=false;if(!flight13)jumpRequest8=true;}}
@@ -855,7 +880,7 @@ window.addEventListener('keydown',e=>{
  if(k==='KeyG')toggleDriver14();else if(k==='KeyE')interact13();else if(k==='F1')document.body.classList.toggle('fullclean13');else if(k==='F2')screenshot13();else if(k==='F5'||k==='KeyV')cyclePerspective9();
  else if(k==='KeyM'){if(aerial)$('street').click();else $('aerial').click();}
  else if(k==='KeyH')$('hide-ui').click();
- else if(k==='KeyL')toggle8('lidar-toggle');
+ else if(k==='KeyL')toggle8('lidar-toggle');else if(k==='KeyK')toggleLidar28();
  else if(k==='KeyP')$('pause').click();
  else if(k==='KeyR')select(selected);
  else if(k==='KeyT')cycle8('time-mode');
@@ -889,7 +914,7 @@ function bounds10(x,y,z,w,h,l){return {x0:x-w/2,x1:x+w/2,y0:y,y1:y+h,z0:z-l/2,z1
 function put10(b){for(let x=Math.floor(b.x0/cell10);x<=Math.floor(b.x1/cell10);x++)for(let z=Math.floor(b.z0/cell10);z<=Math.floor(b.z1/cell10);z++){const k=x+','+z;if(!grid10.has(k))grid10.set(k,[]);grid10.get(k).push(b);}}
 function buildColliders10(){const unit=new T.Box3(),tmp=new T.Box3();for(const [map,snow] of [[batches,false],[snowBatches,true]])for(const batch of map.values()){
  const r=batch.type==='box'?.5:1,hy=batch.type==='cyl'?.5:r;unit.min.set(-r,-hy,-r);unit.max.set(r,hy,r);
- for(const m of batch.matrices){tmp.copy(unit).applyMatrix4(m);const a=tmp.min,b=tmp.max;if(b.y<=.035||b.x-a.x<.025||b.z-a.z<.025)continue;const v={x0:a.x,x1:b.x,y0:a.y,y1:b.y,z0:a.z,z1:b.z,snow};put10(v);}
+ for(const m of batch.matrices){tmp.copy(unit).applyMatrix4(m);const a=tmp.min,b=tmp.max;if(b.y<=.035||b.x-a.x<.025||b.z-a.z<.025)continue;const v={x0:a.x,x1:b.x,y0:a.y,y1:b.y,z0:a.z,z1:b.z,snow,lidarMatrix28:m,lidarShape28:batch.type};put10(v);}
  }
  // Signposts and signal housings not part of the instanced meshes.
  for(const d of zones)for(const dir of [-1,1]){const sw=dir===-1?d.sidewalks[0]:d.sidewalks.at(-1);put10(bounds10(d.x+sw.x,0,d.z-dir*2.4,.12,2.7,.12));}
@@ -967,7 +992,7 @@ function restoreCamera9(){const c=player.getObject3D('camera');if(c){c.position.
 function setPerspective9(n){perspective9=n;cameraDistance9=4.2;if(!n)restoreCamera9();labelPerspective9();}
 function cyclePerspective9(){
  if(!perspectiveAvailable9()){setPerspective9(0);labelPerspective9('鳥瞰・着席・VR中は一人称固定です。');return;}
- setPerspective9((perspective9+1)%3);
+ setPerspective9(lidarMode28&&lidarRide28()?(perspective9===1?2:1):(perspective9+1)%3);
 }
 $('perspective-toggle').addEventListener('click',()=>{cyclePerspective9();scene.canvas?.focus({preventScroll:true});});
 scene.addEventListener('enter-vr',()=>setPerspective9(0));
@@ -1045,6 +1070,7 @@ $('menu-back-help12').onclick=$('menu-back-options12').onclick=()=>menuPageSet12
 $('menu-restart12').onclick=()=>{closeMenu12();select(selected);};
 window.addEventListener('keydown',e=>{
  if(bindWaiting13)return;
+ if(e.code==='Escape'&&document.fullscreenElement&&!menuOpen12)return;
  if(e.code==='Escape'&&!e.isComposing&&!scene.is('vr-mode')&&scene.hasLoaded){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&performance.now()-unlockTime13>250){if(menuOpen12)closeMenu12();else openMenu12();}return;}
  if(!menuOpen12)return;
  // Trap focus inside the menu while allowing selects, sliders and buttons to work normally.
@@ -1058,7 +1084,7 @@ scene.addEventListener('exit-vr',()=>{$('menu-open12').hidden=false;});
 
 // V13: desktop settings, interaction and local demo facilities.
 const defaults13={lock:false,sensitivity:100,fov:75,bob:true,sprintFov:true,volume:100,bindings:{}};
-const bindLabels13={KeyW:'前進',KeyA:'左移動',KeyS:'後退',KeyD:'右移動',Space:'ジャンプ・飛行',ShiftLeft:'ダッシュ',KeyC:'しゃがむ・下降',KeyE:'物体を操作',KeyG:'運転切替',KeyV:'視点切替（F5も可）',KeyM:'鳥瞰視点',KeyH:'UI切替',KeyL:'LiDAR',KeyP:'交通停止',KeyR:'地区リセット',KeyT:'時間帯',KeyY:'天候',F1:'HUD非表示',F2:'撮影'};
+const bindLabels13={KeyW:'前進',KeyA:'左移動',KeyS:'後退',KeyD:'右移動',Space:'ジャンプ・飛行',ShiftLeft:'ダッシュ',KeyC:'しゃがむ・下降',KeyE:'物体を操作',KeyG:'運転切替',KeyV:'視点切替（F5も可）',KeyM:'鳥瞰視点',KeyH:'UI切替',KeyL:'LiDAR範囲',KeyK:'バスLiDAR視点',KeyP:'交通停止',KeyR:'地区リセット',KeyT:'時間帯',KeyY:'天候',F1:'HUD非表示',F2:'撮影'};
 const fixed13=new Set(['Escape','Tab','F5','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftRight','ControlLeft','ControlRight',...Array.from({length:10},(_,i)=>'Digit'+i)]);
 let prefs13={...defaults13,bindings:{}};try{const p=JSON.parse(localStorage.getItem('mobility-world-player-v13')||'null');if(p&&typeof p==='object'){for(const k of ['lock','bob','sprintFov'])if(typeof p[k]==='boolean')prefs13[k]=p[k];for(const [k,min,max] of [['sensitivity',25,250],['fov',50,110],['volume',0,100]])if(Number.isFinite(p[k]))prefs13[k]=clamp(p[k],min,max);for(const [k,v] of Object.entries(p.bindings||{}))if(k in bindLabels13&&typeof v==='string'&&!fixed13.has(v)&&(!(v in bindLabels13)||v===k)&&!Object.values(prefs13.bindings).includes(v))prefs13.bindings[k]=v;}}catch{}
 prefs13.lock=false;
@@ -1108,8 +1134,8 @@ function ridePose16(a){switch(a.key){case 'car':return {x:.34,y:1.28,z:-1.09,mod
 function rideWorld16(d,a,pose){const p=a.el.object3D.position,y=a.el.object3D.rotation.y,cs=Math.cos(y),sn=Math.sin(y);return {x:d.x+p.x+cs*pose.x+sn*pose.z,y:p.y+pose.y,z:d.z+p.z-sn*pose.x+cs*pose.z};}
 
 function sit13(x,z){resetMotion8();follow5=null;seat13={kind:'bench',x,z};setPerspective9(0);seatAt13(x,1.28,z+.12);orient(0,0);toast13('着席中：'+keyName13('KeyE')+'で立つ');}
-function ride13(d,a){if(!a||a.el.object3D.visible===false)return;trainPending20=false;resetMotion8();aerial=false;view5='walk';$('view-mode').value='walk';$('view-note').textContent='乗車中：E 降車 / G 運転切替 / V 視点';setPerspective9(0);seat13={kind:'ride',d,a,yaw14:a.el.object3D.rotation.y};follow5={d,a};orient(a.el.object3D.rotation.y,0);rideTick13();if(driveKeys14.has(a.key)){if(!a.manual14)toggleDriver14();else toast13('手動運転：WASD / Space ブレーキ');}else toast13(rideNames13[a.key]+'に乗車（自動走行）');if(paused){paused=false;$('pause').textContent='一時停止';}scene.canvas?.focus({preventScroll:true});}
-function rideTick13(){if(!seat13||seat13.kind!=='ride')return false;const {d,a}=seat13;if(!a.el.object3D.visible){if(a.key==='train'){select(d.i);toast13('鉄道の走行区間が終了しました');}else leave13();return true;}const yaw=a.el.object3D.rotation.y;alignRide14(a,yaw);const pose=ridePose16(a),w=rideWorld16(d,a,pose);seatAt13(w.x,w.y,w.z);return true;}
+function ride13(d,a){if(!a||a.el.object3D.visible===false)return;trainPending20=false;resetMotion8();aerial=false;view5='walk';$('view-mode').value='walk';$('view-note').textContent='乗車中：E 降車 / G 運転切替 / V 視点';setPerspective9(0);seat13={kind:'ride',d,a,yaw14:a.el.object3D.rotation.y,camYaw14:a.el.object3D.rotation.y};follow5={d,a};orient(a.el.object3D.rotation.y,0);rideTick13();if(driveKeys14.has(a.key)){if(!a.manual14)toggleDriver14();else toast13('手動運転：WASD / Space ブレーキ');}else toast13(rideNames13[a.key]+'に乗車（自動走行）');if(paused){paused=false;$('pause').textContent='一時停止';}scene.canvas?.focus({preventScroll:true});}
+function rideTick13(dt=.016){if(!seat13||seat13.kind!=='ride')return false;const {d,a}=seat13;if(!a.el.object3D.visible){if(a.key==='train'){select(d.i);toast13('鉄道の走行区間が終了しました');}else leave13();return true;}const targetYaw=a.el.object3D.rotation.y,current=seat13.camYaw14??targetYaw,maxStep=(a.manual14 ? .72 : .95)*Math.max(.008,dt);seat13.camYaw14=current+clamp(angleDiff14(targetYaw,current),-maxStep,maxStep);alignRide14(a,seat13.camYaw14);const pose=ridePose16(a),w=rideWorld16(d,a,pose);seatAt13(w.x,w.y,w.z);return true;}
 function leave13(){if(!seat13)return;const s=seat13;let x,z,skip=0;if(s.kind==='ride'){if(s.a.manual14&&Math.abs(s.a.driveSpeed14||0)>.5){toast13('停止してから降車してください');return;}const p=s.a.el.object3D.position;x=s.d.x+p.x;z=s.d.z+p.z;skip=(actorDims10[s.a.key]?.[0]||1)/2+.5;}else{x=s.x;z=s.z;skip=.8;}let dest=null;const c={h:1.8,w:.6};outer:for(let r=skip;r<=7;r+=.4)for(const i of [0,8,4,12,1,15,7,9,3,5,11,13,2,6,10,14]){const xx=x+Math.cos(i*Math.PI/8)*r,zz=z+Math.sin(i*Math.PI/8)*r;if(Math.abs(xx)>257||Math.abs(zz)>152)continue;const bs=[...staticNear10(xx,zz,3),...dynamicNear10(xx,zz,3)],yy=floor10(xx,zz,c.w,.65,bs);if(!blocked10(xx,yy,zz,c.h,c.w,bs)){dest=[xx,yy,zz];break outer;}}if(!dest){toast13('降車できる空間がありません');return;}resetView5();seatAt13(dest[0],dest[1]+1.62,dest[2]);toast13(s.kind==='ride'?'降車しました':'立ち上がりました');}
 function interactionTick13(dt){const st=physics10,old=liftY13,next=old+clamp(liftTarget13-old,-dt*.85,dt*.85);if(st&&st.grounded&&Math.abs(st.y-old)<.05&&footprint10(st.x,st.z,st.config.w,boxLift13())){const bs=[...staticNear10(st.x,st.z),...dynamicNear10(st.x,st.z)].filter(b=>!(b.x0===liftX13-.875&&b.z0===liftZ13-.875));if(!blocked10(st.x,st.y+next-old,st.z,st.config.h,st.config.w,bs)){st.y+=next-old;st.py+=next-old;liftY13=next;}}else if(!st||!overlaps10(body10(st.x,st.y,st.z,st.config.h,st.config.w),bounds10(liftX13,next-.16,liftZ13,1.75,.16,1.75)))liftY13=next;lift13.position.y=liftY13-.08;
  const n=doorAmount13+clamp(Number(doorOpen13)-doorAmount13,-dt*1.8,dt*1.8),oldX=door13.position.x;door13.position.x=bx13+n*1.83;if(st&&!doorOpen13&&overlaps10(body10(st.x,st.y,st.z,st.config.h,st.config.w),boxDoor13())){door13.position.x=oldX;doorOpen13=true;}else doorAmount13=n;}
@@ -1124,7 +1150,7 @@ function selectObject13(){selectedObject13=target13();if(selectedObject13)toast1
 function selectionTick13(){const t=selectedObject13;if(!t||seat13||aerial||follow5||document.body.classList.contains('fullclean13')||t.a&&t.a.el.object3D.visible===false){selectionOutline13.visible=false;return;}const b=toBox13(t.box(),.025),eye=player.object3D.getWorldPosition(new T.Vector3());if(b.distanceToPoint(eye)>12){selectionOutline13.visible=false;selectedObject13=null;return;}selectionOutline13.box.copy(b);selectionOutline13.visible=true;}
 function interact13(){if(seat13){leave13();return;}if(physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())){liftTarget13=liftTarget13>.3?.26:2.86;toast13('リフト '+(liftTarget13>.3?'上昇':'下降'));return;}const t=target13(),near=nearbyRide15();if(t?.action)t.action();else if(near)near.action();else if(t)info13(t);else toast13('車両に近づいてE（4m以内）、または右パネルの試乗ボタン');}
 function info13(t=target13()){if(!t)return;toast13(t.name+(t.a?' ｜速度 '+(t.a.v*3.6).toFixed(1)+' km/h ｜'+t.d.name:' ｜'+t.detail()));}
-function uiTick13(dt){selectionTick13();if(performance.now()>lastToast13)$('toast13').textContent='';scanTime13+=dt;if(scanTime13<.10)return;scanTime13=0;targetNow13=target13()||nearbyRide15();$('interact-hint13').textContent=seat13?keyName13('KeyE')+'：'+(seat13.kind==='ride'?'降車 ｜ '+keyName13('KeyG')+'：'+(seat13.a.manual14?'自動復帰':'運転')+' ｜ V：視点 ｜ '+(seat13.a.v*3.6).toFixed(0)+' km/h':'立つ'):physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())?keyName13('KeyE')+'：リフト昇降':targetNow13?(targetNow13.action?keyName13('KeyE')+'：':'右クリック：')+targetNow13.name+' / '+targetNow13.detail():flight13?'飛行中｜Space 上昇 / C 下降':'';}
+function uiTick13(dt){selectionTick13();if(performance.now()>lastToast13)$('toast13').textContent='';scanTime13+=dt;if(scanTime13<.10)return;scanTime13=0;targetNow13=target13()||nearbyRide15();$('interact-hint13').textContent=seat13?keyName13('KeyE')+'：'+(seat13.kind==='ride'?'降車 ｜ '+keyName13('KeyG')+'：'+(seat13.a.manual14?'自動復帰':'運転')+' ｜ V：視点 ｜ '+(seat13.a.v*3.6).toFixed(0)+' km/h':'立つ'):physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())?keyName13('KeyE')+'：リフト昇降':targetNow13?(targetNow13.action?keyName13('KeyE')+'：':'右クリック：')+targetNow13.name+' / '+targetNow13.detail():flight13?'飛行中｜Space 上昇 / C 下降':'';updateLidarButton28();}
 function goDemo13(){if(menuOpen12)closeMenu12();select(5);seatAt13(bx13+.1,1.62,pz13+2.8);resetMotion8();orient(0,0);toast13('体験施設：ドア・自販機・ベンチ・昇降リフト');}
 $('demo13').onclick=goDemo13;$('menu-demo13').onclick=goDemo13;$('shot13').onclick=screenshot13;
 let dragDistance15=0;
@@ -1138,10 +1164,11 @@ for(const d of zones)for(const a of d.actors)homes14.set(a,{d,lane:a.lane,x:a.x,
 const driveKeys14=new Set(['car','bus','moto','bike','road','side','chair']);
 function networkActor14(a){return ['car','bus','moto','road','bike'].includes(a.key)&&['lane','side'].includes(a.lane.t)&&!a.restricted;}
 function worldPos14(d,a){const p=a.el.object3D.position;return {x:d.x+p.x,z:d.z+p.z};}
-function roadBlocked14(d,a,p,yaw,staticCheck=true){const b=actorBox10(d,a,p,yaw),x=d.x+p.x,z=d.z+p.z;
+function overlapArea24(a,b){return Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0));}
+function roadBlocked14(d,a,p,yaw,staticCheck=true,previous=null){const b=actorBox10(d,a,p,yaw),x=d.x+p.x,z=d.z+p.z,old=previous?actorBox10(d,a,previous,yaw):null;
  if(playerBlock10(b))return true;
  if(staticCheck&&staticNear10(x,z,5).some(o=>o.y1>.25&&overlaps10(b,o)))return true;
- for(const q of zones){for(const o of q.actors){if(o===a||o.el.object3D.visible===false)continue;const op=o.el.object3D.position;if(Math.abs(q.x+op.x-x)>10||Math.abs(q.z+op.z-z)>10)continue;if(overlaps10(b,actorBox10(q,o)))return true;}
+ for(const q of zones){for(const o of q.actors){if(o===a||o.densityOff20||o.el.object3D.visible===false)continue;const op=o.el.object3D.position;if(Math.abs(q.x+op.x-x)>10||Math.abs(q.z+op.z-z)>10)continue;const ob=actorBox10(q,o);if(overlaps10(b,ob)&&!(old&&overlaps10(old,ob)&&overlapArea24(b,ob)<overlapArea24(old,ob)-1e-8))return true;}
  for(const e of q.parked10||[]){const v=e.object3D.position;if(overlaps10(b,bounds10(q.x+v.x,v.y,q.z+v.z,1.95,1.53,4.2)))return true;}
  for(const e of q.cones)if(e.object3D.visible!==false){const v=e.object3D.position;if(overlaps10(b,bounds10(q.x+v.x,v.y,q.z+v.z,.43,.61,.43)))return true;}
  if(q.cross){const v=q.cross.w.root.object3D.position;if(overlaps10(b,bounds10(q.x+v.x,v.y,q.z+v.z,.52,1.75,.52)))return true;}
@@ -1156,44 +1183,115 @@ function roundPath14(points,r=3){const out=[points[0]];for(let i=1;i<points.leng
 function path14(points){const pts=roundPath14(points),lengths=[0];for(let i=1;i<pts.length;i++)lengths.push(lengths[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z));return {pts,lengths,total:lengths.at(-1)};}
 function sample14(path,s){s=Math.max(0,Math.min(s,path.total));let i=1;while(i<path.lengths.length-1&&path.lengths[i]<s)i++;const a=path.pts[i-1],b=path.pts[i],u=(s-path.lengths[i-1])/Math.max(.00001,path.lengths[i]-path.lengths[i-1]);return {x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u,yaw:heading11(b.x-a.x,b.z-a.z)};}
 function spine14(d,dir){return d.z<0?(dir<0?-137:0):(dir>0?137:0);}
-function makeRoute14(d,a,q,lane,j){const p=worldPos14(d,a),ex=q.x+lane.x,ez=q.z-lane.dir*range;if(d.x===q.x&&d.z!==q.z)return path14([p,{x:p.x,z:j-a.dir*6},{x:ex,z:j+a.dir*6},{x:ex,z:ez}]);const dir=ex>p.x?1:-1,sz=j-dir*3;return path14([p,{x:p.x,z:sz},{x:ex,z:sz},{x:ex,z:ez}]);}
-function beginConnector14(d,a){const j=spine14(d,a.dir);if(phase15(j)!==0)return false;
- const candidates=[];for(const q of zones){if(q===d||Math.abs(q.x-d.x)>101||q.x===d.x&&j!==0)continue;if(j!==0&&q.z!==d.z)continue;
- const ndir=j===0?(q.z>0?1:-1):-a.dir;
- // Use the main lane (not dedicated bike paths, tram or side streets).
+function makeRoute14(d,a,q,lane,j){const p=worldPos14(d,a),ex=q.x+lane.x,ez=q.z-lane.dir*range;if(d.x===q.x&&d.z!==q.z)return path14([p,{x:p.x,z:j-a.dir*6},{x:ex,z:j+a.dir*6},{x:ex,z:ez}]);const dir=ex>p.x?1:-1,sz=j-dir*(j===0?5:3.5);return path14([p,{x:p.x,z:sz},{x:ex,z:sz},{x:ex,z:ez}]);}
+// V20.9: separate conflicting crossings from a shared downstream lane.
+// Vehicles can follow a cleared merge without waiting for the leader to reach the next district.
+
+// V20.9: every route has stop-line checkpoints, including intermediate junctions.
+const approaches27=[];
+for(const j of junctions15){
+ for(const dir of [-1,1]){
+  if(!(j.x===-252&&dir===1||j.x===252&&dir===-1))approaches27.push({j,axis:'ew',dir,line:(dir===1?j.lo:j.hi)-dir*4.05,lo:j.z-j.half,hi:j.z+j.half});
+  if(j.outer&&!(j.z===-137&&dir===1||j.z===137&&dir===-1))approaches27.push({j,axis:'ns',dir,line:j.z-dir*(j.half+3.4),lo:j.lo,hi:j.hi});
+ }
+ if(!j.outer)for(const d of j.ds){const dir=j.z>d.z?1:-1;approaches27.push({j,axis:'ns',dir,line:d.z+dir*57.6,lo:d.x+d.left,hi:d.x+d.right});}
+}
+const gateCache27=new WeakMap(),hold27=new Map();
+function routeGates27(path,front){let by=gateCache27.get(path);if(!by){by=new Map();gateCache27.set(path,by);}if(by.has(front))return by.get(front);
+ const gates=[];
+ for(const ap of approaches27){const ew=ap.axis==='ew',threshold=ap.line-ap.dir*(front+.12);let stop=null;
+  for(let i=1;i<path.pts.length;i++){const p=path.pts[i-1],q=path.pts[i],a=(ew?p.x:p.z),b=(ew?q.x:q.z),u=(threshold-a)/(b-a);
+   if((b-a)*ap.dir<.00001||u<-.0001||u>1.0001)continue;const t=clamp(u,0,1),cross=ew?p.z+(q.z-p.z)*t:p.x+(q.x-p.x)*t;
+   if(cross<ap.lo-.05||cross>ap.hi+.05)continue;
+   stop=path.lengths[i-1]+t*(path.lengths[i]-path.lengths[i-1]);break;}
+  if(stop===null)continue;
+  // Retain the crossing permission until the back of the vehicle clears the junction.
+  const j=ap.j,m=front+.45;let entered=false,clear=path.total;
+  for(let t=stop;t<path.total;t+=.25){const p=sample14(path,t),inside=p.x>=j.lo-m&&p.x<=j.hi+m&&p.z>=j.z-j.half-m&&p.z<=j.z+j.half+m;
+   if(inside)entered=true;else if(entered){clear=t;break;}}
+  if(!entered)continue;gates.push({j,axis:ap.axis,dir:ap.dir,line:ap.line,stop,clear});
+ }
+ gates.sort((a,b)=>a.stop-b.stop);by.set(front,gates);return gates;}
+function clearHold27(a){for(const set of hold27.values()){set.ns.delete(a);set.ew.delete(a);}}
+function syncHold27(a,r){const old=r.held27||[];const next=r.gates27.filter(g=>r.s>g.stop+.00001&&r.s<g.clear-.00001);
+ for(const g of old)if(!next.includes(g))hold27.get(g.j)?.[g.axis].delete(a);
+ for(const g of next)if(!old.includes(g)){let set=hold27.get(g.j);if(!set){set={ns:new Set(),ew:new Set()};hold27.set(g.j,set);}set[g.axis].add(a);}
+ r.held27=next;}
+function signalLimit27(r){for(const g of r.gates27){if(r.s>g.stop+.00001)continue;if(corridorAspect24(g.j)[g.axis]!==0)return Math.max(0,g.stop-r.s); }return Infinity;}
+function configureRoute27(a,r){r.gates27=routeGates27(r.path,a.front);r.held27=[];return r;}
+
+const routeCache25=new Map();
+function routeBoxes25(d,a,path){const boxes=[];for(let t=0;t<path.total+.001;t+=.75){const v=sample14(path,Math.min(t,path.total)),p=new T.Vector3(v.x-d.x,0,v.z-d.z),bb=actorBox10(d,a,p,v.yaw);boxes.push({s:t,b:bb});}const v=sample14(path,path.total);boxes.push({s:path.total,b:actorBox10(d,a,new T.Vector3(v.x-d.x,0,v.z-d.z),v.yaw)});return boxes;}
+function plan25(d,a,q,lane,j){const p=worldPos14(d,a),key=[d.i,q.i,a.key,a.front,a.dir,p.x.toFixed(3),p.z.toFixed(3),lane.x,lane.dir,$('snow-toggle').checked].join('|');let plan=routeCache25.get(key);if(plan)return plan;
+ const path=makeRoute14(d,a,q,lane,j),boxes=routeBoxes25(d,a,path),clear=!boxes.some(({b})=>staticNear10((b.x0+b.x1)/2,(b.z0+b.z1)/2,5).some(o=>o.y1>.25&&overlaps10(b,o)));plan={path,boxes,clear};if(routeCache25.size>1800)routeCache25.clear();routeCache25.set(key,plan);return plan;}
+function reservedSpot25(d,a,p,yaw){const b=actorBox10(d,a,p,yaw);for(const other of locks14.keys()){if(other===a||!other.route14)continue;const r=other.route14;if(r.boxes25.some(v=>v.s>=r.s-1&&overlaps10(b,v.b)))return true;}return false;}
+// Paths ending in the same lane can have an identical downstream section. Compare backwards
+// by travelled metres, not sample indices, because the two approaches have different lengths.
+const suffixCache26=new WeakMap();
+function sharedSuffix26(p,q){let cache=suffixCache26.get(p);if(!cache){cache=new WeakMap();suffixCache26.set(p,cache);}if(cache.has(q))return cache.get(q);
+ const max=Math.min(p.total,q.total);let shared=0;for(let t=0;t<=max;t+=.5){const a=sample14(p,p.total-t),b=sample14(q,q.total-t);if(Math.hypot(a.x-b.x,a.z-b.z)>.20||Math.abs(Math.atan2(Math.sin(a.yaw-b.yaw),Math.cos(a.yaw-b.yaw)))>.18)break;shared=t;}cache.set(q,shared);return shared;}
+function pathConflict25(boxes,other,path=null,a=null,q=null,lane=null){const r=other.route14;if(!r)return false;const future=r.boxes25.filter(v=>v.s>=r.s-1);
+ if(path&&a&&r.q===q&&r.lane===lane){const shared=sharedSuffix26(path,r.path),margin=a.front+other.front+2.2;
+  // Only allow a follower once the leader has cleared the merge by a full vehicle gap.
+  // The non-shared approach remains reserved for any geometrically conflicting crossing.
+  if(shared>=margin&&r.path.total-r.s<=shared-margin){const prefix=path.total-shared;return boxes.some(v=>v.s<prefix+.5&&future.some(o=>overlaps10(v.b,o.b)));}}
+ return boxes.some(v=>future.some(o=>overlaps10(v.b,o.b)));}
+const pending26=[];let order26=0;
+function queueConnector26(d,a){if(junctionAspect24(d,a.dir)!==0||speeds[a.key]<=0){a.waitReason25=speeds[a.key]<=0?'設定速度0':'赤・黄信号';return;}if(a.retryAt24>elapsed)return;if(a.queueOrder26==null)a.queueOrder26=++order26;pending26.push({d,a});}
+function dispatchConnectors26(){const requests=pending26.splice(0).sort((m,n)=>m.a.queueOrder26-n.a.queueOrder26);for(const {d,a} of requests){if(a.route14||a.manual14||a.densityOff20||a.el.object3D.visible===false)continue;if(beginConnector14(d,a))a.queueOrder26=null;}}
+function startClear26(d,a,path){for(const t of [.05,.5,1.2]){const v=sample14(path,Math.min(t,path.total));if(roadBlocked14(d,a,new T.Vector3(v.x-d.x,0,v.z-d.z),v.yaw,true))return false;}return true;}
+function followingGap26(d,a,r){let gap=Infinity;const p=worldPos14(d,a),remaining=r.path.total-r.s;
+ for(const o of locks14.keys()){if(o===a||!o.route14)continue;const t=o.route14;if(t.q!==r.q||t.lane!==r.lane)continue;const otherRemaining=t.path.total-t.s,dist=remaining-otherRemaining;if(dist<=0||dist>18||remaining>sharedSuffix26(r.path,t.path)+.2)continue;
+  // Same remaining-distance coordinate means the same downstream path, including bends.
+  gap=Math.min(gap,Math.max(0,dist-a.front-o.front-1.2));}return gap;}
+
+function exitOpen25(q,a,lane){const z=-lane.dir*range,yaw=heading11(0,lane.dir);for(const dz of [0,1.2,2.4])if(roadBlocked14(q,a,new T.Vector3(lane.x,0,z+lane.dir*dz),yaw,false))return false;return true;}
+function pathOccupied25(d,a,boxes){const start=boxes[0].b,finish=boxes.at(-1).b;const minX=Math.min(...boxes.map(v=>v.b.x0)),maxX=Math.max(...boxes.map(v=>v.b.x1)),minZ=Math.min(...boxes.map(v=>v.b.z0)),maxZ=Math.max(...boxes.map(v=>v.b.z1));for(const q of zones)for(const o of q.actors){if(o===a||o.route14||o.densityOff20||o.el.object3D.visible===false)continue;const ob=actorBox10(q,o);if(ob.x1<minX||ob.x0>maxX||ob.z1<minZ||ob.z0>maxZ)continue;if(boxes.some(v=>overlaps10(v.b,ob)))return true;}return false;}
+function beginConnector14(d,a){const j=spine14(d,a.dir);if(speeds[a.key]<=0){a.waitReason25='設定速度0';return false;}if(junctionAspect24(d,a.dir)!==0){a.waitReason25='赤・黄信号';return false;}if(a.retryAt24>elapsed)return false;a.retryAt24=elapsed+.3;
+ const candidates=[];let exits=0,blocked=0;for(const q of zones){if(q===d||Math.abs(q.x-d.x)>101||q.x===d.x&&j!==0)continue;if(j!==0&&q.z!==d.z)continue;const ndir=j===0?(q.z>0?1:-1):-a.dir;
  for(const lane of q.lanes.filter(l=>l.dir===ndir&&l.t==='lane')){const near=q.actors.filter(o=>o!==a&&!o.densityOff20&&o.lane===lane&&!o.manual14&&!o.route14).length;
- const entry={x:lane.x,y:0,z:-ndir*range};if(roadBlocked14(q,a,entry,ndir<0?0:Math.PI,false))continue;
- const path=makeRoute14(d,a,q,lane,j),span={j,min:Math.min(...path.pts.map(p=>p.x))-8,max:Math.max(...path.pts.map(p=>p.x))+8};if([...locks14.values()].some(v=>v.j===j&&v.min<span.max&&v.max>span.min))continue;candidates.push({q,lane,path,span,score:near*12+Math.random()*5+(q.z===d.z?1:0)});}}
- if(!candidates.length)return false;candidates.sort((a,b)=>a.score-b.score);
- const {q,lane,path,span}=candidates[0];a.route14={q,lane,path,s:0,j};locks14.set(a,span);return true;}
-function connectorTick14(d,a,dt){const r=a.route14;if(!r)return;const target=Math.min(speeds[a.key],4.5),v=Math.min(target,a.v+1.6*dt),next=Math.min(r.path.total,r.s+v*dt),sample=sample14(r.path,next),p=new T.Vector3(sample.x-d.x,0,sample.z-d.z);
- if(roadBlocked14(d,a,p,sample.yaw)){a.v=0;return;}const dist=next-r.s;r.s=next;a.el.object3D.position.copy(p);a.el.object3D.rotation.y=sample.yaw;a.v=dist/dt;for(const w of a.el._wheels6||[])w.pivot.object3D.rotation.x-=dist/w.r;
- if(next>=r.path.total-.00001){a.v=0;transfers14.push({d,a,q:r.q,lane:r.lane});}}
+ if(!exitOpen25(q,a,lane)){blocked++;continue;}exits++;const plan=plan25(d,a,q,lane,j);if(!plan.clear)continue;
+ // Straight routes take less time and do not needlessly occupy adjacent intersections.
+ const straight=q.x===d.x&&q.z!==d.z;const score=(straight?0:18)+plan.path.total*.16+near*2+Math.abs(d.x+a.lane.x-q.x-lane.x)*.05;
+ candidates.push({q,lane,...plan,score});}}
+ candidates.sort((a,b)=>a.score-b.score);
+ for(const {q,lane,path,boxes} of candidates){if([...locks14.keys()].some(o=>o!==a&&pathConflict25(boxes,o,path,a,q,lane)))continue;if(pathOccupied25(d,a,boxes)||!startClear26(d,a,path))continue;
+ const span={j,min:Math.min(...path.pts.map(p=>p.x))-4,max:Math.max(...path.pts.map(p=>p.x))+4};a.route14=configureRoute27(a,{q,lane,path,s:0,j,boxes25:boxes});locks14.set(a,span);a.waitReason25='交差点通過中';return true;}
+ a.waitReason25=!exits&&blocked?'出口車線の混雑':!candidates.length?'通行可能な経路を探索中':'交差点・経路の空き待ち';return false;}
+function routeClear24(d,a,path){return !routeBoxes25(d,a,path).some(({b})=>staticNear10((b.x0+b.x1)/2,(b.z0+b.z1)/2,5).some(o=>o.y1>.25&&overlaps10(b,o)));}
+function connectorTick14(d,a,dt){const r=a.route14;if(!r)return;const signalGap=signalLimit27(r),gap=Math.min(signalGap,r.cruise27?cruiseGap27(d,a,r):followingGap26(d,a,r)),target=Math.min(speeds[a.key],r.cruise27?10:6.0,Math.sqrt(6*Math.max(0,gap))),v=Math.min(speeds[a.key],Math.max(0,a.v+clamp(target-a.v,-3*dt,1.6*dt))),end=Math.min(r.path.total,r.s+Math.min(v*dt,gap)),old=a.el.object3D.position;let done=0;
+ // Small steps retain collision checks even when frame rate fluctuates.
+ const n=Math.max(1,Math.ceil((end-r.s)/.12)),step=(end-r.s)/n;for(let i=0;i<n;i++){const next=Math.min(end,r.s+step),sample=sample14(r.path,next),p=new T.Vector3(sample.x-d.x,0,sample.z-d.z);if(roadBlocked14(d,a,p,sample.yaw,true,old)){a.waitReason25='交差点内の障害物・車両待ち';break;}done+=next-r.s;r.s=next;old.copy(p);a.el.object3D.rotation.y=sample.yaw;}
+ a.v=done/dt;syncHold27(a,r);if(signalGap<.01)a.waitReason25='幹線・交差点の赤黄信号待ち';else if(done>0)a.waitReason25=r.cruise27?'幹線道路走行中':'交差点通過中';for(const w of a.el._wheels6||[])w.pivot.object3D.rotation.x-=done/w.r;
+ if(r.s>=r.path.total-.00001){if(r.cruise27){clearHold27(a);r.held27=[];r.s=0;return;}a.v=0;transfers14.push({d,a,q:r.q,lane:r.lane});}}
 function moveOwner14(d,a,q){if(d===q)return;const p=worldPos14(d,a);d.actors.splice(d.actors.indexOf(a),1);q.actors.push(a);q.root.object3D.add(a.el.object3D);a.el.object3D.position.x=p.x-q.x;a.el.object3D.position.z=p.z-q.z;if(seat13?.a===a)seat13.d=q;if(follow5?.a===a)follow5.d=q;if(selectedObject13?.a===a)selectedObject13=null;}
-function releaseRoute14(a){if(a.route14){locks14.delete(a);a.route14=null;}}
+function releaseRoute14(a){if(a.route14){clearHold27(a);locks14.delete(a);a.route14=null;}}
 function finishTransfers14(){for(const {d,a,q,lane} of transfers14.splice(0)){releaseRoute14(a);moveOwner14(d,a,q);a.lane=lane;a.dir=lane.dir;a.x=lane.x;a.y=0;a.el.object3D.position.set(lane.x,0,-lane.dir*range);face11(a.el,0,lane.dir);a.served=false;a.wait=0;trips14++;}}
 // Coordinated corridor phases; reserved traffic is held clear of conflicting new approaches.
-function phase15(z){const t=(elapsed+(z===0?0:7))%34;return t<13?0:t<16?1:t<18?2:t<30?3:t<32?4:2;}
-function updateJunctions15(){for(const j of junctions15){const p=phase15(j.z);const active=[...locks14.entries()].filter(([a,v])=>v.j===j.z&&v.min<=j.hi&&v.max>=j.lo);let ns=p===0?0:p===1?1:2,ew=p===3?0:p===4?1:2;if(active.length){ns=2;ew=0;for(const [a] of active){const r=a.route14;if(r&&r.s<12&&Math.abs(r.path.pts[0].x-j.x)<25){ns=0;ew=2;break;}}}const k=ns+','+ew;if(k===j.last)continue;j.last=k;for(const sig of j.signals)sig.lamps.forEach((e,i)=>lightSet(e,i,i===(sig.axis==='ns'?ns:ew)));}}
+// 80-second nominal cycle: 35+3+2 in each direction, with a clearance hold if occupied.
+function phase15(z){const t=((elapsed+(z===0?0:12))%80+80)%80;return t<35?0:t<38?1:t<40?2:t<75?3:t<78?4:2;}
+function corridorAspect24(j){const p=phase15(j.z),hold=hold27.get(j);return {ns:hold?.ew.size?2:p===0?0:p===1?1:2,ew:hold?.ns.size?2:p===3?0:p===4?1:2};}
+function junctionAspect24(d,dir){const j=junctions15.find(j=>j.x===d.x&&j.z===spine14(d,dir));return j?corridorAspect24(j).ns:2;}
+function updateJunctions15(){for(const j of junctions15){const {ns,ew}=corridorAspect24(j),k=ns+','+ew;if(k===j.last)continue;j.last=k;for(const sig of j.signals)sig.lamps.forEach((e,i)=>lightSet(e,i,i===(sig.axis==='ns'?ns:ew)));}}
 
-function resetTraffic14(){transfers14.length=0;locks14.clear();trips14=0;for(const [a,h] of homes14){const d=zones.find(q=>q.actors.includes(a));moveOwner14(d,a,h.d);Object.assign(a,{lane:h.lane,x:h.x,y:h.y,dir:h.dir,initial:h.initial,route14:null,manual14:!!h.parked,driveSpeed14:0});}}
+function resetTraffic14(){hold27.clear();pending26.length=0;order26=0;transfers14.length=0;locks14.clear();trips14=0;for(const [a,h] of homes14){const d=zones.find(q=>q.actors.includes(a));moveOwner14(d,a,h.d);Object.assign(a,{lane:h.lane,x:h.x,y:h.y,dir:h.dir,initial:h.initial,route14:null,manual14:!!h.parked,driveSpeed14:0,retryAt24:0,queueOrder26:null});}}
 // Steering: W accelerate, S brake/reverse, A/D steer, Space hard brake. Independent of camera aim.
 function angleDiff14(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b));}
 function alignRide14(a,yaw){if(!seat13||seat13.a!==a)return;const delta=angleDiff14(yaw,seat13.yaw14??yaw);seat13.yaw14=yaw;if(Math.abs(delta)>.00001){const lc=player.components['look-controls'];orient((lc?.yawObject?.rotation.y??player.object3D.rotation.y)+delta,lc?.pitchObject?.rotation.x??player.object3D.rotation.x);}}
-function toggleDriver14(){if(seat13?.kind!=='ride'){toast13('乗車してからGを押してください');return;}const {d,a}=seat13;if(!driveKeys14.has(a.key)){toast13('このモビリティは自動走行専用です');return;}if(!a.manual14){releaseRoute14(a);a.manual14=true;a.driveSpeed14=0;a.v=0;toast13('手動運転：W アクセル / S ブレーキ・後退 / A D ハンドル / Space 強ブレーキ');return;}
+function toggleDriver14(){if(seat13?.kind!=='ride'){toast13('乗車してからGを押してください');return;}const {d,a}=seat13;if(!driveKeys14.has(a.key)){toast13('このモビリティは自動走行専用です');return;}if(!a.manual14){releaseRoute14(a);a.queueOrder26=null;a.manual14=true;a.driveSpeed14=0;a.v=0;toast13('手動運転：W アクセル / S ブレーキ・後退 / A D ハンドル / Space 強ブレーキ');return;}
  if(Math.abs(a.driveSpeed14||0)>.5){toast13('停止してから自動走行へ戻してください');return;}
  const p=worldPos14(d,a),yaw=a.el.object3D.rotation.y;let best=null;
  for(const q of zones){const zz=p.z-q.z;if(Math.abs(zz)>range-1)continue;const lanes=['side','chair'].includes(a.key)?[...q.sidewalks.filter(l=>l.w>=3).flatMap(l=>[-1,1].map(dir=>({x:l.x+l.w*.24,y:q.i===0?.22:.16,dir,t:'walk'})))]:q.lanes.filter(l=>l.t==='lane'||l.t==='side');if(a.key==='bike')lanes.push(...q.strips.filter(l=>l.t==='bike'));for(const l of lanes){const dx=Math.abs(q.x+l.x-p.x);if(dx>1.1||Math.abs(angleDiff14(yaw,l.dir<0?0:Math.PI))>.65)continue;if(!best||dx<best.dx)best={q,l,zz,dx};}}
- if(!best){toast13('地区内の車線に沿って停止すると自動走行に戻せます');return;}const {q,l,zz}=best;if(roadBlocked14(q,a,new T.Vector3(l.x,l.y||0,zz),l.dir<0?0:Math.PI)){toast13('車線に空きがありません');return;}moveOwner14(d,a,q);a.lane=l;a.x=l.x;a.dir=l.dir;a.y=l.y||0;a.el.object3D.position.set(l.x,a.y,zz);face11(a.el,0,l.dir);a.manual14=false;a.v=0;a.served=false;a.wait=0;toast13('自動走行に戻しました');}
+ if(!best){toast13('地区内の車線に沿って停止すると自動走行に戻せます');return;}const {q,l,zz}=best;if(roadBlocked14(q,a,new T.Vector3(l.x,l.y||0,zz),l.dir<0?0:Math.PI)){toast13('車線に空きがありません');return;}moveOwner14(d,a,q);if(a.cruise27&&!homes14.has(a)){a.initial=zz;homes14.set(a,{d:q,lane:l,x:l.x,y:l.y||0,dir:l.dir,initial:zz});}a.cruise27=false;a.lane=l;a.x=l.x;a.dir=l.dir;a.y=l.y||0;a.el.object3D.position.set(l.x,a.y,zz);face11(a.el,0,l.dir);a.manual14=false;a.v=0;a.served=false;a.wait=0;toast13('自動走行に戻しました');}
 function driverTick14(dt){if(seat13?.kind!=='ride'||!seat13.a.manual14||scene.is('vr-mode'))return;const {d,a}=seat13,p=a.el.object3D.position;const down=(...ks)=>ks.some(k=>keys8.has(k)),f=Number(down('KeyW','ArrowUp'))-Number(down('KeyS','ArrowDown')),steer=Number(down('KeyA','ArrowLeft'))-Number(down('KeyD','ArrowRight'));
- const cap=MAX_VEHICLE_KMH21/3.6,rev=Math.min(2.5,cap*.45);let v=a.driveSpeed14||0;const target=down('Space')?0:f>0?cap:f<0?-rev:0;const opposite=f!==0&&v*f<0,rate=down('Space')?9:opposite?5:f===0?1.4:2.5;v+=clamp(target-v,-rate*dt,rate*dt);if(opposite&&Math.sign(v)===f)v=0;
- const dist=v*dt,oldYaw=a.el.object3D.rotation.y,yaw=oldYaw+steer*Math.min(1.5,Math.abs(v)*.35)*Math.sign(v)*dt;const steps=Math.max(1,Math.ceil(Math.abs(dist)/.12));let travelled=0;
+ const cap=speedCap28(a.key),rev=Math.min(2.5,cap*.45);let v=clamp(a.driveSpeed14||0,-rev,cap);const target=down('Space')?0:f>0?cap:f<0?-rev:0;const opposite=f!==0&&v*f<0,rate=down('Space')?9:opposite?5:f===0?1.4:2.5;v+=clamp(target-v,-rate*dt,rate*dt);if(opposite&&Math.sign(v)===f)v=0;
+ const dist=v*dt,oldYaw=a.el.object3D.rotation.y,steerGain=Math.min(.85,Math.abs(v)*.20),yaw=oldYaw+steer*steerGain*Math.sign(v)*dt;const steps=Math.max(1,Math.ceil(Math.abs(dist)/.12));let travelled=0;
  for(let i=0;i<steps;i++){const next=p.clone();next.x-=Math.sin(yaw)*dist/steps;next.z-=Math.cos(yaw)*dist/steps;const x=d.x+next.x,z=d.z+next.z;if(Math.abs(x)>256||Math.abs(z)>144||roadBlocked14(d,a,next,yaw)){v=0;break;}p.copy(next);a.el.object3D.rotation.y=yaw;travelled+=dist/steps;}
  a.driveSpeed14=v;a.v=Math.abs(v);for(const w of a.el._wheels6||[])w.pivot.object3D.rotation.x-=travelled/w.r;}
 function vehicleCamera14(dt){const c=player.getObject3D('camera');if(!c)return;avatar9.root.object3D.visible=false;chairAvatar9.object3D.visible=false;let a=seat13?.a||follow5?.a,d=seat13?.d||follow5?.d,p,yaw,front,h;
  if(a){p=worldPos14(d,a);p.y=a.el.object3D.position.y;yaw=a.el.object3D.rotation.y;front=a.front;h=actorDims10[a.key]?.[1]||1.8;}else if(follow5?.human){p=researchRoot.position;yaw=researchRoot.rotation.y;front=.9;h=1.8;}else return;
  if(seat13?.kind==='ride'&&perspective9===0){c.position.set(0,0,0);c.quaternion.identity();c.updateMatrixWorld(true);return;}
- const lc=player.components['look-controls'],camYaw=lc?.yawObject?.rotation.y??player.object3D.rotation.y;const center=new T.Vector3(p.x,p.y+h*.6,p.z),distance=Math.max(4.5,front+3.4),side=perspective9===1?1:-1,desired=center.clone().add(new T.Vector3(Math.sin(camYaw)*distance*side,h*.65+1.15,Math.cos(camYaw)*distance*side));const delta=desired.clone().sub(center),len=delta.length();ray9.origin.copy(center);ray9.direction.copy(delta).normalize();let allowed=len;
+ const lc=player.components['look-controls'],camYaw=lc?.yawObject?.rotation.y??player.object3D.rotation.y;const scanView=lidarMode28&&a?.key==='bus'&&seat13?.a===a,center=new T.Vector3(p.x,p.y+h*.6,p.z),distance=Math.max(4.5,front+3.4)*(scanView?1.32:1),side=perspective9===1?1:-1,pitch=lc?.pitchObject?.rotation.x??player.object3D.rotation.x,orbit=scanView?clamp(-pitch,-.28,.85):0,radius=distance*Math.cos(orbit),desired=center.clone().add(new T.Vector3(Math.sin(camYaw)*radius*side,h*.65+1.15+(scanView?.65+distance*Math.sin(orbit):0),Math.cos(camYaw)*radius*side));const delta=desired.clone().sub(center),len=delta.length();ray9.origin.copy(center);ray9.direction.copy(delta).normalize();let allowed=len;
  for(const b of blockers9){if(b.containsPoint(center)||b.distanceToPoint(center)>len)continue;if(ray9.intersectBox(b,hit9))allowed=Math.min(allowed,Math.max(.25,center.distanceTo(hit9)-.2));}
  desired.copy(center).addScaledVector(ray9.direction,allowed);desired.y=Math.max(desired.y,.45);const parent=c.parent;parent.updateWorldMatrix(true,false);c.position.copy(parent.worldToLocal(desired.clone()));look9.lookAt(desired,center,up9);const worldQ=new T.Quaternion().setFromRotationMatrix(look9);c.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldQ));c.updateMatrixWorld(true);}
 let testVehicle15=null;
@@ -1213,7 +1311,7 @@ function initMirrors16(){
  if(mirrorSys16.failed)return false;if(mirrorSys16.ready)return true;
  try{
   const renderer=new T.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:true});
-  mirrorSys16.renderer=renderer;renderer.setPixelRatio(1);if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=false;
+  mirrorSys16.renderer=renderer;renderer.setPixelRatio(1);renderer.setSize(480,320,false);if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=false;
   for(const key of ['left','room','right']){
    const canvas=$('mirror-'+key+'-canvas16'),ctx=canvas.getContext('2d');if(!ctx)throw Error('mirror canvas unavailable');
    mirrorSys16.items[key]={canvas,ctx,cam:new T.PerspectiveCamera(30,2,.05,350)};
@@ -1230,14 +1328,14 @@ function mirrorPose19(key,a){
 function renderMirror16(key,d,a){
  const item=mirrorSys16.items[key],renderer=mirrorSys16.renderer;if(!item||!renderer)return;
  const {canvas,ctx,cam}=item, pose=mirrorPose19(key,a), origin=rideWorld16(d,a,pose),yaw=a.el.object3D.rotation.y;
- const w=Math.min(480,Math.max(180,Math.round(canvas.clientWidth*1.25))),h=Math.max(65,Math.round(w/(canvas.clientWidth/Math.max(1,canvas.clientHeight)||2)));
+ const w=Math.min(480,Math.max(180,Math.round(canvas.clientWidth*1.25))),h=Math.min(320,Math.max(65,Math.round(w/(canvas.clientWidth/Math.max(1,canvas.clientHeight)||2))));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
- if(renderer.domElement.width!==w||renderer.domElement.height!==h)renderer.setSize(w,h,false);
+ renderer.setViewport(0,0,w,h);renderer.setScissor(0,0,w,h);renderer.setScissorTest(true);
  cam.aspect=w/h;cam.fov=2*Math.atan(Math.tan(pose.hfov*Math.PI/360)/cam.aspect)*180/Math.PI;cam.updateProjectionMatrix();
  cam.position.set(origin.x,origin.y,origin.z);cam.rotation.order='YXZ';cam.rotation.set(-.04,yaw+pose.turn,0);
  const root=scene.object3D,oldEnv=root.environment;
- try{root.environment=null;renderer.render(root,cam);ctx.setTransform(-1,0,0,1,w,0);ctx.drawImage(renderer.domElement,0,0,w,h);}
- finally{root.environment=oldEnv;ctx.setTransform(1,0,0,1,0,0);}
+ try{root.environment=null;renderer.render(root,cam);ctx.setTransform(-1,0,0,1,w,0);ctx.drawImage(renderer.domElement,0,renderer.domElement.height-h,w,h,0,0,w,h);}
+ finally{root.environment=oldEnv;renderer.setScissorTest(false);ctx.setTransform(1,0,0,1,0,0);}
 }
 let mirrorFrame19=0,mirrorIndex19=0,mirrorActor19=null;
 function cockpitScan16(d,a){
@@ -1276,8 +1374,9 @@ function updateCockpit16(dt){
   $('bike-readout16').textContent=Math.round(v)+' km/h';
   cockpitTime16+=dt;
   mirrorFrame19+=dt;
-  if(mirrorFrame19>=.085&&!document.body.classList.contains('fullclean13')){
-   mirrorFrame19=0;const keys=mode==='car'?['left','right','room']:['left','right'];
+  const mirrorInterval28=dt>.055?.032:.0167;
+  if(mirrorFrame19>=mirrorInterval28&&!lidarMode28){
+   mirrorFrame19=Math.min(mirrorInterval28,mirrorFrame19-mirrorInterval28);const keys=mode==='car'?['left','right','room']:['left','right'];
    if(initMirrors16()){
     try{renderMirror16(keys[mirrorIndex19++%keys.length],s.d,a);}
     catch(e){mirrorSys16.failed=true;mirrorSys16.ready=false;mirrorSys16.renderer?.dispose();console.warn('Mirror rendering disabled:',e);}
@@ -1306,12 +1405,12 @@ for(const group of Object.values(densityGroups20))group.sort((a,b)=>a.densityRan
 function active20(a){return !a.densityOff20;}
 function protected20(a){return a===seat13?.a||a===follow5?.a||a.manual14||a.route14;}
 function owner20(a){return zones.find(d=>d.actors.includes(a));}
-function disable20(a){if(protected20(a))return false;releaseRoute14(a);a.densityOff20=true;a.el.object3D.visible=false;a.v=0;return true;}
+function disable20(a){if(protected20(a))return false;a.queueOrder26=null;releaseRoute14(a);a.densityOff20=true;a.el.object3D.visible=false;a.v=0;return true;}
 let spotCursor21=0;
 function spot20(d,a,lane){const y=lane.y||0,yaw=lane.dir<0?0:Math.PI,step=lane.t==='walk'?1.6:5.5,positions=[];
  for(let z=-51;z<=51;z+=step)if(Math.abs(z)>=8&&!(d.i===8&&Math.abs(z-d.railZ)<8))positions.push(z);
  const offset=spotCursor21++%positions.length;
- for(let i=0;i<positions.length;i++){const z=positions[(offset+i)%positions.length],p=new T.Vector3(lane.x,y,z);if(roadBlocked14(d,a,p,yaw))continue;return {p,z,yaw};}return null;}
+ for(let i=0;i<positions.length;i++){const z=positions[(offset+i)%positions.length],p=new T.Vector3(lane.x,y,z);if(roadBlocked14(d,a,p,yaw)||reservedSpot25(d,a,p,yaw))continue;return {p,z,yaw};}return null;}
 function restore20(a){const h=homes14.get(a);if(!h)return false;const d=owner20(a);if(!d)return false;const spot=spot20(h.d,a,h.lane);if(!spot)return false;moveOwner14(d,a,h.d);Object.assign(a,{lane:h.lane,x:h.x,y:h.y,dir:h.dir,v:0,forwardV23:0,avoidVX23:0,avoidVZ23:0,wait:0,served:false,densityOff20:false});spawn11(a.el,h.x,h.y,spot.z,0,h.dir);a.el.object3D.visible=true;return true;}
 let spawnCursor20=0;
 function addExtra20(kind){for(let j=0;j<zones.length;j++){const d=zones[(spawnCursor20+j)%zones.length];const lanes=kind==='road'?d.lanes.filter(l=>l.t==='lane'):[...new Set(densityGroups20.walk.filter(a=>a.key==='walk'&&homes14.get(a)?.d===d).map(a=>homes14.get(a).lane))];const shift=extras20[kind].length%Math.max(1,lanes.length);for(const l of [...lanes.slice(shift),...lanes.slice(0,shift)]){const key=kind==='road'?'car':'walk',front=kind==='road'?2.1:.25;const temp={key,front,lane:l,el:{object3D:{position:new T.Vector3(l.x,l.y||0,0),rotation:{y:l.dir<0?0:Math.PI}}}};const spot=spot20(d,temp,l);if(!spot)continue;const old=world;world=d.root;let a;try{if(kind==='road')a=add(d,car(l.x,spot.z,['#c9d1d7','#72889e','#c5b7a6','#8d9890'][extras20.road.length%4]),key,l,spot.z,front);else{const w=walker(l.x,spot.z,0,['#627a9c','#9d785f','#748f6b'][extras20.walk.length%3]);a=add(d,w.root,key,l,spot.z,front,w);}}finally{world=old;}if(!a)return false;decorateActor20(a);a.el.object3D.traverse(o=>{if(o.isMesh&&o.material!==shadowMat5&&o.material!==lightMat5&&o.material!==tailMat5){o.castShadow=!!shadowLight5?.visible;o.receiveShadow=!!shadowLight5?.visible;}});homes14.set(a,{d,lane:l,x:l.x,y:l.y||0,dir:l.dir,initial:spot.z});extras20[kind].push(a);spawnCursor20=(d.i+1)%zones.length;return true;}}
@@ -1433,17 +1532,17 @@ function clearance23(x,z,dir,hw,hl,items,look,margin){let best=look;for(const b 
 function sweep23(x,z,dx,dz,hw,hl,b,dt=0){const loX=b.x0-hw,hiX=b.x1+hw,loZ=b.z0-hl,hiZ=b.z1+hl;const vx=dx-(b.vx||0)*dt,vz=dz-(b.vz||0)*dt;let enter=0,exit=1;
  if(x>loX&&x<hiX&&z>loZ&&z<hiZ){const depth=(xx,zz)=>Math.max(0,Math.min(xx-loX,hiX-xx,zz-loZ,hiZ-zz));return depth(x+vx,z+vz)<depth(x,z)-1e-6?1:0;}
  for(const [p,v,lo,hi] of [[x,vx,loX,hiX],[z,vz,loZ,hiZ]]){if(Math.abs(v)<1e-9){if(p<=lo||p>=hi)return 1;}else{const a=(lo-p)/v,c=(hi-p)/v;enter=Math.max(enter,Math.min(a,c));exit=Math.min(exit,Math.max(a,c));if(exit<=enter)return 1;}}return enter>=1||exit<=0?1:Math.max(0,enter-1e-4);}
-function sidewalkPlan23(s,items,dt){const {x,z,dir,home,lo,hi,hw,hl,v,target,gap}=s;const look=Math.max(8,Math.min(62,v*v/6+v*1.3+6));const margin=Math.max(.18,Math.min(5,gap));const lateral=Math.min(1.25,target);const current=clamp(x,lo,hi);const candidates=[current,clamp(home,lo,hi),lo,hi];for(let i=lo+.28;i<hi;i+=.28)candidates.push(i);
+function sidewalkPlan23(s,items,dt){const {x,z,dir,home,lo,hi,hw,hl,v,target,gap}=s;const look=Math.max(8,Math.min(62,v*v/6+v*1.3+6));const margin=Math.max(.18,Math.min(5,gap));const lateral=Math.min(1.25,target);const current=clamp(x,lo,hi);const free=clearance23(current,z,dir,hw,hl,items,look,margin)>=Math.min(look,Math.max(4,v*v/6+3))&&Math.abs(current-home)<.12;const candidates=free?[current]:[current,clamp(home,lo,hi),lo,hi];if(!free)for(let i=lo+.28;i<hi;i+=.28)candidates.push(i);
  let best=current,score=-Infinity;for(const c of candidates){const dx=c-x;let sideOK=true;for(const b of items){if(sweep23(x,z,dx,0,hw,hl,b)<.999){sideOK=false;break;}}if(!sideOK&&Math.abs(dx)>.001)continue;const clear=clearance23(c,z,dir,hw,hl,items,look,margin);const rank=clear-1.4*Math.abs(c-home)-.85*Math.abs(dx);if(rank>score){score=rank;best=c;}}
- let dx=clamp(best-x,-lateral*dt,lateral*dt);if(target<=0)dx=0;let f=1;for(const b of items)f=Math.min(f,sweep23(x,z,dx,0,hw,hl,b,dt));dx*=f;
+ let dx=clamp(best-x,-lateral*dt,lateral*dt);if(target<=0)dx=0;let f=1;for(const b of items)f=Math.min(f,sweep23(x,z,dx,0,hw,hl,b,dt),sweep23(x,z,dx,0,hw,hl,b));dx*=f;
  const clear=Math.min(clearance23(x,z,dir,hw,hl,items,look,margin),clearance23(x+dx,z,dir,hw,hl,items,look,margin));
- const desired=Math.min(target,Math.sqrt(2*3*Math.max(0,clear)));let forward=Math.min(Math.max(0,v+clamp(desired-v,-3*dt,1.2*dt))*dt,clear);if(target>0&&v<=target+1e-6)forward=Math.min(forward,Math.sqrt(Math.max(0,(target*dt)**2-dx*dx)));let dz=dir*forward;
- f=1;for(const b of items)f=Math.min(f,sweep23(x,z,dx,dz,hw,hl,b,dt));dx*=f;dz*=f;
+ const desired=Math.min(target,Math.sqrt(2*3*Math.max(0,clear)));let forward=Math.min(Math.max(0,v+clamp(desired-v,-3*dt,1.2*dt))*dt,clear);forward=Math.min(forward,Math.sqrt(Math.max(0,(target*dt)**2-dx*dx)));let dz=dir*forward;
+ f=1;for(const b of items)f=Math.min(f,sweep23(x,z,dx,dz,hw,hl,b,dt),sweep23(x,z,dx,dz,hw,hl,b));dx*=f;dz*=f;
  return {dx,dz,v:Math.abs(dz)/dt,actual:Math.hypot(dx,dz)/dt,state:target<=0?'停止':Math.abs(dx)>.001?'回避・すれ違い':Math.abs(dz)<.001?'安全確認・待機':desired<target-.05?'譲歩・減速':'走行'};}
 function avoidItems23(d,sw,p,hw,hl,h,v,own){const out=[],xmin=d.x+sw.left-hw-2,xmax=d.x+sw.right+hw+2,look=Math.max(13,Math.min(78,v*v/6+v*1.3+13)),zmin=p.z-look,zmax=p.z+look;
  const add=(b,vx=0,vz=0,moving=false)=>{if(b.y1<=p.y+.045||b.y0>=p.y+h||b.x1<xmin||b.x0>xmax||b.z1<zmin||b.z0>zmax)return;out.push({...b,vx,vz,moving});};
  const found=new Set();for(let ix=Math.floor(xmin/cell10);ix<=Math.floor(xmax/cell10);ix++)for(let iz=Math.floor(zmin/cell10);iz<=Math.floor(zmax/cell10);iz++)for(const b of grid10.get(ix+','+iz)||[])if(!found.has(b)){found.add(b);if(!b.snow||$('snow-toggle').checked)add(b);}
- for(const a of d.actors){if(a===own||a.densityOff20||a.el.object3D.visible===false)continue;const q=a.el.object3D.position;if(d.x+q.x<xmin-4||d.x+q.x>xmax+4||d.z+q.z<zmin-6||d.z+q.z>zmax+6)continue;const yaw=a.el.object3D.rotation.y,s=a.manual14?(a.driveSpeed14||0):(a.v||0);add(actorBox10(d,a),a.key==='robot'?(a.avoidVX23||0):-Math.sin(yaw)*s,a.key==='robot'?(a.avoidVZ23||0):-Math.cos(yaw)*s,true);}
+ for(const a of d.actors){if(a===own||a.densityOff20||a.el.object3D.visible===false)continue;const q=a.el.object3D.position;if(d.x+q.x<xmin-4||d.x+q.x>xmax+4||d.z+q.z<zmin-6||d.z+q.z>zmax+6)continue;const yaw=a.el.object3D.rotation.y,s=a.manual14?(a.driveSpeed14||0):(a.v||0);add(actorBox10(d,a),a.lane.t==='walk'&&!a.manual14?(a.avoidVX23||0):-Math.sin(yaw)*s,a.lane.t==='walk'&&!a.manual14?(a.avoidVZ23||0):-Math.cos(yaw)*s,true);}
  if(d.cross){const c=d.cross,q=c.w.root.object3D.position;add(bounds10(d.x+q.x,q.y,d.z+q.z,.52,1.75,.52),c.active?(c.riskV22||0):0,0,true);}
  for(const e of d.cones)if(e.object3D.visible!==false){const q=e.object3D.position;add(bounds10(d.x+q.x,q.y,d.z+q.z,.43,.61,.43));}
  for(const e of d.parked10||[])if(e.object3D.visible!==false){const q=e.object3D.position;add(bounds10(d.x+q.x,q.y,d.z+q.z,1.95,1.53,4.2));}
@@ -1462,9 +1561,201 @@ function humanWalk23(dt){const d=research.zone,l=research.lane,p=researchRoot.po
 // Reciprocal yield for ordinary sidewalk traffic, so it cannot simply walk through a stopped robot.
 function sidewalkYield23(d,a,p,dir){const bb=actorBox10(d,a),x=d.x+p.x,z=d.z+p.z;let limit=Infinity;const consider=b=>{if(bb.y1<=b.y0||bb.y0>=b.y1||bb.x0>=b.x1+.08||bb.x1<=b.x0-.08)return;const far=dir>0?b.z1-z:z-b.z0;if(far<=0)return;const near=dir>0?b.z0-z:z-b.z1;limit=Math.min(limit,Math.max(0,near-a.front-.12));};for(const o of d.actors)if(o!==a&&o.key==='robot'&&!o.densityOff20&&o.el.object3D.visible!==false)consider(actorBox10(d,o));if(research.visible&&!research.compare&&research.zone===d&&research.band===0)consider(humanBox23());return limit;}
 
-function start(){select(5);visibility();environment5();for(const d of zones){for(const a of d.actors)spawn11(a.el,a.x,a.y,a.initial,0,a.dir);if(d.cross)spawn11(d.cross.w.root,d.cross.from,d.i===0?.22:.16,0,1,0);updateSignal(d,0);updateRail(d,0);}updateJunctions15();}
+
+// Continuous traffic on the three east-west roads and the two outer connecting roads.
+// Left-hand travel; all paths are closed loops (no vehicle teleport at intersections).
+const cruisePaths27=[];
+for(const [top,bottom] of [[-137,0],[0,137]])for(const dir of [1,-1]){
+ const half=z=>z===0?10:7,zt=top-dir*half(top)/2,zb=bottom+dir*half(bottom)/2,xl=-252-dir*2,xr=252+dir*2;
+ const start={x:-150,z:zt};const pts=dir===1?[start,{x:xr,z:zt},{x:xr,z:zb},{x:xl,z:zb},{x:xl,z:zt},start]:[start,{x:xl,z:zt},{x:xl,z:zb},{x:xr,z:zb},{x:xr,z:zt},start];
+ cruisePaths27.push(path14(pts));
+}
+const cruiseActors27=[];let cruiseClock27=0,cruiseCursor27=0;
+function cruiseGap27(d,a,r){const p=worldPos14(d,a),v=sample14(r.path,Math.min(r.path.total,r.s+.3)),dx=-Math.sin(v.yaw),dz=-Math.cos(v.yaw);let gap=Infinity;
+ for(const q of zones)for(const o of q.actors){if(o===a||o.densityOff20||o.el.object3D.visible===false)continue;const op=worldPos14(q,o),x=op.x-p.x,z=op.z-p.z,forward=x*dx+z*dz;if(forward<=0||forward>20||Math.abs(x*dz-z*dx)>(actorDims10[a.key][0]+(actorDims10[o.key]?.[0]||.75))*.5+.2)continue;const ob=actorBox10(q,o),ext=(Math.abs(dx)*(ob.x1-ob.x0)+Math.abs(dz)*(ob.z1-ob.z0))*.5;gap=Math.min(gap,Math.max(0,forward-a.front-ext-1.1));}return gap;}
+function cruiseSpot27(a,path,d){const gates=routeGates27(path,a.front);for(let i=0;i<48;i++){const s=(path.total*((cruiseCursor27++*.61803398875)%1));if(s<8||s>path.total-8||gates.some(g=>s>=g.stop-7&&s<=g.clear+7))continue;const v=sample14(path,s),p=new T.Vector3(v.x-d.x,0,v.z-d.z);if(roadBlocked14(d,a,p,v.yaw,true)||reservedSpot25(d,a,p,v.yaw))continue;return {s,v,p};}return null;}
+function placeCruise27(a,path,d,spot){a.route14=configureRoute27(a,{path,s:spot.s,cruise27:true});a.densityOff20=false;a.v=0;a.manual14=false;a.el.object3D.visible=true;a.el.object3D.position.copy(spot.p);a.el.object3D.rotation.y=spot.v.yaw;a.waitReason25='幹線道路走行中';a.cruise27=true;a.cruisePath27=path;}
+function spawnCruise27(){const d=zones[3],index=cruiseActors27.length,oldActor=cruiseActors27.find(a=>a.cruise27&&a.densityOff20&&!a.manual14),path=oldActor?.cruisePath27||cruisePaths27[index%4],key=oldActor?.key||(['car','car','moto','car','bus','car','road','bike'][index%8]),front=oldActor?.front||({car:2.1,bus:3.3,moto:1.1,road:.6,bike:.85}[key]);const temp=oldActor||{key,front,el:{object3D:{position:new T.Vector3(0,0,0),rotation:{y:0}}}};const spot=cruiseSpot27(temp,path,d);if(!spot)return false;
+ if(oldActor){placeCruise27(oldActor,path,d,spot);return true;}
+ const before=world;world=d.root;let a;try{const el=key==='bus'?bus(spot.p.x,spot.p.z):key==='moto'?motorcycle(spot.p.x,spot.p.z):key==='bike'?bicycle(spot.p.x,spot.p.z):key==='road'?scooter(spot.p.x,spot.p.z,0,0,'#53b779','#e5a43b'):car(spot.p.x,spot.p.z,['#d9e0e4','#69849b','#b68e70','#859782'][index%4]);a=add(d,el,key,{t:'corridor',x:spot.p.x,y:0,dir:-1,w:4},spot.p.z,front);}finally{world=before;}
+ decorateActor20(a);cruiseActors27.push(a);placeCruise27(a,path,d,spot);return true;}
+function cruiseCount27(){return cruiseActors27.filter(a=>!a.densityOff20&&a.route14?.cruise27).length;}
+function cruisePopulation27(dt){cruiseClock27+=dt;if(cruiseClock27<.45)return;cruiseClock27=0;const target=Number($('cruise-count27').value);let n=cruiseCount27();if(n<target)spawnCruise27();else if(n>target){for(const a of [...cruiseActors27].reverse()){if(n<=target)break;if(!a.route14?.cruise27||a===seat13?.a||a===follow5?.a||a.route14.held27.length)continue;releaseRoute14(a);a.densityOff20=true;a.el.object3D.visible=false;a.v=0;n--;}}
+ $('cruise-value27').textContent=target+'台（走行中 '+cruiseCount27()+'台）';}
+function resetCruise27(){for(const a of cruiseActors27){if(!a.cruise27)continue;releaseRoute14(a);a.manual14=false;a.densityOff20=true;a.el.object3D.visible=false;a.v=0;} $('cruise-count27').value=24;cruiseClock27=.45;}
+$('cruise-count27').addEventListener('input',()=>{$('cruise-value27').textContent=$('cruise-count27').value+'台（走行中 '+cruiseCount27()+'台）';});
+
+// V21: spawn at the readable face of the district's existing sign. Search safe spaces on its sidewalk.
+function spawnAtSign28(d){
+ const sw=d.sidewalks[0],sx=d.x+sw.x-1.1,sz=d.z+48, candidates=[];
+ for(const dz of [7,6,8,5,9,4,10,3])for(const shift of [0,-.5,.5,-1,1,-1.5,1.5]){
+  const x=clamp(d.x+sw.x+shift,d.x+sw.left+.36,d.x+sw.right-.36),z=sz+dz;
+  const bs=[...staticNear10(x,z,3),...dynamicNear10(x,z,3)],y=floor10(x,z,.6,.65,bs);
+  if(!blocked10(x,y,z,1.8,.6,bs))candidates.push({x,y,z});
+ }
+ const q=candidates[0]||{x:d.x+sw.x,y:d.i===0?.22:.16,z:sz+7};
+ rig.object3D.position.set(q.x,0,q.z);player.object3D.position.set(0,q.y+1.62,0);orient(heading11(sx-q.x,sz-q.z),Math.atan2(3-q.y-1.62,Math.hypot(sx-q.x,sz-q.z)));
+}
+// Sidewalk traffic uses the same swept, reciprocal avoidance planner for every autonomous actor.
+function sidewalkActor28(d,a,dt){
+ const p=a.el.object3D.position,q={x:d.x+p.x,y:p.y,z:d.z+p.z},[w,h]=actorDims10[a.key]||[.65,1.8],len=a.front*2;
+ const r=sidewalkMove23(d,a.lane,q,w,h,len,Math.min(a.forwardV23||0,speeds[a.key]),speeds[a.key],a.key==='walk'?.20:.35,a,dt,d.z+a.dir*range);
+ p.x=q.x-d.x;p.z=q.z-d.z;a.v=r.actual;a.forwardV23=r.v;a.avoidVX23=r.loop?0:r.dx/dt;a.avoidVZ23=r.loop?0:r.dz/dt;a.avoidState23=r.state;
+ const yaw=yawAvoid23(r.dx,r.dz,a.dir);if(r.loop)a.el.object3D.rotation.y=heading11(0,a.dir);else if(yaw!==null)a.el.object3D.rotation.y=yaw;
+ for(const w of a.el._wheels6||[])w.pivot.object3D.rotation.x-=r.actual*dt/w.r;if(a.walker)gait(a.walker,dt,r.actual);
+}
+// Native fullscreen on the document, not the A-Frame scene: overlays remain in the fullscreen subtree.
+function focusWorld28(){clearKeys8();drag13=false;if(menuOpen12||scene.is('vr-mode'))return;const el=document.activeElement;if(el&&el!==scene.canvas)el.blur?.();if(scene.canvas){scene.canvas.tabIndex=0;scene.canvas.focus({preventScroll:true});}mouseMode13();}
+$('fullscreen28').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast13('全画面非対応：ブラウザのF11を使用してください');}catch(e){toast13('全画面にできませんでした。ブラウザのF11をお試しください');}finally{focusWorld28();}};
+let fullscreenCleanBefore28=null;
+document.addEventListener('fullscreenchange',()=>{const full=!!document.fullscreenElement;$('fullscreen28').textContent=full?'⛶ 全画面解除':'⛶ 全画面';if(full&&fullscreenCleanBefore28===null){fullscreenCleanBefore28=document.body.classList.contains('clean');document.body.classList.add('clean');}else if(!full&&fullscreenCleanBefore28!==null){document.body.classList.toggle('clean',fullscreenCleanBefore28);fullscreenCleanBefore28=null;}$('hide-ui').textContent=document.body.classList.contains('clean')?'UIを表示':'UIを隠す';focusWorld28();});
+window.addEventListener('resize',()=>{if(!menuOpen12)focusWorld28();});
+window.addEventListener('focus',()=>{if(!menuOpen12&&!editing8(document.activeElement))focusWorld28();});
+if(navigator.xr?.isSessionSupported)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{$('immersive28').hidden=!ok;}).catch(()=>{});
+$('immersive28').onclick=()=>{try{const p=scene.enterVR();p?.catch?.(()=>toast13('VRを開始できませんでした'));}catch(e){toast13('VRを開始できませんでした');}};
+// V21.3: 360-degree virtual returns, independently sampled and rendered as a 3D point cloud.
+let lidarMode28=false,lidarTime28=0,lidarError28=false,lidarPrevPerspective28=null;
+function lidarRide28(){return seat13?.kind==='ride'&&seat13.a?.key==='bus'&&seat13.a.el.object3D.visible!==false&&!scene.is('vr-mode')?seat13:null;}
+function updateLidarButton28(){const ok=!!lidarRide28(),btn=$('lidar-view28');btn.disabled=!ok;btn.style.opacity=ok?'1':'.55';btn.textContent=lidarMode28?'通常視点へ戻る（K）':(ok?'バスLiDAR視点（K）':'バス乗車時のみ LiDAR視点（K）');}
+function setLidar28(v){
+ if(v&&!lidarRide28()){toast13('LiDAR視点は自動運転バス乗車中のみ使用できます');return;}
+ if(v&&!lidarMode28){lidarPrevPerspective28=perspective9;if(!perspective9)setPerspective9(1);lidarError28=false;lidarNext29=0;lidarLast29=0;lidarRate29=0;lidarData29=null;lidarWork29=null;}
+ if(!v&&lidarMode28&&lidarRide28()&&lidarPrevPerspective28!==null)setPerspective9(lidarPrevPerspective28);
+ lidarMode28=!!v;$('lidar-layer28').hidden=!v;document.body.classList.toggle('lidar-view28',!!v);if(!v){lidarPrevPerspective28=null;lidarData29=null;lidarWork29=null;}updateLidarButton28();if(v)focusWorld28();
+}
+function toggleLidar28(){setLidar28(!lidarMode28);focusWorld28();}
+$('lidar-view28').onclick=toggleLidar28;
+scene.addEventListener('enter-vr',()=>setLidar28(false));
+function sensor28(){const s=lidarRide28();if(!s)return null;const {d,a}=s,yaw=a.el.object3D.rotation.y,p=worldPos14(d,a),local=rideWorld16(d,a,{x:0,y:3.34,z:-1.8});return {...local,yaw,own:a,name:d.name+'・自動運転バス',busX:p.x,busY:a.el.object3D.position.y,busZ:p.z,busD:d,busA:a};}
+const lidarPresets29={standard:[720,128],high:[1080,144],ultra:[1440,160]};
+const lidarClass29={car:0,bus:1,tram:1,train:1,walk:2,bike:3,moto:3,road:4,side:4,chair:5,robot:6,human:7,obstacle:8};
+const lidarColors29=['#ffdc46','#ff973d','#ed72ff','#54caff','#4ff3be','#b7a3ff','#9cff66','#ff697c','#f1ae7b'];
+const lidarRange29=72, lidarMax29=230400, lidarPos29=new Float32Array(lidarMax29*3),lidarRGB29=new Float32Array(lidarMax29*3);
+let lidarNext29=0,lidarLast29=0,lidarRate29=0,lidarData29=null,lidarRender29=null,lidarWork29=null;
+for(const id of ['lidar-hz29','lidar-density29'])$(id).addEventListener('change',()=>{lidarNext29=0;lidarWork29=null;if(lidarMode28)focusWorld28();});
+function lidarOverlap29(b,o,R){return b.x1>=o.x-R&&b.x0<=o.x+R&&b.z1>=o.z-R&&b.z0<=o.z+R;}
+// Each mobility is represented by the visible model's component surfaces, rather than a single collision cuboid.
+// Analytic boxes, ellipsoids and cylinders are derived from the current mesh transforms. Rounded meshes use their component bounds.
+function lidarMeshOK29(m){return m.isMesh&&!m.isInstancedMesh&&m.geometry?.attributes?.position&&!(m.material?.transparent&&m.material.opacity<.45)&&!m.isSkinnedMesh;}
+function lidarParts29(root,skip=new Set()){
+ const out=[];root.updateWorldMatrix(true,true);
+ const visit=m=>{if(!m.visible||skip.has(m))return;
+  if(lidarMeshOK29(m)){const g=m.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
+   if(bb&&!bb.isEmpty()){const size=bb.getSize(new T.Vector3()),center=bb.getCenter(new T.Vector3());
+    if(Math.min(size.x,size.y,size.z)>.009&&size.x*size.y*size.z>.000015){const typ=g.type||'',kind=/Sphere|Icosahedron|Octahedron/.test(typ)?'sphere':/Cylinder|Cone/.test(typ)?'cyl':'box';
+     const scale=kind==='sphere'?size.clone().multiplyScalar(.5):kind==='cyl'?new T.Vector3(size.x*.5,size.y,size.z*.5):size;
+     const mat=m.matrixWorld.clone().multiply(new T.Matrix4().compose(center,new T.Quaternion(),scale)),worldBB=bb.clone().applyMatrix4(m.matrixWorld);
+     out.push({x0:worldBB.min.x,x1:worldBB.max.x,y0:worldBB.min.y,y1:worldBB.max.y,z0:worldBB.min.z,z1:worldBB.max.z,lidarMatrix28:mat,lidarInverse28:mat.clone().invert(),lidarShape28:kind});
+    }
+   }
+  }
+  for(const c of m.children)visit(c);
+ };visit(root);return out;
+}
+function lidarBoxes28(o,R){
+ const out=[],skip=new Set(zones.flatMap(d=>d.lidars.map(l=>l.root.object3D)));
+ for(const b of staticNear10(o.x,o.z,R))if(b.y1>.035&&b.y1-b.y0>.025&&lidarOverlap29(b,o,R))out.push(b);
+ const add=(b,label,key,root)=>{if(!lidarOverlap29(b,o,R))return;const target={...b,label,key};
+  const parts=root?lidarParts29(root,skip):[];
+  if(parts.length){target.x0=Infinity;target.x1=-Infinity;target.y0=Infinity;target.y1=-Infinity;target.z0=Infinity;target.z1=-Infinity;for(const p of parts){target.x0=Math.min(target.x0,p.x0);target.x1=Math.max(target.x1,p.x1);target.y0=Math.min(target.y0,p.y0);target.y1=Math.max(target.y1,p.y1);target.z0=Math.min(target.z0,p.z0);target.z1=Math.max(target.z1,p.z1);p.target29=target;}target.parts29=parts;}
+  out.push(target);
+ };
+ for(const d of zones){for(const a of d.actors){if(a===o.own||a.densityOff20||a.el.object3D.visible===false)continue;add(actorBox10(d,a),rideNames13[a.key]||specs[a.key]?.[0]||a.key,a.key,a.el.object3D);}
+  for(const e of d.parked10||[]){if(e.object3D.visible===false)continue;const p=e.object3D.position;add(bounds10(d.x+p.x,p.y,d.z+p.z,1.95,1.53,4.2),'駐車車両','car',e.object3D);}
+  if(d.cross){const p=d.cross.w.root.object3D.position;add(bounds10(d.x+p.x,p.y,d.z+p.z,.52,1.75,.52),'歩行者','walk',d.cross.w.root.object3D);}
+  if(d.train?.object3D.visible){const p=d.train.object3D.position;add(bounds10(d.x+p.x,p.y,d.z+p.z,13.1,3.15,2.65),'鉄道','train',d.train.object3D);}
+  for(const e of d.cones)if(e.object3D.visible!==false){const p=e.object3D.position;add(bounds10(d.x+p.x,p.y,d.z+p.z,.43,.61,.43),'障害物','obstacle',e.object3D);}}
+ if(research.visible&&!research.compare)add(humanBox23(),'ヒューマノイド','human',researchRoot);
+ return out;
+}
+function rayXZ28(o,dx,dz,b,R){let lo=.06,hi=R;
+ if(Math.abs(dx)<1e-9){if(o.x<b.x0||o.x>b.x1)return null;}else{const a=(b.x0-o.x)/dx,c=(b.x1-o.x)/dx;lo=Math.max(lo,Math.min(a,c));hi=Math.min(hi,Math.max(a,c));if(lo>hi)return null;}
+ if(Math.abs(dz)<1e-9){if(o.z<b.z0||o.z>b.z1)return null;}else{const a=(b.z0-o.z)/dz,c=(b.z1-o.z)/dz;lo=Math.max(lo,Math.min(a,c));hi=Math.min(hi,Math.max(a,c));if(lo>hi)return null;}
+ return {lo,hi,b};
+}
+function lidarCandidates29(boxes,o,dx,dz,R){const out=[];for(const b of boxes){const broad=rayXZ28(o,dx,dz,b,R);if(!broad)continue;if(b.parts29){for(const p of b.parts29){const r=rayXZ28(o,dx,dz,p,R);if(r)out.push(r);}}else out.push(broad);}
+ // Precompute sensor and horizontal-ray coordinates in each primitive's space, reused for all elevation channels.
+ for(const r of out){const b=r.b;if(!b.lidarMatrix28)continue;const e=(b.lidarInverse28??=b.lidarMatrix28.clone().invert()).elements;
+  r.local=[e[0]*o.x+e[4]*o.y+e[8]*o.z+e[12],e[1]*o.x+e[5]*o.y+e[9]*o.z+e[13],e[2]*o.x+e[6]*o.y+e[10]*o.z+e[14],e[0]*dx+e[8]*dz,e[1]*dx+e[9]*dz,e[2]*dx+e[10]*dz,e[4],e[5],e[6]];
+ }out.sort((a,b)=>a.lo-b.lo);return out;
+}
+function lidarShapeHit29(r,tan,near,far){if(!r.local)return near;
+ const [x,y,z,u0,v0,w0,u1,v1,w1]=r.local,u=u0+u1*tan,v=v0+v1*tan,w=w0+w1*tan,kind=r.b.lidarShape28;
+ let lo=near,hi=far;
+ // Local slabs use the same horizontal ray parameter as the world ray.
+ const slab=(p,d,min,max)=>{if(Math.abs(d)<1e-10)return p>=min&&p<=max;const a=(min-p)/d,b=(max-p)/d;lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));return lo<=hi;};
+ if(kind==='box')return slab(x,u,-.5,.5)&&slab(y,v,-.5,.5)&&slab(z,w,-.5,.5)?lo:Infinity;
+ const sphere=kind==='sphere';if(!sphere&&!slab(y,v,-.5,.5))return Infinity;
+ const A=u*u+w*w+(sphere?v*v:0),B=x*u+z*w+(sphere?y*v:0),C=x*x+z*z+(sphere?y*y:0)-1;if(A<1e-12)return C<=0?lo:Infinity;
+ const D=B*B-A*C;if(D<0)return Infinity;const q=Math.sqrt(D);lo=Math.max(lo,(-B-q)/A);hi=Math.min(hi,(-B+q)/A);return lo<=hi?lo:Infinity;
+}
+function return29(o,tan,candidates,R){const limit=R/Math.sqrt(1+tan*tan);let best=limit+.001,hit=null;
+ if(tan<-.0001){const ground=(.015-o.y)/tan;if(ground>=.06&&ground<=limit)best=ground;}
+ for(const r of candidates){if(r.lo>=best)break;const b=r.b;let lo=r.lo,hi=Math.min(r.hi,best);if(Math.abs(tan)<1e-9){if(o.y<b.y0||o.y>b.y1)continue;}else{const a=(b.y0-o.y)/tan,c=(b.y1-o.y)/tan;lo=Math.max(lo,Math.min(a,c));hi=Math.min(hi,Math.max(a,c));}if(lo>hi||lo>=best)continue;const t=lidarShapeHit29(r,tan,lo,hi);if(t<best){best=t;hit=b;}}
+ return best<=limit?{r:best,b:hit}:null;
+}
+const lidarPal29=new Map();
+function lidarColor29(dist,surface,object){const i=Math.min(127,Math.floor(dist/lidarRange29*128)),key=i+128*(object?2:surface?1:0);if(lidarPal29.has(key))return lidarPal29.get(key);
+ const t=i/127, c=new T.Color(); // close green, mid cyan, distant blue; brighter returns on obstacles.
+ c.setHSL((.285+.36*t-(surface?.045:0)),.92,object?.51:surface?.42:.32);lidarPal29.set(key,c);return c;}
+// Angular broad phase avoids testing every world object against every ray.
+function lidarBins29(boxes,o,cols,R){const bins=Array.from({length:cols},()=>[]),step=2*Math.PI/cols;
+ for(const b of boxes){const dx=(b.x0+b.x1)/2-o.x,dz=(b.z0+b.z1)/2-o.z,r=Math.hypot(b.x1-b.x0,b.z1-b.z0)/2,d=Math.hypot(dx,dz);if(d-r>R)continue;
+  if(d<=r+.001){for(const bin of bins)bin.push(b);continue;}
+  const az=Math.atan2(dx,-dz)+o.yaw,half=Math.asin(Math.min(1,r/d)),lo=Math.floor((az-half)/step),hi=Math.ceil((az+half)/step);
+  for(let i=lo;i<=hi;i++)bins[(i%cols+cols)%cols].push(b);
+ }return bins;
+}
+function beginLidarScan29(o){const R=lidarRange29,boxes=lidarBoxes28(o,R),[cols,rows]=lidarPresets29[$('lidar-density29').value]||lidarPresets29.high;
+ return {o,cols,rows,bins:lidarBins29(boxes,o,cols,R),tangents:Array.from({length:rows},(_,j)=>Math.tan((-48+76*j/(rows-1))*Math.PI/180)),i:0,n:0,reflections:0,hits:new Map(),rays:cols*rows,actor:o.own};}
+function stepLidarScan29(s,budget=Infinity){const end=performance.now()+budget,R=lidarRange29,o=s.o;
+ for(;s.i<s.cols;s.i++){const az=s.i*2*Math.PI/s.cols,dx=Math.sin(az-o.yaw),dz=-Math.cos(az-o.yaw),candidates=lidarCandidates29(s.bins[s.i],o,dx,dz,R);
+  for(const tan of s.tangents){const r=return29(o,tan,candidates,R);if(!r)continue;const dist=r.r*Math.sqrt(1+tan*tan),b=r.b?.target29||r.b,c=lidarColor29(dist,!!r.b,!!b?.label),k=s.n*3;
+   lidarPos29[k]=o.x+dx*r.r;lidarPos29[k+1]=o.y+tan*r.r;lidarPos29[k+2]=o.z+dz*r.r;lidarRGB29[k]=c.r;lidarRGB29[k+1]=c.g;lidarRGB29[k+2]=c.b;s.n++;
+   if(b?.label){s.reflections++;s.hits.set(b,Math.min(s.hits.get(b)??Infinity,dist));}
+  }
+  if((s.i&7)===7&&performance.now()>=end){s.i++;break;}
+ }return s.i>=s.cols;}
+function lidarScan29(o){const s=beginLidarScan29(o);stepLidarScan29(s);return s;}
+function initLidarRender29(){if(lidarRender29)return lidarRender29;
+ const canvas=$('lidar-gl29'),renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(1);renderer.setClearColor(0x020610,1);if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;
+ const root=new T.Scene();root.background=new T.Color(0x020610);root.add(new T.HemisphereLight(0xc8e5ff,0x394358,2.0));const sun=new T.DirectionalLight(0xe1f5ff,2);sun.position.set(-5,12,7);root.add(sun);
+ const geo=new T.BufferGeometry(),pa=new T.BufferAttribute(lidarPos29,3),ca=new T.BufferAttribute(lidarRGB29,3);pa.setUsage(T.DynamicDrawUsage);ca.setUsage(T.DynamicDrawUsage);geo.setAttribute('position',pa);geo.setAttribute('color',ca);geo.setDrawRange(0,0);
+ const pts=new T.Points(geo,new T.PointsMaterial({size:1.35,sizeAttenuation:false,vertexColors:true,depthTest:true,depthWrite:true}));pts.frustumCulled=false;root.add(pts);
+ const lines=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({vertexColors:true,depthTest:true,transparent:true,opacity:.95}));lines.frustumCulled=false;root.add(lines);
+ const bus=new T.Group();root.add(bus);return lidarRender29={renderer,root,geo,pa,ca,pts,lines,bus,busActor:null,meshes:[],camera:new T.PerspectiveCamera(),w:0,h:0};
+}
+function lidarBus29(r,a){const src=a.el.object3D,skip=new Set(zones.flatMap(d=>d.lidars.map(l=>l.root.object3D)));src.updateWorldMatrix(true,true);
+ if(r.busActor!==a){r.bus.clear();r.meshes=[];r.busActor=a;const visit=m=>{if(!m.visible||skip.has(m))return;if(lidarMeshOK29(m)){const q=new T.Mesh(m.geometry,m.material);q.matrixAutoUpdate=false;q.frustumCulled=false;r.bus.add(q);r.meshes.push([m,q]);}for(const c of m.children)visit(c);};visit(src);}
+ for(const [m,q] of r.meshes){q.matrix.copy(m.matrixWorld);q.matrixWorldNeedsUpdate=true;q.visible=m.visible;}
+}
+const lidarEdges29=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+function lidarBoxColor29(b){return lidarColors29[lidarClass29[b.key]??8];}
+function updateLidarGPU29(r,data){r.geo.setDrawRange(0,data.n);r.pa.needsUpdate=true;r.ca.needsUpdate=true;
+ const p=[],c=[];for(const [b] of data.hits){const corners=[];for(const y of [b.y0,b.y1])for(const [x,z] of [[b.x0,b.z0],[b.x1,b.z0],[b.x1,b.z1],[b.x0,b.z1]])corners.push([x,y,z]);const color=new T.Color(lidarBoxColor29(b));for(const [i,j] of lidarEdges29){p.push(...corners[i],...corners[j]);c.push(color.r,color.g,color.b,color.r,color.g,color.b);}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));r.lines.geometry.dispose();r.lines.geometry=g;
+}
+function lidarDraw28(r,o){const src=player.getObject3D('camera');if(!src||!lidarData29)return;const canvas=$('lidar-canvas28'),w=Math.max(1,Math.min(1920,canvas.clientWidth)),h=Math.max(1,Math.round(w*canvas.clientHeight/Math.max(1,canvas.clientWidth)));if(r.w!==w||r.h!==h){r.w=w;r.h=h;r.renderer.setSize(w,h,false);canvas.width=w;canvas.height=h;}
+ const cam=r.camera;src.updateWorldMatrix(true,false);src.getWorldPosition(cam.position);src.getWorldQuaternion(cam.quaternion);cam.projectionMatrix.copy(src.projectionMatrix);cam.projectionMatrixInverse.copy(src.projectionMatrixInverse);cam.updateMatrixWorld(true);
+ lidarBus29(r,o.own);r.renderer.render(r.root,cam);const ctx=canvas.getContext('2d');ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.textBaseline='bottom';
+ const v=new T.Vector3(),screen=new T.Vector3();for(const [b,dist] of lidarData29.hits){v.set((b.x0+b.x1)/2,b.y1+.15,(b.z0+b.z1)/2);screen.copy(v).project(cam);if(screen.z< -1||screen.z>1||Math.abs(screen.x)>1||Math.abs(screen.y)>1)continue;const x=(screen.x+1)*w/2,y=(1-screen.y)*h/2,label=b.label+' '+dist.toFixed(1)+'m';ctx.fillStyle='rgba(2,9,18,.8)';ctx.fillRect(x-3,y-15,ctx.measureText(label).width+6,17);ctx.fillStyle=lidarBoxColor29(b);ctx.fillText(label,x,y-1);}
+}
+function lidarTick28(dt){if(lidarMode28&&!lidarRide28()){setLidar28(false);return;}if(!lidarMode28||lidarError28)return;
+ try{const o=sensor28(),r=initLidarRender29(),now=performance.now(),hz=Number($('lidar-hz29').value)||10;
+  if(lidarWork29?.actor!==o.own)lidarWork29=null;if(lidarData29&&lidarData29.actor!==o.own){lidarData29=null;lidarNext29=0;}
+  if(!lidarWork29&&(!lidarData29||lidarData29.actor!==o.own||now>=lidarNext29)){lidarWork29=beginLidarScan29(o);lidarWork29.started=now;}
+  // Spread expensive scanning over frames; the camera remains independent of scan frequency.
+  if(lidarWork29&&stepLidarScan29(lidarWork29,Math.min(9,6+hz*.1))){
+   const end=performance.now(),last=lidarLast29;lidarLast29=end;if(last){const rate=1000/Math.max(1,end-last);lidarRate29=lidarRate29?lidarRate29*.7+rate*.3:rate;}
+   const d=lidarWork29;lidarData29={n:d.n,hits:d.hits,reflections:d.reflections,rays:d.rays,actor:d.actor};updateLidarGPU29(r,lidarData29);lidarNext29=Math.max(d.started+1000/hz,end);lidarWork29=null;
+   const rate=lidarRate29?lidarRate29.toFixed(1):'計測中';$('lidar-title28').textContent='LiDAR 360° ｜ '+d.n.toLocaleString()+'点 / '+d.hits.size+'件検知 ｜ '+rate+' Hz（実測） ｜ 左ドラッグ・Kで戻る';$('lidar-stats29').textContent='走査 '+d.rays.toLocaleString()+'方向 / 反射 '+d.n.toLocaleString()+'点（移動主体等 '+d.reflections.toLocaleString()+'点） / 実測 '+rate+' Hz';
+  }
+  if(!lidarData29){$('lidar-title28').textContent='LiDAR 360° ｜ 初回走査中… ｜ Kで戻る';lidarData29={n:0,hits:new Map(),actor:o.own,reflections:0,rays:0};updateLidarGPU29(r,lidarData29);}
+  lidarDraw28(r,o);
+ }catch(e){lidarError28=true;setLidar28(false);console.warn('LiDAR view disabled',e);toast13('LiDAR表示を停止しました（描画エラー）');}}
+function start(){select(5);visibility();environment5();for(const d of zones){for(const a of d.actors)spawn11(a.el,a.x,a.y,a.initial,0,a.dir);if(d.cross)spawn11(d.cross.w.root,d.cross.from,d.i===0?.22:.16,0,1,0);updateSignal(d,0);updateRail(d,0);}updateJunctions15();updateLidarButton28();}
 if(scene.hasLoaded)start();else scene.addEventListener('loaded',start,{once:true});
-AFRAME.registerComponent('world-simulation',{tick(time,ms){if(!scene.hasLoaded||!ms||menuOpen12)return;const dt=Math.min(ms/1000,.05);try{performanceTick20(ms);}catch(e){if(!perfFault20){perfFault20=true;console.warn('FPS optimization disabled',e);}}if(!paused){elapsed+=dt;for(const d of zones){updateRail(d,elapsed);updateSignal(d,dt);updateActors(d,dt);for(const l of d.lidars)l.scan.object3D.rotation.y+=dt*2.5;}finishTransfers14();junctionTime20+=dt;if(junctionTime20>=.10){junctionTime20=0;updateJunctions15();}researchTick(dt);try{densityTick20(dt);trainTick20();}catch(e){if(!densityFault20){densityFault20=true;console.warn('Traffic density update disabled',e);}}}if(!paused)driverTick14(dt);interactionTick13(dt);viewTick5(dt);movementTick8(dt);cameraTick9(dt);cameraEffects13(dt);uiTick13(dt);environmentTick5(dt,ms);tick6(dt);updateCockpit16(dt);hudTime+=dt;if(hudTime>.3){hudTime=0;researchStatus();riskUpdate22();if(!aerial){const p=player.object3D.position,r=rig.object3D.position;const x=p.x+r.x,z=p.z+r.z;let nearest=zones.reduce((a,b)=>Math.hypot(x-a.x,z-a.z)<Math.hypot(x-b.x,z-b.z)?a:b);if(nearest.i!==selected)select(nearest.i,false);}const d=zones[selected];$('net14').textContent='連続道路：10地区 / 交差点接続中 '+locks14.size+' 台 / 地区間移動 '+trips14+' 回';$('status').textContent=`${paused?'停止中':'走行中'} / ${Math.floor(elapsed)}秒\n現在地：${d.name}　車両信号：${['青','黄','赤'][d.car]||'青'}\n歩行者信号：${d.ped?'青':'赤'}${d.train?'　踏切：'+(d.railClosed?'閉':'開'):''}\n全地区の移動主体：${zones.reduce((n,z)=>n+z.actors.filter(a=>a.el.object3D.visible!==false).length+(z.cross?1:0)+(z.train?1:0),0)}体`;}}});scene.setAttribute('world-simulation','');
+AFRAME.registerComponent('world-simulation',{tick(time,ms){if(!scene.hasLoaded||!ms||menuOpen12)return;const dt=Math.min(ms/1000,.05);try{performanceTick20(ms);}catch(e){if(!perfFault20){perfFault20=true;console.warn('FPS optimization disabled',e);}}if(!paused){elapsed+=dt;for(const d of zones){updateRail(d,elapsed);updateSignal(d,dt);}for(const d of zones){updateActors(d,dt);for(const l of d.lidars)l.scan.object3D.rotation.y+=dt*2.5;}finishTransfers14();dispatchConnectors26();updateJunctions15();researchTick(dt);try{densityTick20(dt);trainTick20();cruisePopulation27(dt);}catch(e){if(!densityFault20){densityFault20=true;console.warn('Traffic density update disabled',e);}}}if(!paused)driverTick14(dt);interactionTick13(dt);viewTick5(dt);movementTick8(dt);cameraTick9(dt);cameraEffects13(dt);uiTick13(dt);environmentTick5(dt,ms);tick6(dt);updateCockpit16(Math.min(ms/1000,.15));lidarTick28(ms/1000);hudTime+=dt;if(hudTime>.3){hudTime=0;researchStatus();riskUpdate22();if(!aerial){const p=player.object3D.position,r=rig.object3D.position;const x=p.x+r.x,z=p.z+r.z;let nearest=zones.reduce((a,b)=>Math.hypot(x-a.x,z-a.z)<Math.hypot(x-b.x,z-b.z)?a:b);if(nearest.i!==selected)select(nearest.i,false);}const d=zones[selected];const waiting25=d.actors.filter(a=>networkActor14(a)&&!a.route14&&!a.manual14&&!a.densityOff20&&a.el.object3D.position.z*a.dir>=endStop24(a)-.01&&junctionAspect24(d,a.dir)===0&&speeds[a.key]>0);const reasons25=[...new Set(waiting25.map(a=>a.waitReason25).filter(Boolean))];$('net14').textContent='連続道路：10地区 / 交差点接続中 '+locks14.size+' 台 / 地区間移動 '+trips14+' 回 / 幹線周回 '+cruiseCount27()+' 台'+(waiting25.length?'\n現在地区の青信号待機 '+waiting25.length+' 台：'+(reasons25.join('・')||'進入確認'):'');$('status').textContent=`${paused?'停止中':'走行中'} / ${Math.floor(elapsed)}秒\n現在地：${d.name}　車両信号：${['青','黄','赤'][d.car]||'青'}\n歩行者信号：${d.ped?'青':d.pedFlashing24?'青点滅':'赤'}${d.train?'　踏切：'+(d.railClosed?'閉':'開'):''}\n全地区の移動主体：${zones.reduce((n,z)=>n+z.actors.filter(a=>a.el.object3D.visible!==false).length+(z.cross?1:0)+(z.train?1:0),0)}体`;}}});scene.setAttribute('world-simulation','');
 })();
 </script>
 
