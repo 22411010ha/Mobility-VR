@@ -230,3 +230,4 @@ https://www.geospatial.jp/ckan/dataset/plateau-08546-sakai-machi-2023
 使用データ　08546_sakai-machi_city_2023_3dtiles_mvt_2_op.zip
 建築物3D Tiles（bldg、LOD2フォルダー内の地物）、道路MVT（tran、LOD1）、土地利用MVT（luse）。
 加工内容　実験区間周辺の抽出、座標変換、形状と配置の調整、外壁等の補完、地表の簡略化、GLBへの変換と圧縮、実験用交通環境との合成。
+
