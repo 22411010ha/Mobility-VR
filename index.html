@@ -1,5 +1,14 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>モビリティ共存都市 Ver.27.3.7 GR86</title><script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script></head><body>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>
+(()=>{
+ const n=navigator,ua=n.userAgent||'';
+ const handset=n.userAgentData?.mobile===true||/iPhone|iPod|Windows Phone|Android.*Mobile|Mobile.*Android|Fennec/i.test(ua);
+ if(handset&&!/iPad|Tablet|PlayBook|Oculus|Quest|PicoBrowser|Viveport|VRBrowser|Mobile VR|VisionOS/i.test(ua)&&(n.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)){
+  document.documentElement.classList.add('phone2738');
+  document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,viewport-fit=cover';
+ }
+})();
+</script><title>モビリティ共存都市 Ver.27.3.8 GR86</title><script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script></head><body>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#bce2f7} a-scene{width:100%;height:100%} #hud,#panel{position:fixed;z-index:10;color:white;background:#122631ed;border:1px solid #ffffff30;border-radius:12px;padding:12px;box-sizing:border-box;font-size:13px} #hud{top:12px;left:12px;width:244px} #panel{top:12px;right:12px;width:300px;max-height:calc(100vh - 85px);overflow:auto} summary{cursor:pointer;font-weight:bold} #map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0} button,select{background:#31515f;color:white;border:1px solid #66828e;border-radius:5px;padding:6px;font:inherit;cursor:pointer} #panel button,#panel select,#panel label{max-width:100%} #panel select{width:100%;margin-top:4px} #drive14{display:block;width:100%;margin-top:8px} #map button{font-size:14px;min-height:36px;padding:7px 4px;white-space:nowrap;line-height:1.25;font-weight:600} #map button:focus-visible{outline:2px solid #a1f5e9;outline-offset:2px} #district-ui2591{margin:10px 0;border-top:1px solid #ffffff35;padding-top:9px} #district-desc2591{margin-top:7px} #district-desc2591 summary{color:#a1f5e9;font-size:12px;padding:4px 0} #district-list2591{margin:7px 0 2px;font-size:12px;line-height:1.55} #district-list2591 dt{font-weight:600;color:#e3f4f5;margin-top:8px} #district-list2591 dd{margin:2px 0 7px;color:#c5dce0} @media(max-width:650px){#map button{font-size:12px;min-height:34px;padding:6px 2px}} #map button.active{background:#137b80;border-color:#a1f5e9} .buttons{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0} #panel .buttons{flex-direction:column} .speed{display:grid;grid-template-columns:1fr auto;margin:7px 0;font-size:12px} .speed input{grid-column:1/-1;width:100%;accent-color:#54d4c6;margin:0} output{color:#a1f5e9} #info{font-size:12px;line-height:1.6} #status{font-size:11px;white-space:pre-line;color:#bee4e6;margin-top:6px} #error{display:none;position:fixed;inset:40% 15% auto;background:#fff;color:#a00;padding:20px;z-index:20} @media(max-width:650px){#hud{width:180px;font-size:11px;padding:8px}#panel{width:200px;padding:8px;font-size:11px}.speed{font-size:10px}} 
 
@@ -108,8 +117,99 @@ body.lidar-view28 #toast13{bottom:64px}
  body.lidar-view28 #immersive28{right:5px;bottom:calc(98px + env(safe-area-inset-bottom,0px))}
  body.lidar-view28 #interact-hint13{font-size:11px;padding:4px 6px}
 }
+/* Ver.27.3.8 — compact, phone-only controls. No width-only desktop breakpoint. */
+html.phone2738 body{
+ --ph-left:max(14px,env(safe-area-inset-left));--ph-right:max(14px,env(safe-area-inset-right));
+ --ph-top:max(10px,env(safe-area-inset-top));--ph-base:calc(16px + env(safe-area-inset-bottom));
+ --ph-size:clamp(44px,12vw,54px);--ph-gap:6px;--ph-glass:rgba(11,35,47,.83);
+ overscroll-behavior:none;
+}
+.phone2738 a-scene canvas.a-canvas,.phone2738 #phone2738 button,.phone2738 #ph-pad{
+ touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent
+}
+.phone2738 #phone2738 [hidden],.phone2738 #phone2738[hidden],.phone2738 body:is(.menu-open12,.fullclean13,.ph-vr) #phone2738,
+.phone2738 body> :is(#menu-open12,#hide-ui),.phone2738 body:not(.ph-hud)>#hud,.phone2738 body:not(.ph-panel)>#panel{display:none!important}
+.phone2738 body.ph-hud>#hud,.phone2738 body.ph-panel>#panel{
+ display:block!important;position:fixed;left:var(--ph-left);right:auto;top:calc(var(--ph-top) + 52px)!important;
+ z-index:27;width:min(365px,calc(100vw - var(--ph-left) - var(--ph-right)));padding:14px;
+ max-height:calc(100vh - 94px);max-height:calc(100dvh - var(--ph-top) - var(--ph-base) - 55px)!important;
+ overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 12px 32px #06102142;background:#122631fa
+}
+.phone2738 body> :is(#panel,#hud)>summary{display:none}
+.phone2738 body> :is(#panel,#hud) :is(button,select,summary){min-height:34px;touch-action:manipulation}
+.phone2738 body> :is(#panel,#hud) :is(input[type=text],input[type=number],input[type=password],select){font-size:16px}
+.phone2738 #panel :is(#fullscreen28,#immersive28){position:static;display:block;width:100%;margin-top:6px}
+.phone2738 #panel :is(#fullscreen28,#immersive28)[hidden]{display:none!important}
+.phone2738 #ph-back{position:fixed;inset:0;z-index:23;background:#061c2a35;pointer-events:auto;touch-action:none}
+.phone2738 #ph-tools{position:fixed;z-index:30;inset:var(--ph-top) var(--ph-right) auto var(--ph-left);display:flex;gap:7px;pointer-events:none}
+.phone2738 #phone2738 button{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;padding:0 9px;
+ height:44px;min-width:44px;border:1px solid #ecfcff69;border-radius:14px;color:white;background:var(--ph-glass);
+ box-shadow:0 2px 7px #02152428,inset 0 1px #ffffff13;pointer-events:auto;
+ font:650 13px/1.1 system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;
+}
+.phone2738 #phone2738 button :is(path,svg,circle,rect){pointer-events:none}
+.phone2738 #phone2738 button:focus-visible{outline:3px solid #a6f4e5;outline-offset:2px}
+.phone2738 #phone2738 button:is(.held,:active,[aria-expanded=true]){background:#a1f5de;color:#0c353b;border-color:#afffea}
+.phone2738 #phone2738 .primary{background:#096b65ed;color:#f3fffd;border-color:#b3fdecac}
+.phone2738 #phone2738 .brake{background:#872f37ea;color:white;border-color:#ffd0caab}
+.phone2738 #ph-menu{margin-left:auto}
+.phone2738 #ph-move{position:fixed;inset:auto var(--ph-right) var(--ph-base) var(--ph-left);z-index:18;
+ display:flex;align-items:flex-end;justify-content:space-between;gap:6px;pointer-events:none}
+.phone2738 body:is(.ph-hud,.ph-panel,.ph-busy) #ph-move{display:none}
+.phone2738 #ph-pad{width:calc(3 * var(--ph-size));height:calc(3 * var(--ph-size));display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+ border-radius:50%;background:radial-gradient(circle,#0c263bc2 0 6%,#112d4044 7% 50%,#142b3a52 51% 70%,transparent 71%);pointer-events:auto}
+.phone2738 #ph-pad button{min-width:0;width:100%;height:100%;padding:0;border-radius:34%;background-color:#102d3ccc}
+.phone2738 #ph-pad button:nth-child(1){grid-area:1/2}
+.phone2738 #ph-pad button:nth-child(2){grid-area:2/1}
+.phone2738 #ph-pad button:nth-child(3){grid-area:2/3}
+.phone2738 #ph-pad button:nth-child(4){grid-area:3/2}
+.phone2738 .ph-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ph-gap);width:clamp(132px,35vw,166px)}
+.phone2738 #ph-move .ph-stack button{width:100%;padding:0 3px;height:var(--ph-size);font-size:clamp(12px,3.35vw,14px)}
+.phone2738 #ph-move .ph-wide{grid-column:1/-1;height:44px}
+.phone2738 #ph-move #ph-left:empty{display:block}
+.phone2738 #ph-move .ph-stack .pedal{height:calc(var(--ph-size) * 1.28);font-size:clamp(12px,3.35vw,15px)}
+.phone2738 #ph-move .ph-stack .held{background:#a1f5de;color:#0c353b}
+.phone2738 #ph-move button.brake.held{background:#ffb1a9;color:#532027}
+.phone2738 body #interact-hint13,.phone2738 body #toast13,.phone2738 body.lidar-view28 #lidar-title28{
+ top:calc(var(--ph-top) + 54px);bottom:auto;line-height:1.35;box-sizing:border-box;max-width:90vw;width:max-content;font-size:12px;padding:6px 10px;
+}
+.phone2738 body #interact-hint13{top:auto;bottom:calc(var(--ph-base) + 3 * var(--ph-size) + 10px)}
+.phone2738 body #toast13{top:calc(var(--ph-top) + 54px)}
+.phone2738 body #exp-float258{top:calc(var(--ph-top) + 52px);font-size:13px;padding:5px 10px}
+.phone2738 body:has(#exp-float258:not([hidden])) #toast13,.phone2738 body.lidar-view28 #toast13{top:calc(var(--ph-top) + 88px)}
+.phone2738 #cockpit-ui16[data-mode] #mirror-room16{top:calc(var(--ph-top) + 53px);max-width:34vw}
+.phone2738 #cockpit-ui16[data-mode] .mirror16.side16{bottom:calc(var(--ph-base) + 3 * var(--ph-size) + 9px);width:23vw;min-width:0}
+.phone2738 #dash-readout16{bottom:env(safe-area-inset-bottom);font-size:11px;min-width:0;padding:2px 8px}
+.phone2738 #menu-help12>:not(#ph-help,#menu-back-help12){display:none}
+.phone2738 #ph-help{font-size:14px;line-height:1.6}
+.phone2738 #ph-help b{color:#9ae7d3}
+.phone2738 #game-menu{padding:8px;padding-inline:var(--ph-left) var(--ph-right)}
+.phone2738 #menu-card12{max-height:calc(100dvh - 28px);overflow:auto}
+@media(orientation:landscape) and (max-height:530px){
+ html.phone2738 body{--ph-size:clamp(44px,12vh,50px);--ph-base:max(10px,env(safe-area-inset-bottom))}
+ .phone2738 body #interact-hint13{bottom:var(--ph-base);max-width:calc(100vw - 2 * 170px - var(--ph-left) - var(--ph-right))}
+ .phone2738 body #toast13{top:calc(var(--ph-top) + 49px);max-width:64vw}
+ .phone2738 #cockpit-ui16[data-mode] #mirror-room16{top:var(--ph-top);width:18vw;max-width:145px}
+ .phone2738 #cockpit-ui16[data-mode] .mirror16.side16{width:17vw;max-width:134px;bottom:calc(var(--ph-base) + var(--ph-size) * 2.3 + 12px)}
+}
+@media(max-width:359px){html.phone2738 body{--ph-left:max(8px,env(safe-area-inset-left));--ph-right:max(8px,env(safe-area-inset-right))}}
+/* Keep mobile speed and LiDAR controls clear of the rear-view mirrors. */
+.phone2738 #dash-readout16{display:none}
+.phone2738 body:has(#ph-move [data-do="lidar"]) #cockpit-ui16[data-mode] .mirror16.side16{bottom:calc(var(--ph-base) + var(--ph-size) * 2.3 + 64px)}
+.phone2738 body.lidar-view28 #lidar-title28{top:calc(var(--ph-top) + 54px)!important}
+.phone2738 body.lidar-view28:has(#exp-float258:not([hidden])) #lidar-title28{top:calc(var(--ph-top) + 91px)!important}
+.phone2738 body.lidar-view28:has(#exp-float258:not([hidden])) #toast13{top:calc(var(--ph-top) + 133px)}
+.phone2738 body:not(.ph-vr) #ph-move .ph-stack [data-do="back"]:first-child{grid-column:1/-1}
+.phone2738 #ph-move .ph-stack [data-do="view"]{gap:3px}
+.phone2738 #ph-move .ph-stack [data-do="view"] svg{width:16px}
+@media(orientation:portrait){
+ .phone2738 body:has(#ph-move [data-do="lidar"]) #interact-hint13{bottom:calc(var(--ph-base) + 2.3 * var(--ph-size) + 68px)}
+ .phone2738 body #cockpit-ui16[data-mode] .mirror16.side16{max-width:24vw}
+ .phone2738 body #toast13{max-width:88vw}
+}
 </style>
-<details id="hud" open><summary>モビリティ共存都市 27.3.7</summary><section id="district-ui2591" aria-labelledby="district-heading2591"><strong id="district-heading2591">地区選択</strong><div id="map" role="group" aria-label="移動する地区"></div><div id="info" aria-live="polite">読み込み中…</div><details id="district-desc2591"><summary>各地区の説明（全10地区）</summary><p>地区ごとに独立した実験エリアです。地区の切り替えには上のボタンまたは数字キーを使用します。</p>
+<details id="hud" open><summary>モビリティ共存都市 27.3.8</summary><section id="district-ui2591" aria-labelledby="district-heading2591"><strong id="district-heading2591">地区選択</strong><div id="map" role="group" aria-label="移動する地区"></div><div id="info" aria-live="polite">読み込み中…</div><details id="district-desc2591"><summary>各地区の説明（全10地区）</summary><p>地区ごとに独立した実験エリアです。地区の切り替えには上のボタンまたは数字キーを使用します。</p>
 <p>京都駅前の街並みは<a href="https://www.geospatial.jp/ckan/dataset/plateau-26100-kyoto-shi-2025" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">3D都市モデル（Project PLATEAU）京都市（2025年度）</a>（京都府京都市、データ作成：国際航業株式会社）を加工して作成。範囲・形状・解像度・位置を調整し、実験用の道路、標識、信号を重ねています。梅田の建物は<a href="https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2025" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">3D都市モデル（Project PLATEAU）大阪市（2025年度）</a>（国土交通省）を加工して作成。写真のない外壁を補い、実験用道路や植栽を配置しています。東京は<a href="https://www.geospatial.jp/ckan/dataset/plateau-13103-minato-ku-2025" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">3D都市モデル（Project PLATEAU）港区（2025年度）</a>（国土交通省）を加工し、明治通り沿いの建物・道路・水面を再現。外壁、高架の高さや橋脚、植栽は独自に補い、実験用の4車線を配置しています。境町は<a href="https://www.geospatial.jp/ckan/dataset/plateau-08546-sakai-machi-2023" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">3D都市モデル（Project PLATEAU）境町（2023年度）</a>（国土交通省）を加工して作成。建物、道路、土地利用を基に外壁や植栽を補い、実験用の道路を配置しています。ほかの6地区は従来のモデルです。</p>
 <dl id="district-list2591"></dl></details></section><details id="exp-ui30" open><summary>実験計測</summary><div class="exp-line30" id="exp-id-line266" hidden>計測中のID <strong id="exp-id-active30">—</strong></div><div id="exp-clock258">0.0 秒</div><progress id="exp-progress258" max="1" value="0" hidden></progress><div id="exp-status30" aria-live="polite">準備中（計測していません）</div><label id="exp-id-field266">参加者ID（変更可）<input id="exp-id30" type="text" inputmode="text" maxlength="20" pattern="[A-Za-z0-9_\-]{1,20}" autocapitalize="off" autocomplete="off" spellcheck="false" value="001"></label><div class="exp-buttons30"><button id="exp-new30" type="button" disabled style="background:#137b80;border-color:#a1f5e9;font-weight:bold">新しい実験計測を開始</button><button id="exp-vr255" type="button" hidden disabled>VRに入って計測を開始</button></div><small id="exp-help255">地区と参加者IDを確認して開始してください。VR計測は専用ボタンから開始します。</small><details id="exp-opt258"><summary>実験条件・時間設定（任意）</summary><label>実験時間<select id="exp-limit258"><option value="0" selected>時間制限なし</option><option>30</option><option>60</option><option>90</option><option>180</option><option>300</option></select> 秒（指定時間で自動停止）</label><label>開始前カウントダウン<select id="exp-count258"><option value="0" selected>なし</option><option value="3">3秒</option><option value="5">5秒</option><option value="10">10秒</option></select></label><label>実験モード<select id="exp-mode258"><option value="free">自由体験</option><option value="research">研究実験（設定変更を制限）</option></select></label><label><input type="checkbox" id="exp-initial258"> 開始時の交通環境を統一（乱数シード使用）</label><label>乱数シード（0～4294967295）<input id="exp-seed263" type="number" min="0" max="4294967295" step="1" value="12345"></label><button id="exp-seed-random263" type="button">シードをランダム生成</button><small>同じ条件・バージョン・シードで初期配置を再生成します。開始後の動作は固定しません。</small></details><div class="exp-buttons30"><button id="exp-local32" type="button" disabled hidden style="display:none">実験記録を保存</button><button id="exp-records32" type="button">保存した記録を見る</button></div><small id="save-state266" role="status" hidden></small><small>保存時に一時停止。失敗・キャンセル時は記録を保持します。</small><details><summary>研究者向け保存設定</summary><label style="display:flex;align-items:center;gap:6px"><input id="exp-gzip232" type="checkbox" checked style="width:auto"> 保存時にCSVをgzip圧縮（閲覧・分析時は自動解凍）</label><button id="exp-vars30" type="button">実験変数一覧CSV</button></details><details id="gh-ui31"><summary>GitHubに実験記録を保存（研究者用）</summary><small>保存先：22411010ha の非公開リポジトリ（Pages無効）。公開ワールドには送信しません。</small><label>リポジトリ名<input id="gh-repo31" type="text" value="Mobility-VR-Data" maxlength="100" autocomplete="off" spellcheck="false"></label><label>Fine-grained PAT（自動入力対応）<input id="gh-token31" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><label style="display:flex;align-items:center;gap:6px"><input id="pat-remember238" type="checkbox" style="width:auto"> このブラウザにPATを記憶（専用端末のみ）</label><button id="pat-forget238" type="button">PATの記憶を削除</button><small id="pat-note238" role="status">PAT記憶を確認中…</small><div class="exp-buttons30"><button id="gh-connect233" type="button">接続確認・接続</button><button id="gh-disconnect233" type="button" disabled>接続解除</button></div><div id="gh-connection233" role="status">未接続</div><label style="display:flex;align-items:center;gap:6px"><input id="gh-auto233" type="checkbox" checked style="width:auto"> 接続中は実験記録の保存時に自動同期</label><small>OFFの場合は記録管理ページから手動同期できます。</small><div id="gh-status31" role="status" aria-live="polite">明示的な保存操作のときだけ送信します。</div><a id="gh-link31" target="_blank" rel="noopener noreferrer" hidden>GitHubの保存先を開く</a><small>記憶を選ばなければPATはタブのメモリのみ。記憶した場合は同じブラウザ・同じ公開サイトで自動入力されます。接続は毎回手動です。暗号化して端末に保存しますが、同じサイトのスクリプトから復号できるため、共有端末では記憶せず、利用後は接続解除・記憶削除してください。自動同期にはContents: Read and writeが必要です。端末保存に成功した記録のみ送信し、失敗しても端末に残します。</small></details><details><summary>実験条件プリセット（研究者用）</summary><label>条件名<input id="presetName250" maxlength="40" placeholder="例：標準交通量 A"></label><label>保存済み条件<select id="presetSelect250"><option value="">選択してください</option></select></label><div class="exp-buttons30"><button id="presetSave250" type="button">現在の条件を保存</button><button id="presetApply250" type="button">条件を適用</button><button id="presetStart250" type="button">条件を適用して新規実験</button><button id="presetExport250" type="button">選択条件をJSON保存</button><label>条件JSONを取り込む<input id="presetImport250" type="file" accept=".json,application/json"></label><button id="presetDelete250" type="button">選択条件を削除</button></div><small id="presetStatus250" role="status">条件は端末内に保存します。適用時は保存した地区へ移動します。準備中は計測を開始しません。計測中なら継続します。「条件を適用して新規実験」はワールドをリセットします。再現性設定・実験時間も保存します。VRの身体動作や開始後の交通は完全再現しません。</small></details><small>約10Hzで計測。未保存データはタブを閉じる前に保存してください。</small></details><div class="buttons"><button id="aerial">鳥瞰視点</button><button id="street">歩行者視点</button></div><label>体験視点<select id="view-mode"><option value="walk">歩行者（1.6m）</option><option value="child">子ども（1.05m）</option><option value="chair">車椅子（1.2m）</option><option value="bus">自動運転バス乗客（追従視点）</option><option value="bike">自転車（追従視点）</option><option value="road">キックボード（追従視点）</option><option value="human">ヒューマノイド（追従視点）</option></select></label><div id="view-note"></div><div class="buttons"><button id="perspective-toggle" type="button">F5 / V：一人称</button></div><details id="human-ui"><summary>ヒューマノイド研究</summary>
 <label class="field">形態・移動方式<select id="human-form"></select></label>
@@ -145,7 +245,7 @@ body.lidar-view28 #toast13{bottom:64px}
 </div><button id="menu-open12" type="button" title="Escキーでゲームメニュー">Esc　ゲームメニュー</button>
 <div id="game-menu" hidden role="dialog" aria-modal="true" aria-labelledby="menu-title12">
  <div id="menu-card12" tabindex="-1">
-  <h1 id="menu-title12">ゲームメニュー</h1><p class="menu-sub12">MOBILITY WORLD 27.3.7　｜　一時停止中</p>
+  <h1 id="menu-title12">ゲームメニュー</h1><p class="menu-sub12">MOBILITY WORLD 27.3.8　｜　一時停止中</p>
   <section id="menu-home12">
    <button class="menu-btn12 menu-primary12" id="menu-resume12" type="button">ゲームに戻る</button>
    <button class="menu-btn12" id="menu-controls12" type="button">操作方法</button>
@@ -185,6 +285,12 @@ body.lidar-view28 #toast13{bottom:64px}
 <div id="lidar-layer28" hidden><canvas id="lidar-gl29"></canvas><canvas id="lidar-canvas28"></canvas><div id="lidar-title28">LiDAR センサー視点</div></div><button id="fullscreen28" type="button">⛶ 全画面</button><button id="immersive28" type="button" hidden>VRヘッドセット</button>
 <a-scene background="color: #BCE2F7" renderer="antialias: true; colorManagement: true" fog="type: linear; color: #BCE2F7; near: 240; far: 650" xr-mode-ui="enabled: false" webxr="referenceSpaceType: local-floor">
 <a-entity id="ambient-light" light="type: hemisphere; intensity: 1.15; color: #dbeaff; groundColor: #a1a49a"></a-entity><a-entity id="sun-light" light="type: directional; intensity: 1.5; color: #fff4df" position="-40 80 40"></a-entity><a-entity id="static-world"></a-entity><a-entity id="actors"></a-entity><a-entity id="rig" position="0 0 0"><a-entity id="player" camera="near: 0.05; far: 850" look-controls wasd-controls="enabled: false" position="0 1.76 0"></a-entity><a-entity id="xr-hud265" visible="false"><a-text id="exp-vr-clock258" value="" visible="false" position="0 -0.35 -1.35" align="center" color="#caffef" width="1.5" material="depthTest: false"></a-text><a-text id="xr-status265" value="" position="0 -0.49 -1.35" align="center" color="#e1f5ff" width="1.55" material="depthTest: false"></a-text></a-entity></a-entity></a-scene>
+<script>
+if(document.documentElement.classList.contains('phone2738')){
+ document.querySelector('a-scene').setAttribute('device-orientation-permission-ui','enabled: false');
+ document.getElementById('player').setAttribute('look-controls','touchEnabled: false; mouseEnabled: false; magicWindowTrackingEnabled: false; pointerLockEnabled: false');
+}
+</script>
 <div id="kload270" role="status" style="z-index:1100;position:fixed;top:12%;left:50%;transform:translateX(-50%);background:#102e3eee;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;max-width:80%;pointer-events:none">京都駅前の街並みを読み込んでいます…</div>
 <div id="uload271" hidden data-area="umeda" role="status" style="z-index:1100;position:fixed;top:12%;left:50%;transform:translateX(-50%);background:#102e3eee;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;max-width:80%;pointer-events:none">大阪・梅田の街並みを読み込んでいます…</div>
 <div id="tload272" hidden data-area="tokyo" role="status" style="z-index:1100;position:fixed;top:12%;left:50%;transform:translateX(-50%);background:#102e3eee;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;max-width:80%;pointer-events:none">東京・明治通りの街並みを読み込んでいます…</div>
@@ -199,6 +305,8 @@ body.lidar-view28 #toast13{bottom:64px}
 <div id="g1-data2731" hidden style="display:none!important"></div><script src="./Blender/g1-silver-walk.js"></script>
 <script>
 (()=>{const scene=document.querySelector('a-scene'),actorRoot=document.querySelector('#actors'),staticRoot=document.querySelector('#static-world');let world=actorRoot;
+const isPhone2738=document.documentElement.classList.contains('phone2738');
+let phone2738=null;
 if(!window.AFRAME){const e=document.querySelector('#error');e.style.display='block';e.textContent='A-Frameの読み込みに失敗しました。ネット接続を確認してください。';return;}
 const T=AFRAME.THREE;
 const xrProfiles265={high:{scale:1,foveation:0},balanced:{scale:.80,foveation:.5},light:{scale:.70,foveation:.75},vr:{scale:.80,foveation:.5}};
@@ -2123,7 +2231,7 @@ let flight13=false,lastSpace13=-Infinity,seat13=null,unlockTime13=-Infinity;
 let spaceHeld15=false,spaceReleased15=false;
 function pressSpace15(now){if(spaceHeld15)return;spaceHeld15=true;if(aerial||follow5||seat13||view5!=='walk'){lastSpace13=-Infinity;spaceReleased15=false;return;}const gap=now-lastSpace13;if(spaceReleased15&&gap>=55&&gap<=300){lastSpace13=-Infinity;spaceReleased15=false;toggleFlight13();}else{lastSpace13=now;spaceReleased15=false;if(!flight13)jumpRequest8=true;}}
 let jump8=0,vy8=0,eye8=null,vx8=0,vz8=0,jumpRequest8=false,physics10=null;
-function clearKeys8(){keys8.clear();jumpRequest8=false;lastSpace13=-Infinity;spaceHeld15=spaceReleased15=false;}
+function clearKeys8(){phone2738?.release();keys8.clear();jumpRequest8=false;lastSpace13=-Infinity;spaceHeld15=spaceReleased15=false;}
 function resetMotion8(){if(lidarMode28)setLidar28(false);if(seat13?.kind==='ride'&&seat13.a.manual14){queueReturn264(seat13.a);}flight13=false;seat13=null;clearKeys8();jump8=vy8=vx8=vz8=0;eye8=null;physics10=null;}
 function editing8(el){return !!el?.closest?.('input,textarea,select,button,[contenteditable],summary');}
 function toggle8(id){const e=$(id);e.checked=!e.checked;e.dispatchEvent(new Event('change',{bubbles:true}));}
@@ -2146,7 +2254,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>{const k=canonical13(e.code);keys8.delete(k);if(k==='Space'&&spaceHeld15){spaceHeld15=false;spaceReleased15=Number.isFinite(lastSpace13);}});
 window.addEventListener('blur',clearKeys8);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys8();});
-document.addEventListener('focusin',e=>{if(editing8(e.target))clearKeys8();});
+document.addEventListener('focusin',e=>{if(editing8(e.target)&&!e.target.closest('#ph-move'))clearKeys8();});
 // After using the settings, a click on the scene returns keyboard focus to the world.
 scene.addEventListener('loaded',()=>{const canvas=scene.canvas;if(canvas){canvas.tabIndex=0;canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}));}},{once:true});
 if(scene.hasLoaded&&scene.canvas){scene.canvas.tabIndex=0;scene.canvas.addEventListener('pointerdown',()=>scene.canvas.focus({preventScroll:true}));}
@@ -2209,7 +2317,7 @@ function playerBlock10(box){if(!physics10||aerial||follow5||scene.is('vr-mode'))
 function initialize10(p,r,c){let x=p.x+r.x,z=p.z+r.z,y=0;const bs=[...staticNear10(x,z,5),...dynamicNear10(x,z,5)];y=floor10(x,z,c.w,.6,bs);if(blocked10(x,y,z,c.h,c.w,bs)){outer:for(let a=.3;a<=4.5;a+=.3)for(let i=0;i<16;i++){const xx=x+Math.cos(i*Math.PI/8)*a,zz=z+Math.sin(i*Math.PI/8)*a,yy=floor10(xx,zz,c.w,.6,bs);if(!blocked10(xx,yy,zz,c.h,c.w,bs)){x=xx;z=zz;y=yy;break outer;}}}return {x,y,z,px:x,py:y,pz:z,vy:0,grounded:true,acc:0,config:c};}
 function movementTick8(dt){
  if(scene.is('vr-mode')||follow5||seat13){jumpRequest8=false;physics10=null;return;}
- const p=player.object3D.position,r=rig.object3D.position,down=(...ks)=>ks.some(k=>keys8.has(k));
+ const p=player.object3D.position,r=rig.object3D.position,down=(...ks)=>ks.some(k=>keys8.has(k)||phone2738?.held.has(k));
  let f=Number(down('KeyW','ArrowUp'))-Number(down('KeyS','ArrowDown')),side=Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft'));const n=Math.hypot(f,side);if(n>1){f/=n;side/=n;}
  const sprint=down('ShiftLeft','ShiftRight')||(!aerial&&down('ControlLeft','ControlRight')),crouch=view5==='walk'&&!aerial&&!flight13&&down('KeyC');
  const yaw=player.components['look-controls']?.yawObject?.rotation.y??player.object3D.rotation.y;
@@ -2258,7 +2366,7 @@ const eyeWorld9=new T.Vector3(),eyeQuat9=new T.Quaternion(),dir9=new T.Vector3()
 const ray9=new T.Ray(),look9=new T.Matrix4(),up9=new T.Vector3(0,1,0),origin9=new T.Vector3();
 function perspectiveAvailable9(){return !aerial&&(!seat13||seat13.kind==='ride')&&!scene.is('vr-mode');}
 function labelPerspective9(note=''){
- $('perspective-toggle').textContent='F5 / V：'+perspectiveNames9[perspective9];
+ $('perspective-toggle').textContent=(isPhone2738?'視点：':'F5 / V：')+perspectiveNames9[perspective9];
  // 操作説明UIはVer.24.7で削除（視点切替は維持）。
 }
 function restoreCamera9(){const c=player.getObject3D('camera');if(c){c.position.set(0,0,0);c.quaternion.identity();c.updateMatrixWorld(true);}avatar9.root.object3D.visible=false;chairAvatar9.object3D.visible=false;cameraDistance9=4.2;}
@@ -2368,7 +2476,7 @@ let drag13=false,bindWaiting13=null,locked13=false,lockWanted13=false,bobPhase13
 const prefsFields13={lock:'mouse-lock13',sensitivity:'sensitivity13',fov:'fov13',bob:'bob13',sprintFov:'sprint-fov13',volume:'volume13'};
 function syncPrefs13(){for(const [k,id] of Object.entries(prefsFields13)){const e=$(id);if(e.type==='checkbox')e.checked=prefs13[k];else{e.value=prefs13[k];$(id+'-val').textContent=prefs13[k]+(k==='fov'?'°':'%');}}for(const [k,b] of Object.entries(bindingButtons13))b.textContent=keyName13(k);}
 function mouseMode13(){if(scene.is('vr-mode'))return;player.setAttribute('look-controls','pointerLockEnabled',false);player.setAttribute('look-controls','mouseEnabled',false);}
-function requestLock13(){if(!prefs13.lock||menuOpen12||scene.is('vr-mode')||!scene.canvas?.requestPointerLock)return;lockWanted13=true;try{const p=scene.canvas.requestPointerLock();if(p?.catch)p.catch(()=>{lockWanted13=false;toast13('マウスロック不可：ドラッグで操作できます');});}catch{lockWanted13=false;toast13('マウスロック不可：ドラッグで操作できます');}}
+function requestLock13(){if(isPhone2738||!prefs13.lock||menuOpen12||scene.is('vr-mode')||!scene.canvas?.requestPointerLock)return;lockWanted13=true;try{const p=scene.canvas.requestPointerLock();if(p?.catch)p.catch(()=>{lockWanted13=false;toast13('マウスロック不可：ドラッグで操作できます');});}catch{lockWanted13=false;toast13('マウスロック不可：ドラッグで操作できます');}}
 document.addEventListener('pointerlockchange',()=>{const was=locked13;locked13=document.pointerLockElement===scene.canvas;lockWanted13=false;mouseMode13();if(was&&!locked13){unlockTime13=performance.now();drag13=false;clearKeys8();if(!menuOpen12&&!scene.is('vr-mode')&&scene.hasLoaded)openMenu12();}});
 document.addEventListener('pointerlockerror',()=>{lockWanted13=false;toast13('マウスロック不可：ドラッグで操作できます');});
 document.addEventListener('mousemove',e=>{if(!drag13||!(e.buttons&1)||menuOpen12||scene.is('vr-mode')){drag13=false;return;}dragDistance15+=Math.abs(e.movementX)+Math.abs(e.movementY);const p=player.object3D,lc=player.components['look-controls'],s=.002*prefs13.sensitivity/100;orient((lc?.yawObject?.rotation.y??p.rotation.y)-e.movementX*s,clamp((lc?.pitchObject?.rotation.x??p.rotation.x)-e.movementY*s,-Math.PI/2+.001,Math.PI/2-.001));});
@@ -2385,7 +2493,7 @@ function screenshot13(){if(screenBusy13||!scene.renderer||!scene.camera)return;s
  }else if(!lidarMode28)r.render(scene.object3D,scene.camera);else{screenBusy13=false;toast13('初回走査中です');return;}
  output.toBlob(blob=>{screenBusy13=false;if(!blob){toast13('撮影できませんでした');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mobility-'+new Date().toISOString().replace(/[:.]/g,'-')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast13('PNGを保存しました（3D画面のみ）');},'image/png');}catch{screenBusy13=false;toast13('撮影できませんでした');}}
 function toggleFlight13(){if(aerial||follow5||seat13||view5!=='walk')return;flight13=!flight13;expEvent30(flight13?'FLIGHT_ON':'FLIGHT_OFF');jumpRequest8=false;if(physics10){physics10.vy=0;physics10.grounded=false;}if(!flight13)toast13('飛行終了：重力ON');}
-function cameraEffects13(dt){const c=player.getObject3D('camera');if(!c||scene.is('vr-mode'))return;const fast=keys8.has('ShiftLeft')||keys8.has('ShiftRight')||keys8.has('ControlLeft')||keys8.has('ControlRight'),speed=Math.hypot(vx8,vz8),target=prefs13.fov+(prefs13.sprintFov&&fast&&speed>1&&!seat13&&!follow5?7:0);const f=c.fov+(target-c.fov)*(1-Math.exp(-dt*9));if(Math.abs(c.fov-f)>.01){c.fov=f;c.updateProjectionMatrix();}if(!perspective9){let x=0,y=0;if(prefs13.bob&&physics10?.grounded&&!flight13&&!aerial&&!seat13&&!follow5&&speed>.12&&view5==='walk'){bobPhase13+=dt*speed*2.1;x=Math.sin(bobPhase13)*.025;y=Math.abs(Math.cos(bobPhase13))*.032-.016;}c.position.set(x,y,0);c.updateMatrixWorld(true);}}
+function cameraEffects13(dt){const c=player.getObject3D('camera');if(!c||scene.is('vr-mode'))return;const fast=phone2738?.held.has('ShiftLeft')||keys8.has('ShiftLeft')||keys8.has('ShiftRight')||keys8.has('ControlLeft')||keys8.has('ControlRight'),speed=Math.hypot(vx8,vz8),target=prefs13.fov+(prefs13.sprintFov&&fast&&speed>1&&!seat13&&!follow5?7:0);const f=c.fov+(target-c.fov)*(1-Math.exp(-dt*9));if(Math.abs(c.fov-f)>.01){c.fov=f;c.updateProjectionMatrix();}if(!perspective9){let x=0,y=0;if(prefs13.bob&&physics10?.grounded&&!flight13&&!aerial&&!seat13&&!follow5&&speed>.12&&view5==='walk'){bobPhase13+=dt*speed*2.1;x=Math.sin(bobPhase13)*.025;y=Math.abs(Math.cos(bobPhase13))*.032-.016;}c.position.set(x,y,0);c.updateMatrixWorld(true);}}
 // A compact public interaction area: solid walls, openable sliding door, vending and lift.
 const demo13=zones[5],px13=demo13.x+demo13.right+31,pz13=demo13.z,props13=[];
 const demoRoot13=new T.Group();zones[5].scenery.add(demoRoot13);
@@ -2412,8 +2520,8 @@ function seatAt13(x,y,z){rig.object3D.position.set(x,0,z);player.object3D.positi
 function ridePose16(a){switch(a.key){case 'car':return {x:.34,y:1.28,z:-1.09,mode:'car'};case 'bus':return {x:.36,y:2.24,z:-3.34,mode:'car'};case 'tram':return {x:0,y:2.22,z:-4.59,mode:'car'};case 'train':return {x:0,y:2.22,z:-6.59,mode:'car'};case 'moto':return {x:0,y:1.46,z:.10,mode:'bike'};case 'bike':return {x:0,y:1.36,z:.14,mode:'bike'};case 'road':return {x:0,y:1.48,z:.06,mode:'bike'};case 'chair':return {x:0,y:1.0,z:.0,mode:'bike'};default:return {x:0,y:(actorDims10[a.key]?.[1]||1.7)+.2,z:0,mode:'car'};}}
 function rideWorld16(d,a,pose){const p=a.el.object3D.position,y=a.el.object3D.rotation.y,cs=Math.cos(y),sn=Math.sin(y);return {x:d.x+p.x+cs*pose.x+sn*pose.z,y:p.y+pose.y,z:d.z+p.z-sn*pose.x+cs*pose.z};}
 
-function sit13(x,z){expEvent30('BENCH');resetMotion8();follow5=null;seat13={kind:'bench',x,z};setPerspective9(0);seatAt13(x,1.28,z+.12);orient(0,0);toast13('着席中：'+keyName13('KeyE')+'で立つ');}
-function ride13(d,a){if(selected!==d.i||savePaused242)return;if(!a||a.el.object3D.visible===false)return;if(a.key==='car'&&replacements6.get('car')?.gr86)syncAsset269('car',replacements6.get('car'));expEvent30('BOARD_'+a.key);trainPending20=false;resetMotion8();returnQueue264.delete(a);aerial=false;view5='walk';$('view-mode').value='walk';$('view-note').textContent='乗車中：E 降車 / G 運転切替 / V 視点';setPerspective9(0);seat13={kind:'ride',d,a,yaw14:a.el.object3D.rotation.y,camYaw14:a.el.object3D.rotation.y};follow5={d,a};orient(a.el.object3D.rotation.y,0);rideTick13();if(driveKeys14.has(a.key)){if(!a.manual14)toggleDriver14();else toast13('手動運転：WASD / Space ブレーキ');}else toast13(rideNames13[a.key]+'に乗車（自動走行）');if(paused&&!savePaused242){paused=false;$('pause').textContent='一時停止';}scene.canvas?.focus({preventScroll:true});}
+function sit13(x,z){expEvent30('BENCH');resetMotion8();follow5=null;seat13={kind:'bench',x,z};setPerspective9(0);seatAt13(x,1.28,z+.12);orient(0,0);toast13(isPhone2738?'着席しました':'着席中：'+keyName13('KeyE')+'で立つ');}
+function ride13(d,a){if(selected!==d.i||savePaused242)return;if(!a||a.el.object3D.visible===false)return;if(a.key==='car'&&replacements6.get('car')?.gr86)syncAsset269('car',replacements6.get('car'));expEvent30('BOARD_'+a.key);trainPending20=false;resetMotion8();returnQueue264.delete(a);aerial=false;view5='walk';$('view-mode').value='walk';$('view-note').textContent=isPhone2738?'乗車中は画面下のボタンで操作できます':'乗車中：E 降車 / G 運転切替 / V 視点';setPerspective9(0);seat13={kind:'ride',d,a,yaw14:a.el.object3D.rotation.y,camYaw14:a.el.object3D.rotation.y};follow5={d,a};orient(a.el.object3D.rotation.y,0);rideTick13();if(driveKeys14.has(a.key)){if(!a.manual14)toggleDriver14();else toast13(isPhone2738?'左右でハンドル、アクセルとブレーキは長押し':'手動運転：WASD / Space ブレーキ');}else toast13(rideNames13[a.key]+'に乗車（自動走行）');if(paused&&!savePaused242){paused=false;$('pause').textContent='一時停止';}scene.canvas?.focus({preventScroll:true});}
 function rideTick13(dt=.016){if(!seat13||seat13.kind!=='ride')return false;const {d,a}=seat13;if(!a.el.object3D.visible){if(a.key==='train'){select(d.i);toast13('鉄道の走行区間が終了しました');}else leave13();return true;}const targetYaw=a.el.object3D.rotation.y,current=seat13.camYaw14??targetYaw,maxStep=(a.manual14 ? .72 : .95)*Math.max(.008,dt);seat13.camYaw14=current+clamp(angleDiff14(targetYaw,current),-maxStep,maxStep);alignRide14(a,seat13.camYaw14);const pose=ridePose16(a),w=rideWorld16(d,a,pose);confine270(w,d);seatAt13(w.x,w.y,w.z);return true;}
 function leave13(){if(!seat13)return;const s=seat13;let x,z,skip=0;if(s.kind==='ride'){if(s.a.manual14&&Math.abs(s.a.driveSpeed14||0)>.5){toast13('停止してから降車してください');return;}const p=s.a.el.object3D.position;x=s.d.x+p.x;z=s.d.z+p.z;skip=(actorDims10[s.a.key]?.[0]||1)/2+.5;}else{x=s.x;z=s.z;skip=.8;}let dest=null;const c={h:1.8,w:.6};outer:for(let r=skip;r<=7;r+=.4)for(const i of [0,8,4,12,1,15,7,9,3,5,11,13,2,6,10,14]){const xx=x+Math.cos(i*Math.PI/8)*r,zz=z+Math.sin(i*Math.PI/8)*r;if(outside270(zones[selected],xx,zz))continue;const bs=[...staticNear10(xx,zz,3),...dynamicNear10(xx,zz,3)],yy=floor10(xx,zz,c.w,.65,bs);if(!blocked10(xx,yy,zz,c.h,c.w,bs)){dest=[xx,yy,zz];break outer;}}if(!dest){toast13('降車できる空間がありません');return;}resetView5();seatAt13(dest[0],dest[1]+1.62,dest[2]);if(s.kind==='ride'&&s.a.manual14){queueReturn264(s.a);toast13('降車しました。安全な車線へ自動走行復帰します');}else toast13(s.kind==='ride'?'降車しました':'立ち上がりました');}
 function interactionTick13(dt){const st=physics10,old=liftY13,next=old+clamp(liftTarget13-old,-dt*.85,dt*.85);if(st&&st.grounded&&Math.abs(st.y-old)<.05&&footprint10(st.x,st.z,st.config.w,boxLift13())){const bs=[...staticNear10(st.x,st.z),...dynamicNear10(st.x,st.z)].filter(b=>!(b.x0===liftX13-.875&&b.z0===liftZ13-.875));if(!blocked10(st.x,st.y+next-old,st.z,st.config.h,st.config.w,bs)){st.y+=next-old;st.py+=next-old;liftY13=next;}}else if(!st||!overlaps10(body10(st.x,st.y,st.z,st.config.h,st.config.w),bounds10(liftX13,next-.16,liftZ13,1.75,.16,1.75)))liftY13=next;lift13.position.y=liftY13-.08;
@@ -2425,15 +2533,15 @@ function nearbyRide15(){if(aerial||follow5||seat13||scene.is('vr-mode'))return n
 function target13(inVR=false){if(aerial||follow5||seat13||(inVR?!xrHead265:scene.is('vr-mode')))return null;const eye=inVR?xrHead265:player.object3D.getWorldPosition(new T.Vector3()),dir=inVR?xrForward265:new T.Vector3(0,0,-1).applyQuaternion(player.object3D.getWorldQuaternion(new T.Quaternion())),ray=new T.Ray(eye,dir),hit=new T.Vector3();let best=null,dist=4.5;const candidates=[...props13];for(const d of [zones[selected]]){for(const a of d.actors){if(!a.el.object3D.visible)continue;candidates.push({name:rideNames13[a.key]||specs[a.key]?.[0]||a.key,box:()=>actorBox10(d,a),action:rideNames13[a.key]?()=>ride13(d,a):null,detail:()=>rideNames13[a.key]?'乗車':'情報',a,d});} }if(research.visible&&!research.compare){const p=researchRoot.position;candidates.push({name:'ヒューマノイド',box:()=>bounds10(p.x,p.y,p.z,1,1.85,1.65),detail:()=>formNames[research.form]});}
  for(const item of candidates){const b=item.box(),bb=toBox13(b,.18);if(bb.distanceToPoint(eye)>dist||!ray.intersectBox(bb,hit))continue;const dd=eye.distanceTo(hit);if(dd<dist){best=item;dist=dd;}}if(!best)return null;for(const b of [...staticNear10(eye.x,eye.z,5),...interactionBoxes13(eye.x,eye.z,5)]){const bb=toBox13(b);if(bb.containsPoint(eye)||!ray.intersectBox(bb,hit))continue;if(eye.distanceTo(hit)<dist-.30)return null;}return best;}
 let targetNow13=null,scanTime13=0,selectedObject13=null;const selectionOutline13=new T.Box3Helper(new T.Box3(),0xffd86c);selectionOutline13.visible=false;staticRoot.object3D.add(selectionOutline13);
-function selectObject13(){if(scene.is('vr-mode')||savePaused242||expCountdown258)return;const hit=target13();if(isDelivery2734(hit)){selectDelivery2734(hit);return;}selectedObject13=hit;if(selectedObject13)toast13('選択：'+selectedObject13.name+' ｜右クリックで詳細');else toast13('選択を解除しました');}
+function selectObject13(){if(scene.is('vr-mode')||savePaused242||expCountdown258)return;const hit=target13();if(isDelivery2734(hit)){selectDelivery2734(hit);return;}selectedObject13=hit;if(selectedObject13)toast13('選択：'+selectedObject13.name+(isPhone2738?'':' ｜右クリックで詳細'));else toast13('選択を解除しました');}
 function selectionTick13(){const t=selectedObject13;if(scene.is('vr-mode')||!t||seat13||aerial||follow5||document.body.classList.contains('fullclean13')||t.a&&t.a.el.object3D.visible===false){selectionOutline13.visible=false;return;}const b=toBox13(t.box(),.025),eye=player.object3D.getWorldPosition(new T.Vector3());if(b.distanceToPoint(eye)>12){selectionOutline13.visible=false;selectedObject13=null;return;}selectionOutline13.box.copy(b);selectionOutline13.visible=true;}
-function interact13(){if(seat13){leave13();return;}if(physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())){liftTarget13=liftTarget13>.3?.26:2.86;toast13('リフト '+(liftTarget13>.3?'上昇':'下降'));return;}const t=target13(),near=nearbyRide15();if(t?.action)t.action();else if(near)near.action();else if(t)info13(t);else toast13('車両に近づいてE（4m以内）、または右パネルの試乗ボタン');}
+function interact13(){if(seat13){leave13();return;}if(physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())){liftTarget13=liftTarget13>.3?.26:2.86;toast13('リフト '+(liftTarget13>.3?'上昇':'下降'));return;}const t=target13(),near=nearbyRide15();if(t?.action)t.action();else if(near)near.action();else if(t)info13(t);else toast13(isPhone2738?'車両に近づくか「設定」から試乗できます':'車両に近づいてE（4m以内）、または右パネルの試乗ボタン');}
 function info13(t=target13()){if(!t)return;toast13(t.name+(t.a?' ｜速度 '+(t.a.v*3.6).toFixed(1)+' km/h ｜'+t.d.name:' ｜'+t.detail()));}
-function uiTick13(dt){selectionTick13();if(performance.now()>lastToast13&&$('toast13').textContent)$('toast13').textContent='';scanTime13+=dt;if(scanTime13<.10)return;scanTime13=0;targetNow13=target13()||nearbyRide15();$('interact-hint13').textContent=seat13?keyName13('KeyE')+'：'+(seat13.kind==='ride'?'降車 ｜ '+keyName13('KeyG')+'：'+(seat13.a.manual14?'自動復帰':'運転')+' ｜ V：視点 ｜ '+(seat13.a.v*3.6).toFixed(0)+' km/h':'立つ'):physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())?keyName13('KeyE')+'：リフト昇降':isDelivery2734(targetNow13)?'左クリック：配送ロボットのふたを'+(targetNow13.a===selectedObject13?.a?'閉じる':'開く'):targetNow13?(targetNow13.action?keyName13('KeyE')+'：':'右クリック：')+targetNow13.name+' / '+targetNow13.detail():'';updateLidarButton28();}
+function uiTick13(dt){selectionTick13();if(performance.now()>lastToast13&&$('toast13').textContent)$('toast13').textContent='';scanTime13+=dt;if(scanTime13<.10)return;scanTime13=0;targetNow13=target13()||nearbyRide15();$('interact-hint13').textContent=phone2738?phone2738.hint(targetNow13):seat13?keyName13('KeyE')+'：'+(seat13.kind==='ride'?'降車 ｜ '+keyName13('KeyG')+'：'+(seat13.a.manual14?'自動復帰':'運転')+' ｜ V：視点 ｜ '+(seat13.a.v*3.6).toFixed(0)+' km/h':'立つ'):physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13())?keyName13('KeyE')+'：リフト昇降':isDelivery2734(targetNow13)?'左クリック：配送ロボットのふたを'+(targetNow13.a===selectedObject13?.a?'閉じる':'開く'):targetNow13?(targetNow13.action?keyName13('KeyE')+'：':'右クリック：')+targetNow13.name+' / '+targetNow13.detail():'';updateLidarButton28();}
 function goDemo13(){if(menuOpen12)closeMenu12();if(selected!==5){toast13('体験施設は地区選択で藤沢を選んでください');return;}if(expLocked258())return;select(5);seatAt13(bx13+.1,1.62,pz13+2.8);resetMotion8();orient(0,0);toast13('体験施設：ドア・自販機・ベンチ・昇降リフト');}
 if($('demo13'))$('demo13').onclick=goDemo13;if($('menu-demo13'))$('menu-demo13').onclick=goDemo13;
 let dragDistance15=0;
-function attach13(){const c=scene.canvas;if(!c||c.dataset.interact13)return;c.dataset.interact13='1';c.tabIndex=0;c.addEventListener('mousedown',e=>{if(e.button===0&&!menuOpen12){drag13=true;dragDistance15=0;c.focus({preventScroll:true});}});window.addEventListener('mouseup',()=>drag13=false);window.addEventListener('blur',()=>drag13=false);c.addEventListener('click',()=>{c.focus({preventScroll:true});if(dragDistance15<5&&!menuOpen12)selectObject13();});c.addEventListener('contextmenu',e=>{e.preventDefault();if(!menuOpen12)info13(target13()||selectedObject13);});mouseMode13();}
+function attach13(){const c=scene.canvas;if(!c||c.dataset.interact13)return;c.dataset.interact13='1';c.tabIndex=0;if(isPhone2738){c.addEventListener('contextmenu',e=>e.preventDefault());return;}c.addEventListener('mousedown',e=>{if(e.button===0&&!menuOpen12){drag13=true;dragDistance15=0;c.focus({preventScroll:true});}});window.addEventListener('mouseup',()=>drag13=false);window.addEventListener('blur',()=>drag13=false);c.addEventListener('click',()=>{c.focus({preventScroll:true});if(dragDistance15<5&&!menuOpen12)selectObject13();});c.addEventListener('contextmenu',e=>{e.preventDefault();if(!menuOpen12)info13(target13()||selectedObject13);});mouseMode13();}
 scene.addEventListener('loaded',attach13,{once:true});if(scene.hasLoaded)attach13();
 scene.addEventListener('enter-vr',()=>{if(locked13)document.exitPointerLock?.();$('interact-layer13').hidden=true;});scene.addEventListener('exit-vr',()=>{$('interact-layer13').hidden=false;mouseMode13();});syncPrefs13();
 
@@ -2575,7 +2683,7 @@ function resetTraffic14(){returnQueue264.clear();hold27.clear();pending26.length
 // Steering: W accelerate, S brake/reverse, A/D steer, Space hard brake. Independent of camera aim.
 function angleDiff14(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b));}
 function alignRide14(a,yaw){if(!seat13||seat13.a!==a)return;const delta=angleDiff14(yaw,seat13.yaw14??yaw);seat13.yaw14=yaw;if(Math.abs(delta)>.00001){const lc=player.components['look-controls'];orient((lc?.yawObject?.rotation.y??player.object3D.rotation.y)+delta,lc?.pitchObject?.rotation.x??player.object3D.rotation.x);}}
-function toggleDriver14(){if(seat13?.kind!=='ride'){toast13('乗車してからGを押してください');return;}const {d,a}=seat13;if(!driveKeys14.has(a.key)){toast13('このモビリティは自動走行専用です');return;}if(!a.manual14){releaseRoute14(a);a.queueOrder26=null;a.manual14=true;a.driveSpeed14=0;a.v=0;toast13('手動運転：W アクセル / S ブレーキ・後退 / A D ハンドル / Space 強ブレーキ');return;}
+function toggleDriver14(){if(seat13?.kind!=='ride'){toast13('乗車してからGを押してください');return;}const {d,a}=seat13;if(!driveKeys14.has(a.key)){toast13('このモビリティは自動走行専用です');return;}if(!a.manual14){releaseRoute14(a);a.queueOrder26=null;a.manual14=true;a.driveSpeed14=0;a.v=0;toast13(isPhone2738?'左右でハンドル、アクセルとブレーキは長押し':'手動運転：W アクセル / S ブレーキ・後退 / A D ハンドル / Space 強ブレーキ');return;}
  if(Math.abs(a.driveSpeed14||0)>.5){toast13('停止してから自動走行へ戻してください');return;}
  if(!resumeAuto264(d,a,false)){toast13('車線に沿って停止し、安全な空きがある場所で自動走行へ戻してください');return;}toast13('自動走行に戻しました');}
 // V26.4: a dismounted manual actor is a stopped obstacle until a safe placement is available.
@@ -2593,7 +2701,7 @@ function resumeAuto264(d,a,fallback,alternate=false){const p=worldPos14(d,a),yaw
  if(!chosen)return false;const {q,l,z}=chosen;releaseRoute14(a);moveOwner14(d,a,q);Object.assign(a,{lane:l,x:l.x,y:l.y||0,dir:l.dir,manual14:false,driveSpeed14:0,v:0,forwardV23:0,avoidVX23:0,avoidVZ23:0,wait:0,served:false,retryAt24:0,queueOrder26:null,waitReason25:''});a.el.object3D.position.set(l.x,a.y,z);face11(a.el,0,l.dir);returnQueue264.delete(a);expEvent30('AUTO_RETURN_'+a.key);return true;}
 function returnTick264(dt){if(!returnQueue264.size)return;for(const [a,state] of returnQueue264){const d=owner20(a);if(!d||!a.manual14||a.densityOff20||a===seat13?.a){returnQueue264.delete(a);continue;}if(state.wait>0){state.wait-=dt;continue;}if(!resumeAuto264(d,a,true,state.attempts>=3)){state.wait=1;state.attempts++;}}}
 
-function driverTick14(dt){if(seat13?.kind!=='ride'||!seat13.a.manual14||scene.is('vr-mode'))return;const {d,a}=seat13,p=a.el.object3D.position;const down=(...ks)=>ks.some(k=>keys8.has(k)),f=Number(down('KeyW','ArrowUp'))-Number(down('KeyS','ArrowDown')),steer=Number(down('KeyA','ArrowLeft'))-Number(down('KeyD','ArrowRight'));
+function driverTick14(dt){if(seat13?.kind!=='ride'||!seat13.a.manual14||scene.is('vr-mode'))return;const {d,a}=seat13,p=a.el.object3D.position;const down=(...ks)=>ks.some(k=>keys8.has(k)||phone2738?.held.has(k)),f=Number(down('KeyW','ArrowUp'))-Number(down('KeyS','ArrowDown')),steer=Number(down('KeyA','ArrowLeft'))-Number(down('KeyD','ArrowRight'));
  const cap=speedCap28(a.key),rev=Math.min(2.5,cap*.45);let v=clamp(a.driveSpeed14||0,-rev,cap);const target=down('Space')?0:f>0?cap:f<0?-rev:0;const opposite=f!==0&&v*f<0,rate=down('Space')?9:opposite?5:f===0?1.4:2.5;v+=clamp(target-v,-rate*dt,rate*dt);if(opposite&&Math.sign(v)===f)v=0;
  const dist=v*dt,oldYaw=a.el.object3D.rotation.y,steerGain=Math.min(.85,Math.abs(v)*.20),yaw=oldYaw+steer*steerGain*Math.sign(v)*dt;const steps=Math.max(1,Math.ceil(Math.abs(dist)/.12));let travelled=0;
  for(let i=0;i<steps;i++){const next=p.clone();next.x-=Math.sin(yaw)*dist/steps;next.z-=Math.cos(yaw)*dist/steps;const x=d.x+next.x,z=d.z+next.z;if(outsideCar270(d,a,next,yaw)||roadBlocked14(d,a,next,yaw)){v=0;break;}p.copy(next);a.el.object3D.rotation.y=yaw;travelled+=dist/steps;}
@@ -2605,7 +2713,7 @@ function vehicleCamera14(dt){const c=player.getObject3D('camera');if(!c)return;a
  for(const b of blockers9){if(b.containsPoint(center)||b.distanceToPoint(center)>len)continue;if(ray9.intersectBox(b,hit9))allowed=Math.min(allowed,Math.max(.25,center.distanceTo(hit9)-.2));}
  desired.copy(center).addScaledVector(ray9.direction,allowed);desired.y=Math.max(desired.y,.45);const parent=c.parent;parent.updateWorldMatrix(true,false);c.position.copy(parent.worldToLocal(desired.clone()));look9.lookAt(desired,center,up9);const worldQ=new T.Quaternion().setFromRotationMatrix(look9);c.quaternion.copy(parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(worldQ));c.updateMatrixWorld(true);}
 let testVehicle15=null;
-$('drive14').onclick=()=>{if(savePaused242){toast13('再生してから試乗してください');return;}if(menuOpen12)closeMenu12();if(seat13){toast13('先に停止してEで降車してください');return;}const d=zones[selected],key=$('test-type15').value;if(key==='tram'&&d.i!==6||key==='train'&&d.i!==8){toast13('地区選択で'+(key==='tram'?'広島':'松山')+'を選んでください');return;}if(key==='tram'||key==='train'){const q=zones[key==='tram'?6:8],a=key==='train'?q.trainRide20:q.actors.find(o=>o.key==='tram'&&o.el.object3D.visible);if(!a||!a.el.object3D.visible){if(key==='train'){if(paused&&!savePaused242){paused=false;$('pause').textContent='一時停止';}select(q.i);trainPending20=true;toast13('列車が来ると自動で乗車します');}else toast13('路面電車が見つかりません');return;}ride13(q,a);return;}resetView5();aerial=false;
+$('drive14').onclick=()=>{if(savePaused242){toast13('再生してから試乗してください');return;}if(menuOpen12)closeMenu12();if(seat13){toast13(isPhone2738?'先に停止して降車してください':'先に停止してEで降車してください');return;}const d=zones[selected],key=$('test-type15').value;if(key==='tram'&&d.i!==6||key==='train'&&d.i!==8){toast13('地区選択で'+(key==='tram'?'広島':'松山')+'を選んでください');return;}if(key==='tram'||key==='train'){const q=zones[key==='tram'?6:8],a=key==='train'?q.trainRide20:q.actors.find(o=>o.key==='tram'&&o.el.object3D.visible);if(!a||!a.el.object3D.visible){if(key==='train'){if(paused&&!savePaused242){paused=false;$('pause').textContent='一時停止';}select(q.i);trainPending20=true;toast13('列車が来ると自動で乗車します');}else toast13('路面電車が見つかりません');return;}ride13(q,a);return;}resetView5();aerial=false;
  if(testVehicle15){const {a}=testVehicle15,old=zones.find(q=>q.actors.includes(a));releaseRoute14(a);if(old)old.actors.splice(old.actors.indexOf(a),1);homes14.delete(a);disposeSpokes2681(a.el.object3D);a.el.remove();testVehicle15=null;}
  const lane=d.lanes.filter(l=>l.t==='lane').find(l=>l.dir===-1),front={car:2.1,bus:3.3,moto:1.1,bike:.85,road:.6}[key];if(!lane){toast13('この地区に車線がありません');return;}
  const original=world;world=d.root;const el=key==='bus'?bus(lane.x,0):key==='moto'?motorcycle(lane.x,0):key==='bike'?bicycle(lane.x,0):key==='road'?scooter(lane.x,0,0,0,'#53b779','#e5a43b'):car(lane.x,0,'#327ac0');world=original;const a=add(d,el,key,lane,0,front);a.manual14=true;let spot=null;
@@ -2670,7 +2778,7 @@ function updateCockpit16(dt){
   const show=!!(a&&s.d&&perspective9===0&&!aerial&&!menuOpen12&&!scene.is('vr-mode'));
   if(root.hidden===show)root.hidden=!show;
   if(!show){cockpitActor16=null;mirrorActor19=null;return;}
-  if(mirrorActor19!==a){mirrorActor19=a;mirrorFrame19=.12;mirrorIndex19=0;$('hud').open=false;$('panel').open=false;}
+  if(mirrorActor19!==a){mirrorActor19=a;mirrorFrame19=.12;mirrorIndex19=0;if(!isPhone2738){$('hud').open=false;$('panel').open=false;}}
   const mode=['car','bus','tram','train'].includes(a.key)?'car':'bike';
   if(root.dataset.mode!==mode)root.dataset.mode=mode;
   $('car-cockpit16').hidden=mode!=='car';
@@ -2791,7 +2899,7 @@ function performanceTick20(ms){if(perfFault20||!scene.renderer||!Number.isFinite
   if(auto&&!vr&&!lidarMode28){if(perfFps20<target*.9){perfSlow20++;perfFast20=0;}else if(perfFps20>=target*.98){perfFast20++;perfSlow20=0;}else perfSlow20=perfFast20=0;if(perfSlow20>=2){perfScale20=Math.max(c.min,Math.round((perfScale20-.075)*100)/100);perfSlow20=0;}if(perfFast20>=5){perfScale20=Math.min(c.scale,Math.round((perfScale20+.05)*100)/100);perfFast20=0;}}
   const info=r.info,seq=expSession30?.seq||0,session=expSession30?.token||'',sampleHz=perfSamplesLast23?.session===session?Math.max(0,(seq-perfSamplesLast23.seq)*1000/span):null;perfSamplesLast23={session,seq};
   $('perf-detail20').textContent=`実測 ${perfFps20.toFixed(1)} FPS / ${c.name} / ${vr?'XR要求解像度 '+Math.round((xrRender265?.scale||1)*100)+'%':lidarMode28?'LiDAR別描画':Math.round(perfScale20*100)+'% 内部解像度（従来比）'} / ${auto&&!vr?'自動調整ON・目標 '+target:'固定'}`;
-  perfText23=`Ver.27.3.7 | ${c.name} | ${perfFps20.toFixed(1)} FPS (${(1000/perfFps20).toFixed(1)} ms/フレーム)\nフレーム時間 最短 ${frameMin268.toFixed(1)} / 最長 ${frameMax268.toFixed(1)} ms / 50ms超 ${frameSlow268} 回（直近集計）\n主JS処理 平均 ${(perfCPU23/Math.max(1,count)).toFixed(1)} ms/フレーム / 計測処理 ${(perfExp23/Math.max(1,perfSamples23)).toFixed(1)} ms/時点\n描画 ${info?.render?.calls??'—'} calls / ${info?.render?.triangles?.toLocaleString()??'—'} 三角形（主描画）\nGPU資源 geometry ${info?.memory?.geometries??'—'} / texture ${info?.memory?.textures??'—'}\n車輪・車体バッチ ${spokeBatches2681}組 / 個別描画 ${spokeSaved2681}件削減（全モデル構造上、実描画数ではない）\n実験計測 ${sampleHz==null?'計測中':sampleHz.toFixed(1)+' Hz'}（目標10Hz） / ${vr?'XR':Math.round(perfScale20*100)+'%'} / ${$('quality-mode').value}`;$('perf-stats23').textContent=perfText23;if(vr)xrPerf265(sampleHz);perfCPU23=perfExp23=perfSamples23=0;frameMin268=Infinity;frameMax268=frameSlow268=0;
+  perfText23=`Ver.27.3.8 | ${c.name} | ${perfFps20.toFixed(1)} FPS (${(1000/perfFps20).toFixed(1)} ms/フレーム)\nフレーム時間 最短 ${frameMin268.toFixed(1)} / 最長 ${frameMax268.toFixed(1)} ms / 50ms超 ${frameSlow268} 回（直近集計）\n主JS処理 平均 ${(perfCPU23/Math.max(1,count)).toFixed(1)} ms/フレーム / 計測処理 ${(perfExp23/Math.max(1,perfSamples23)).toFixed(1)} ms/時点\n描画 ${info?.render?.calls??'—'} calls / ${info?.render?.triangles?.toLocaleString()??'—'} 三角形（主描画）\nGPU資源 geometry ${info?.memory?.geometries??'—'} / texture ${info?.memory?.textures??'—'}\n車輪・車体バッチ ${spokeBatches2681}組 / 個別描画 ${spokeSaved2681}件削減（全モデル構造上、実描画数ではない）\n実験計測 ${sampleHz==null?'計測中':sampleHz.toFixed(1)+' Hz'}（目標10Hz） / ${vr?'XR':Math.round(perfScale20*100)+'%'} / ${$('quality-mode').value}`;$('perf-stats23').textContent=perfText23;if(vr)xrPerf265(sampleHz);perfCPU23=perfExp23=perfSamples23=0;frameMin268=Infinity;frameMax268=frameSlow268=0;
  }
  // Never resize XR framebuffers during immersive presentation. LiDAR has a separate renderer.
  if(!vr){const ratio=perfBase20*(lidarMode28?.40:perfScale20);if(Math.abs(r.getPixelRatio()-ratio)>.015)r.setPixelRatio(ratio);if(perfLastRatio23!==ratio&&expSession30&&!lidarMode28)expEvent30('RENDER_SCALE_'+Math.round(perfScale20*100),false);perfLastRatio23=ratio;}
@@ -2933,17 +3041,17 @@ function sidewalkActor28(d,a,dt){
 }
 // Native fullscreen on the document, not the A-Frame scene: overlays remain in the fullscreen subtree.
 function focusWorld28(){clearKeys8();drag13=false;if(menuOpen12||scene.is('vr-mode'))return;const el=document.activeElement;if(el&&el!==scene.canvas)el.blur?.();if(scene.canvas){scene.canvas.tabIndex=0;scene.canvas.focus({preventScroll:true});}mouseMode13();}
-$('fullscreen28').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast13('全画面非対応：ブラウザのF11を使用してください');}catch(e){toast13('全画面にできませんでした。ブラウザのF11をお試しください');}finally{focusWorld28();}};
+$('fullscreen28').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast13(isPhone2738?'この端末は全画面に対応していません':'全画面非対応：ブラウザのF11を使用してください');}catch(e){toast13(isPhone2738?'この端末では全画面にできませんでした':'全画面にできませんでした。ブラウザのF11をお試しください');}finally{focusWorld28();}};
 let fullscreenCleanBefore28=null;
 document.addEventListener('fullscreenchange',()=>{const full=!!document.fullscreenElement;$('fullscreen28').textContent=full?'⛶ 全画面解除':'⛶ 全画面';if(full&&fullscreenCleanBefore28===null){fullscreenCleanBefore28=document.body.classList.contains('clean');document.body.classList.add('clean');}else if(!full&&fullscreenCleanBefore28!==null){document.body.classList.toggle('clean',fullscreenCleanBefore28);fullscreenCleanBefore28=null;}$('hide-ui').textContent=document.body.classList.contains('clean')?'UIを表示':'UIを隠す';focusWorld28();});
-window.addEventListener('resize',()=>{if(!menuOpen12)focusWorld28();});
+window.addEventListener('resize',()=>{if(isPhone2738){clearKeys8();return;}if(!menuOpen12)focusWorld28();});
 window.addEventListener('focus',()=>{if(!menuOpen12&&!editing8(document.activeElement))focusWorld28();});
 if(navigator.xr?.isSessionSupported)navigator.xr.isSessionSupported('immersive-vr').then(ok=>{$('immersive28').hidden=!ok;$('exp-vr255').hidden=!ok;$('xr-ready265').textContent=ok?'immersive-vr 対応：VRヘッドセットから開始できます。':'このブラウザは immersive-vr 非対応です。PC体験は利用できます。';expButtons255();}).catch(()=>{$('xr-ready265').textContent='WebXRの対応確認に失敗しました。HTTPSとブラウザ設定をご確認ください。';});else $('xr-ready265').textContent='WebXR非対応またはHTTPSではありません。PC体験は利用できます。';
 $('immersive28').onclick=()=>{try{const p=xrEnter265();p?.catch?.(()=>toast13('VRを開始できませんでした'));}catch(e){toast13('VRを開始できませんでした');}};
 // V21.3: 360-degree virtual returns, independently sampled and rendered as a 3D point cloud.
 let lidarMainVisible269=true,lidarMode28=false,lidarTime28=0,lidarError28=false,lidarPrevPerspective28=null;
 function lidarRide28(){return seat13?.kind==='ride'&&seat13.a?.key==='bus'&&seat13.a.el.object3D.visible!==false&&!scene.is('vr-mode')?seat13:null;}
-function updateLidarButton28(){const ok=!!lidarRide28(),btn=$('lidar-view28');if(btn.disabled!==!ok)btn.disabled=!ok;const opacity=ok?'1':'0.55';if(btn.style.opacity!==opacity)btn.style.opacity=opacity;const label=lidarMode28?'通常視点へ戻る（K）':(ok?'バスLiDAR視点（K）':'バス乗車時のみ LiDAR視点（K）');if(btn.textContent!==label)btn.textContent=label;}
+function updateLidarButton28(){const ok=!!lidarRide28(),btn=$('lidar-view28');if(btn.disabled!==!ok)btn.disabled=!ok;const opacity=ok?'1':'0.55';if(btn.style.opacity!==opacity)btn.style.opacity=opacity;const label=isPhone2738?(lidarMode28?'通常視点へ戻る':ok?'バスLiDAR視点':'バス乗車時のみ LiDAR視点'):lidarMode28?'通常視点へ戻る（K）':(ok?'バスLiDAR視点（K）':'バス乗車時のみ LiDAR視点（K）');if(btn.textContent!==label)btn.textContent=label;}
 function setLidar28(v){
  if(v&&!lidarRide28()){toast13('LiDAR視点は自動運転バス乗車中のみ使用できます');return;}
  if(v&&!lidarMode28){lidarPrevPerspective28=perspective9;if(!perspective9)setPerspective9(1);lidarError28=false;lidarNext29=0;lidarLast29=0;lidarRate29=0;lidarData29=null;lidarWork29=null;}
@@ -3095,9 +3203,9 @@ function lidarTick28(dt){if(lidarMode28&&!lidarRide28()){setLidar28(false);retur
   if(lidarWork29&&stepLidarScan29(lidarWork29,Math.min(perfConfig23().lidarBudget,6+hz*.1))){
    const end=performance.now(),last=lidarLast29;lidarLast29=end;if(last){const rate=1000/Math.max(1,end-last);lidarRate29=lidarRate29?lidarRate29*.7+rate*.3:rate;}
    const d=lidarWork29;lidarData29={n:d.n,hits:d.hits,reflections:d.reflections,rays:d.rays,actor:d.actor};updateLidarGPU29(r,lidarData29);lidarNext29=Math.max(d.started+1000/hz,end);lidarWork29=null;
-   const rate=lidarRate29?lidarRate29.toFixed(1):'計測中';$('lidar-title28').textContent='LiDAR 360° ｜ '+d.n.toLocaleString()+'点 / '+d.hits.size+'件検知 ｜ '+rate+' Hz（実測） ｜ 左ドラッグで視点移動・Kで戻る';$('lidar-stats29').textContent='走査 '+d.rays.toLocaleString()+'方向 / 反射 '+d.n.toLocaleString()+'点（移動主体等 '+d.reflections.toLocaleString()+'点） / 実測 '+rate+' Hz';
+   const rate=lidarRate29?lidarRate29.toFixed(1):'計測中';$('lidar-title28').textContent='LiDAR 360° ｜ '+d.n.toLocaleString()+'点 / '+d.hits.size+'件検知 ｜ '+rate+(isPhone2738?' Hz':' Hz（実測） ｜ 左ドラッグで視点移動・Kで戻る');$('lidar-stats29').textContent='走査 '+d.rays.toLocaleString()+'方向 / 反射 '+d.n.toLocaleString()+'点（移動主体等 '+d.reflections.toLocaleString()+'点） / 実測 '+rate+' Hz';
   }
-  if(!lidarData29){$('lidar-title28').textContent='LiDAR 360° ｜ 初回走査中… ｜ Kで戻る';lidarData29={n:0,hits:new Map(),actor:o.own,reflections:0,rays:0};updateLidarGPU29(r,lidarData29);}
+  if(!lidarData29){$('lidar-title28').textContent=isPhone2738?'LiDAR 360° ｜ 初回走査中…':'LiDAR 360° ｜ 初回走査中… ｜ Kで戻る';lidarData29={n:0,hits:new Map(),actor:o.own,reflections:0,rays:0};updateLidarGPU29(r,lidarData29);}
   lidarDraw28(r,o);
  }catch(e){lidarError28=true;setLidar28(false);console.warn('LiDAR view disabled',e);toast13('LiDAR表示を停止しました（描画エラー）');}}
 // V22: synchronized session recorder, entirely local. One head row + visible actors per sample.
@@ -3197,7 +3305,7 @@ function expTick30(){const s=expSession30;if(!s?.active||paused||menuOpen12||sav
  const cfgKey=JSON.stringify(cfg);if(!st.conditions.has(cfgKey))st.conditions.set(cfgKey,{...cfg,first:t,last:t,n:0});const cond=st.conditions.get(cfgKey);cond.last=t;cond.n++;
  const sig=['青','黄','赤'][d.car]||'',ped=d.ped?'青':d.pedFlashing24?'青点滅':'赤',sigKey=d.name+' / '+sig+' / '+ped;
  if(sigKey!==st.lastSignal){st.signals.push([t,d.name,sig,ped]);st.lastSignal=sigKey;}
- const hr=expSet30(row('head'),{world_version:'27.3.7',xr_visibility_state:mode==='VR'?(scene.renderer?.xr?.getSession?.()?.visibilityState||'unknown'):'',document_visibility_state:document.visibilityState||'unknown',...conditionRecord250(),render_profile:perfMode23(),render_quality:$('quality-mode').value,render_scale_pct:mode==='VR'?null:Math.round((lidarMode28?.4:perfScale20)*100),fps_estimate:researchFps235,locomotion_mode:aerial?'aerial':seat13?.kind==='ride'?'ride':follow5?'follow':flight13?'flight':seat13?.kind==='bench'?'bench':view5==='chair'?'chair':view5==='child'?'child':'walk',camera_perspective:mode==='VR'?'HMD':perspectiveNames9[perspective9],event_flags:flags,tracking_valid:h?1:0,position_emulated:h?.emulated,reference_space:h?.ref,participant_district:d.name,viewpoint:mode==='VR'?'HMD':aerial?'鳥瞰':seat13?.kind==='ride'?'乗車':view5,own_mobility_id:expId30(seat13?.a?.el||follow5?.a?.el||(follow5?.human?researchRoot:null)),sim_time_s:elapsed,traffic_paused:paused?1:0,...cfg,vehicle_signal:sig,pedestrian_signal:ped,signal_snapshot_json:JSON.stringify({districts:[zones[selected]].map(z=>[z.name,z.car,z.ped?1:z.pedFlashing24?2:0,z.railClosed?1:0]),junctions:junctions15.filter(j=>j.ds.includes(zones[selected])).map(j=>[j.x,j.z,corridorAspect24(j).ns,corridorAspect24(j).ew]),target_mps:speeds})});
+ const hr=expSet30(row('head'),{world_version:'27.3.8',xr_visibility_state:mode==='VR'?(scene.renderer?.xr?.getSession?.()?.visibilityState||'unknown'):'',document_visibility_state:document.visibilityState||'unknown',...conditionRecord250(),render_profile:perfMode23(),render_quality:$('quality-mode').value,render_scale_pct:mode==='VR'?null:Math.round((lidarMode28?.4:perfScale20)*100),fps_estimate:researchFps235,locomotion_mode:aerial?'aerial':seat13?.kind==='ride'?'ride':follow5?'follow':flight13?'flight':seat13?.kind==='bench'?'bench':view5==='chair'?'chair':view5==='child'?'child':'walk',camera_perspective:mode==='VR'?'HMD':perspectiveNames9[perspective9],event_flags:flags,tracking_valid:h?1:0,position_emulated:h?.emulated,reference_space:h?.ref,participant_district:d.name,viewpoint:mode==='VR'?'HMD':aerial?'鳥瞰':seat13?.kind==='ride'?'乗車':view5,own_mobility_id:expId30(seat13?.a?.el||follow5?.a?.el||(follow5?.human?researchRoot:null)),sim_time_s:elapsed,traffic_paused:paused?1:0,...cfg,vehicle_signal:sig,pedestrian_signal:ped,signal_snapshot_json:JSON.stringify({districts:[zones[selected]].map(z=>[z.name,z.car,z.ped?1:z.pedFlashing24?2:0,z.railClosed?1:0]),junctions:junctions15.filter(j=>j.ds.includes(zones[selected])).map(j=>[j.x,j.z,corridorAspect24(j).ns,corridorAspect24(j).ew]),target_mps:speeds})});
  const vis250=hr[expIndex30.xr_visibility_state];if(mode==='VR')st.xrVisibility250.set(vis250,(st.xrVisibility250.get(vis250)||0)+1);const name250=hr[expIndex30.experiment_condition_name];st.presetNames250.add(name250||'未指定／設定変更');
  if(h){expSetVec30(hr,'head_local_',h.local);expSetVec30(hr,'head_world_',h.p);expSet30(hr,{pitch_deg:h.angles[0],yaw_deg:h.angles[1],roll_deg:h.angles[2],quaternion_x:h.q.x,quaternion_y:h.q.y,quaternion_z:h.q.z,quaternion_w:h.q.w,forward_x:h.forward.x,forward_y:h.forward.y,forward_z:h.forward.z});}
  for(const hand of ['left','right']){const p=h?.hands[hand];hr[expIndex30[hand+'_tracking']]=p?.flag||'unavailable';if(p){expSetVec30(hr,hand+'_local_',p.local);expSetVec30(hr,hand+'_world_',p.world);if(p.q)for(const k of ['x','y','z','w'])hr[expIndex30[hand+'_world_q'+k]]=p.q[k];}hr[expIndex30[hand+'_gamepad_json']]=h?.gamepads?.[hand]||'';}
@@ -3231,7 +3339,7 @@ function expBuildReport32(s,mode){const st=s.stats[mode];if(!st.n)return null;
  const table1=expTable30(['項目','記録結果'],[['参加者ID / セッション',s.id+' / '+s.token],['対象モード',mode==='VR'?'WebXR HMD':'PC仮想視点（実際の頭部計測ではない）'],['開始（JST）',new Date(Date.parse(s.wall)+st.first).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})],['計測時間',expNumber30(duration,3)+' 秒'],['種類・個体数',types.length+' 種類・'+new Set([...st.actors.values()].map(a=>a.id)).size+' 個体'],['記録状態',savePaused242?'保存時点で一時停止した記録':s.active?'記録継続中のスナップショット':'停止済み '+s.reason]]);
  const minTable=expTable30(['種類','最小中心間距離 (m)','時刻 (秒)','個体ID','最小外形近似距離 (m)','最接近時の頭部正面からの角度 (°)'],types.map(t=>[expTypes30[t.key],expNumber30(t.min),t.minT===null?'—':expNumber30(t.minT/1000,3),t.minId||'—',expNumber30(t.minSurface),expNumber30(t.bearing)]));
  const conditionRows=[...st.conditions.values()].map(c=>[expNumber30(c.first/1000,2)+' ～ '+expNumber30(c.last/1000,2),c.n,c.global_cap_kmh+' km/h',c.road_density_pct+'% / '+c.sidewalk_density_pct+'%',c.arterial_target_count,c.time_of_day+' / '+c.weather,c.human_form+' / '+c.human_role+' / '+c.human_space,c.human_target_kmh+' km/h / '+c.human_clearance_m+'m']);
- const report=`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VR混在交通 実験結果報告書 ${expEsc30(s.id)}</title><style>body{margin:0;background:#eaf0f3;color:#203442;font:14px/1.65 system-ui,sans-serif}main{max-width:930px;margin:24px auto;background:white;padding:36px;box-sizing:border-box}header{border-top:7px solid #176078;padding-top:18px}h1{font-size:28px;line-height:1.3;margin:10px 0}h2{font-size:20px;color:#176078;border-bottom:1px solid #cbdce4;padding-bottom:5px;margin:30px 0 12px}h3{font-size:15px;color:#315566}small,.muted{color:#58717d}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;overflow-wrap:anywhere}th{background:#24566b;color:white;text-align:left}td,th{padding:7px 9px;border-bottom:1px solid #dce6eb}tbody tr:nth-child(odd){background:#edf3f5}svg{width:100%;height:auto;display:block;font:11px system-ui;fill:#405763}figure{margin:14px 0;break-inside:avoid}figcaption{font-size:12px;color:#47606c;text-align:center;margin:4px 0 12px}.legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:13px;height:3px;display:inline-block}.bars{padding:10px 0}.bar{display:grid;grid-template-columns:145px 1fr 70px;gap:8px;align-items:center;margin:7px 0;font-size:12px}.bar div{height:14px;background:#e7edf0}.bar b{height:100%;display:block}.bar strong{text-align:right}.notice{background:#f1f6f8;border-left:4px solid #17738a;padding:12px}button{padding:8px 14px;background:#24566b;color:#fff;border:0;border-radius:4px;cursor:pointer}.kpi237{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kpi237 div{border:1px solid #cbdce4;padding:10px;break-inside:avoid}.kpi237 strong{display:block;font-size:19px;color:#174b70;font-variant-numeric:tabular-nums}.kpi237 small{display:block}thead{display:table-header-group}footer{border-top:1px solid #dce6eb;padding-top:12px;margin-top:25px;font-size:11px;color:#58717d}@media print{body{background:white}main{margin:0;padding:0;max-width:none}.no-print{display:none}h2,h3{break-after:avoid}tr{break-inside:avoid}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4;margin:15mm}}</style></head><body><main><header><small>樋笠ゼミ ｜ MOBILITY WORLD Ver.27.3.7 ｜ 自動集計</small><h1>VR混在交通環境における<br>人・モビリティ同時計測<br>実験結果報告書</h1><p>参加者 ${expEsc30(s.id)} ｜ ${mode==='VR'?'WebXR計測':'PC仮想計測'} ｜ 出力 ${expEsc30(new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))} JST</p></header><h2>1. 実験概要</h2><p>開始環境統一：${s.control258?.initial?'ON ／ シード：'+expEsc30(s.control258.seed)+' ／ 初期配置実績：'+expEsc30(['road','walk','arterial'].map((k,i)=>['車道','歩道','幹線'][i]+' '+(s.control258.initialState?.[k]?.[1]??'—')+'/'+(s.control258.initialState?.[k]?.[0]??'—')).join('、')):'OFF／旧記録'}。開始後の完全再現・VR姿勢は保証しません。</p>${table1}<h2>2. 実験方法・条件</h2><p>頭部位置・姿勢と表示中の移動主体を約100msごとに同一sample_idで記録。座標はm、姿勢角はYXZ順の度。WebXRでは取得可能な左右グリップ位置・姿勢を含む。PCは仮想視点。個体位置はモデル原点、外形は内蔵モデルの近似値。比較展示の静止ヒューマノイドは対象外。</p>${expTable30(['時間範囲 (秒)','時点','全体速度上限','車道 / 歩道密度','幹線目標台数','時間帯 / 天候','ヒューマノイド条件','速度 / 離隔設定'],conditionRows)}${expTable30(['描画プロファイル / 品質 / PC解像度% / 移動モード / 視点','時点数'],[...st.quality235.entries()])}<p class="muted">同一条件を集約した表。途中の切替を示す連続区間ではありません。車種別設定速度・信号はCSV参照。</p><h2>3. 主要結果・参加者の行動</h2>${expReportOverview237(st,types,mode)}<h2>4. 移動軌跡・最接近場面</h2><p>外形最小距離の小さい種類から最大3場面を掲載。近似外形を描画できるデータのみ対象。</p>${trajectory240(points,targets,expEsc30)}<h2>5. モビリティとの最接近距離</h2><figure>${expBars30(types)}<figcaption>種類別の観測最小水平中心間距離</figcaption></figure>${minTable}<p>自車・追従対象を除外。中心間距離と外形近似距離の最小時刻は異なる場合があります。頭部正面角度は眼球視線ではありません。</p><h2>6. 計測品質</h2>${expTable30(['項目','結果'],[['有効頭部 / 全時点',st.valid+' / '+st.n],['欠測時点',st.missing],['計測周期中央値 / 最大',expNumber30(median,1)+' / '+expNumber30(st.maxGap,1)+' ms'],['250ms超の間隔 / 基準空間リセット',st.gaps+' / '+st.resets+' 回'],['頭部位置推定フラグあり',st.emulated+' 時点'],['XR表示状態（visible / blurred / hidden / 不明）',mode==='VR'?['visible','visible-blurred','hidden','unknown'].map(k=>st.xrVisibility250.get(k)||0).join(' / '):'対象外'],['条件プリセット名',[...st.presetNames250].join(' / ')||'未指定'],['左コントローラー取得率',rate(st.left)],['右コントローラー取得率',rate(st.right)],['有効軌跡区間数',st.segments]])}<h2>7. 解釈上の注意・詳細分析</h2><p>記述的な観測結果です。サンプル間の真の最接近・眼球視線・危険認知・回避意図・実際の衝突や事故確率は判定しません。250ms超・座標リセット・欠測等は移動集計で接続しません。停止・加速度・横移動候補・TTC等は記録管理ページの「詳細報告書を再生成」でCSVから事後分析できます。</p><h2>付録：記録情報</h2>${expTable30(['項目','記録結果'],[['モビリティ行 / 総行数',st.rows+' / '+(st.n+st.rows)],['1時点あたりの個体数',Number.isFinite(st.minCount)?st.minCount+' ～ '+st.maxCount:'—']])}<h3>記録イベント（直近20件）</h3>${expTable30(['経過秒','イベント'],st.events.slice(-20).map(e=>[expNumber30(e[0]/1000,3),e[1]]))}<footer>元データ：参加者 ${expEsc30(s.id)} / セッション ${expEsc30(s.token)} のCSV ｜ 集計モード ${mode}</footer></main></body></html>`;
+ const report=`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VR混在交通 実験結果報告書 ${expEsc30(s.id)}</title><style>body{margin:0;background:#eaf0f3;color:#203442;font:14px/1.65 system-ui,sans-serif}main{max-width:930px;margin:24px auto;background:white;padding:36px;box-sizing:border-box}header{border-top:7px solid #176078;padding-top:18px}h1{font-size:28px;line-height:1.3;margin:10px 0}h2{font-size:20px;color:#176078;border-bottom:1px solid #cbdce4;padding-bottom:5px;margin:30px 0 12px}h3{font-size:15px;color:#315566}small,.muted{color:#58717d}table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;overflow-wrap:anywhere}th{background:#24566b;color:white;text-align:left}td,th{padding:7px 9px;border-bottom:1px solid #dce6eb}tbody tr:nth-child(odd){background:#edf3f5}svg{width:100%;height:auto;display:block;font:11px system-ui;fill:#405763}figure{margin:14px 0;break-inside:avoid}figcaption{font-size:12px;color:#47606c;text-align:center;margin:4px 0 12px}.legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:13px;height:3px;display:inline-block}.bars{padding:10px 0}.bar{display:grid;grid-template-columns:145px 1fr 70px;gap:8px;align-items:center;margin:7px 0;font-size:12px}.bar div{height:14px;background:#e7edf0}.bar b{height:100%;display:block}.bar strong{text-align:right}.notice{background:#f1f6f8;border-left:4px solid #17738a;padding:12px}button{padding:8px 14px;background:#24566b;color:#fff;border:0;border-radius:4px;cursor:pointer}.kpi237{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kpi237 div{border:1px solid #cbdce4;padding:10px;break-inside:avoid}.kpi237 strong{display:block;font-size:19px;color:#174b70;font-variant-numeric:tabular-nums}.kpi237 small{display:block}thead{display:table-header-group}footer{border-top:1px solid #dce6eb;padding-top:12px;margin-top:25px;font-size:11px;color:#58717d}@media print{body{background:white}main{margin:0;padding:0;max-width:none}.no-print{display:none}h2,h3{break-after:avoid}tr{break-inside:avoid}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{size:A4;margin:15mm}}</style></head><body><main><header><small>樋笠ゼミ ｜ MOBILITY WORLD Ver.27.3.8 ｜ 自動集計</small><h1>VR混在交通環境における<br>人・モビリティ同時計測<br>実験結果報告書</h1><p>参加者 ${expEsc30(s.id)} ｜ ${mode==='VR'?'WebXR計測':'PC仮想計測'} ｜ 出力 ${expEsc30(new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))} JST</p></header><h2>1. 実験概要</h2><p>開始環境統一：${s.control258?.initial?'ON ／ シード：'+expEsc30(s.control258.seed)+' ／ 初期配置実績：'+expEsc30(['road','walk','arterial'].map((k,i)=>['車道','歩道','幹線'][i]+' '+(s.control258.initialState?.[k]?.[1]??'—')+'/'+(s.control258.initialState?.[k]?.[0]??'—')).join('、')):'OFF／旧記録'}。開始後の完全再現・VR姿勢は保証しません。</p>${table1}<h2>2. 実験方法・条件</h2><p>頭部位置・姿勢と表示中の移動主体を約100msごとに同一sample_idで記録。座標はm、姿勢角はYXZ順の度。WebXRでは取得可能な左右グリップ位置・姿勢を含む。PCは仮想視点。個体位置はモデル原点、外形は内蔵モデルの近似値。比較展示の静止ヒューマノイドは対象外。</p>${expTable30(['時間範囲 (秒)','時点','全体速度上限','車道 / 歩道密度','幹線目標台数','時間帯 / 天候','ヒューマノイド条件','速度 / 離隔設定'],conditionRows)}${expTable30(['描画プロファイル / 品質 / PC解像度% / 移動モード / 視点','時点数'],[...st.quality235.entries()])}<p class="muted">同一条件を集約した表。途中の切替を示す連続区間ではありません。車種別設定速度・信号はCSV参照。</p><h2>3. 主要結果・参加者の行動</h2>${expReportOverview237(st,types,mode)}<h2>4. 移動軌跡・最接近場面</h2><p>外形最小距離の小さい種類から最大3場面を掲載。近似外形を描画できるデータのみ対象。</p>${trajectory240(points,targets,expEsc30)}<h2>5. モビリティとの最接近距離</h2><figure>${expBars30(types)}<figcaption>種類別の観測最小水平中心間距離</figcaption></figure>${minTable}<p>自車・追従対象を除外。中心間距離と外形近似距離の最小時刻は異なる場合があります。頭部正面角度は眼球視線ではありません。</p><h2>6. 計測品質</h2>${expTable30(['項目','結果'],[['有効頭部 / 全時点',st.valid+' / '+st.n],['欠測時点',st.missing],['計測周期中央値 / 最大',expNumber30(median,1)+' / '+expNumber30(st.maxGap,1)+' ms'],['250ms超の間隔 / 基準空間リセット',st.gaps+' / '+st.resets+' 回'],['頭部位置推定フラグあり',st.emulated+' 時点'],['XR表示状態（visible / blurred / hidden / 不明）',mode==='VR'?['visible','visible-blurred','hidden','unknown'].map(k=>st.xrVisibility250.get(k)||0).join(' / '):'対象外'],['条件プリセット名',[...st.presetNames250].join(' / ')||'未指定'],['左コントローラー取得率',rate(st.left)],['右コントローラー取得率',rate(st.right)],['有効軌跡区間数',st.segments]])}<h2>7. 解釈上の注意・詳細分析</h2><p>記述的な観測結果です。サンプル間の真の最接近・眼球視線・危険認知・回避意図・実際の衝突や事故確率は判定しません。250ms超・座標リセット・欠測等は移動集計で接続しません。停止・加速度・横移動候補・TTC等は記録管理ページの「詳細報告書を再生成」でCSVから事後分析できます。</p><h2>付録：記録情報</h2>${expTable30(['項目','記録結果'],[['モビリティ行 / 総行数',st.rows+' / '+(st.n+st.rows)],['1時点あたりの個体数',Number.isFinite(st.minCount)?st.minCount+' ～ '+st.maxCount:'—']])}<h3>記録イベント（直近20件）</h3>${expTable30(['経過秒','イベント'],st.events.slice(-20).map(e=>[expNumber30(e[0]/1000,3),e[1]]))}<footer>元データ：参加者 ${expEsc30(s.id)} / セッション ${expEsc30(s.token)} のCSV ｜ 集計モード ${mode}</footer></main></body></html>`;
  return report;
 }
 function expInit30(){expReady255=true;expUI30();}
@@ -3244,7 +3352,7 @@ async function archivePut32(meta,files){const db=await archiveDB32();try{await n
 let archiveBusy32=false;
 function expChooseId32(){expFlush23();const s=expSession30;if(!s?.seq||ghBusy31||archiveBusy32)return null;const raw=prompt('保存する参加者IDを入力してください（半角英数字・ハイフン（-）・アンダースコア（_）の1〜20文字（大文字・小文字を区別））',s.id);if(raw===null)return null;const id=raw.trim();if(!/^[A-Za-z0-9_-]{1,20}$/.test(id)){alert('参加者IDは半角英数字・ハイフン（-）・アンダースコア（_）の1〜20文字（大文字・小文字を区別）で入力してください');return null;}if(id!==s.id){if(s.savedSeq||s.idLocked32){alert('このセッションは既にID '+s.id+' で保存されています。別の参加者は新規計測を開始してください。');return null;}s.chunks=s.chunks.map(c=>c.replace(/^[A-Za-z0-9_-]{1,20},/gm,id+','));s.chars=s.chunks.reduce((n,c)=>n+c.length,0);s.id=id;$('exp-id30').value=id;expUI30();}return s;}
 function expReport30(){const s=expChooseId32();if(!s)return;const mode=s.stats.VR.n?'VR':'PC',report=expBuildReport32(s,mode);if(!report){toast13('選択したモードの記録がありません');return;}expDownload30(new Blob([report],{type:'text/html;charset=utf-8'}),'VR_report_'+s.id+'_'+mode+'_'+s.token+'.html');s.idLocked32=true;toast13('実験報告書を作成しました');}
-function archiveSnapshot32(s){const savedAt=new Date().toISOString(),snapshot=savedAt.replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8),folder='experiment-data/'+s.id+'/'+s.token+'/'+snapshot;const files=ghParts31(s.chunks).map((blob,i,arr)=>({blob,name:'VR_mobility_'+s.id+(arr.length>1?'_part'+String(i+1).padStart(3,'0'):'')+'.csv',kind:'csv'}));for(const mode of ['VR','PC']){const report=expBuildReport32(s,mode);if(report)files.push({name:'VR_report_'+s.id+'_'+mode+'.html',kind:'report',mode,blob:new Blob([report],{type:'text/html;charset=utf-8'})});}const meta={schema:1,worldVersion:'27.3.7',csvColumns:expHeader30.length,key:folder,participantId:s.id,sessionId:s.token,savedAt,startedAt:s.wall,rows:s.rows,samples:s.seq,vrSamples:s.stats.VR.n,pcSamples:s.stats.PC.n,files:files.map(f=>({name:f.name,kind:f.kind,mode:f.mode||'',size:f.blob.size}))};return {meta,files};}
+function archiveSnapshot32(s){const savedAt=new Date().toISOString(),snapshot=savedAt.replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,8),folder='experiment-data/'+s.id+'/'+s.token+'/'+snapshot;const files=ghParts31(s.chunks).map((blob,i,arr)=>({blob,name:'VR_mobility_'+s.id+(arr.length>1?'_part'+String(i+1).padStart(3,'0'):'')+'.csv',kind:'csv'}));for(const mode of ['VR','PC']){const report=expBuildReport32(s,mode);if(report)files.push({name:'VR_report_'+s.id+'_'+mode+'.html',kind:'report',mode,blob:new Blob([report],{type:'text/html;charset=utf-8'})});}const meta={schema:1,worldVersion:'27.3.8',csvColumns:expHeader30.length,key:folder,participantId:s.id,sessionId:s.token,savedAt,startedAt:s.wall,rows:s.rows,samples:s.seq,vrSamples:s.stats.VR.n,pcSamples:s.stats.PC.n,files:files.map(f=>({name:f.name,kind:f.kind,mode:f.mode||'',size:f.blob.size}))};return {meta,files};}
 // Compress only a saved snapshot, not the live 10Hz recording. Preserve raw CSV exports.
 async function archiveCompress232(pack,enabled=$('exp-gzip232').checked){
  if(!enabled||typeof CompressionStream!=='function'||typeof DecompressionStream!=='function')return pack;
@@ -3429,9 +3537,183 @@ function initPreset250(){try{const a=JSON.parse(localStorage.getItem(presetKey25
 
 function initControls258(){$('exp-seed-random263').onclick=()=>{$('exp-seed263').value=crypto.getRandomValues(new Uint32Array(1))[0];};const sel=$('district-select258');for(const d of zones)sel.add(new Option(d.name,String(d.i)));sel.value=String(selected);districtRefresh258();sel.onchange=districtRefresh258;$('district-enable258').onchange=()=>{if(!districtValues258)districtValues258=zones.map(()=>[+$('traffic-road20').value,+$('traffic-walk20').value]);districtRefresh258();densityChange20();};for(const [id,i] of [['district-road258',0],['district-walk258',1]])$(id).oninput=()=>{if(!districtValues258)districtValues258=zones.map(()=>[+$('traffic-road20').value,+$('traffic-walk20').value]);districtValues258[+sel.value][i]=+$(id).value;districtRefresh258();densityChange20();};$('district-reset258').onclick=()=>{districtValues258=zones.map(()=>[+$('traffic-road20').value,+$('traffic-walk20').value]);districtRefresh258();densityChange20();};const guard=e=>{if(!expLocked258())return;const t=e.target;if(!t?.closest)return;const el=t.closest('button,input,select');if(!el)return;if(el.id==='pause'||el.id==='exp-new30'||el.id==='exp-records32'||el.id==='menu-save32')return;if(el.closest('#panel,#map,#human-ui')||['aerial','street','view-mode','presetApply250','presetStart250','presetImport250','district-enable258'].includes(el.id)){e.preventDefault();e.stopImmediatePropagation();toast13('研究計測中は実験条件を変更できません');}};for(const ev of ['click','pointerdown','keydown','wheel','input','change'])document.addEventListener(ev,guard,true);}
 function initialMix2661(storeHome=false){for(const d of zones)for(const a of d.actors){if(!a.mixNew2661)continue;const p=a.el.object3D.position,yaw=a.el.object3D.rotation.y;let spot=null;if(!roadBlocked14(d,a,p,yaw)&&!reservedSpot25(d,a,p,yaw))spot={z:p.z};else spot=spot20(d,a,a.lane);if(!spot){a.densityOff20=true;a.el.object3D.visible=false;continue;}spawn11(a.el,a.x,a.y,spot.z,0,a.dir);if(storeHome){a.initial=spot.z;homes14.get(a).initial=spot.z;}}}
-function start(){baseParked263=new Map(zones.map(d=>[d,(d.parked10||[]).map(el=>({el,p:el.object3D.position.clone(),yaw:el.object3D.rotation.y}))]));freezeStatic262();select(0);visibility();environment5();for(const d of zones){for(const a of d.actors)spawn11(a.el,a.x,a.y,a.initial,0,a.dir);resetCross2737(d);updateSignal(d,0);updateRail(d,0);}initialMix2661(true);densityChange20();updateJunctions15();updateLidarButton28();initPreset250();initControls258();expInit30();initG12731();initKyoto270();loadCBR2733();loadDelivery2734();loadGR2735();}
+// Phone input shares the movement, collision, camera and research rules with the desktop.
+// Keep pointer ownership separate from keyboard state: releasing one finger never clears another.
+function mountPhone2738(){
+ const canvas=scene.canvas,body=document.body,root=document.createElement('div');
+ root.id='phone2738';
+ const icon=(path,angle=0,size=20)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path transform="rotate('+angle+' 12 12)" d="'+path+'"/></svg>';
+ const arrow=a=>icon('M5 14l7-7 7 7',a,26);
+ const eye=icon('M2 12Q12 -2 22 12Q12 26 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12',0,18);
+ const action=(id,text,style='',desc='')=>'<button type="button" data-do="'+id+'" class="'+style+'"'+(desc?' aria-label="'+desc+'"':'')+'>'+text+'</button>';
+ const hold=(code,text,label,style='')=>'<button type="button" data-hold="'+code+'" aria-label="'+label+'" class="'+style+'">'+text+'</button>';
+ root.innerHTML='<div id="ph-back" hidden></div><nav id="ph-tools" aria-label="ワールド操作">'+
+ '<button id="ph-hud" type="button" aria-expanded="false" aria-controls="hud">'+icon('M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16')+'地区・実験</button>'+
+ '<button id="ph-panel" type="button" aria-expanded="false" aria-controls="panel">'+icon('M3 7h6m4 0h8M3 17h10m4 0h4M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0')+'設定</button>'+
+ '<button type="button" id="ph-menu" aria-label="ゲームメニュー">'+icon('M4 6h16M4 12h16M4 18h16')+'</button></nav>'+
+ '<div id="ph-move"><div id="ph-pad" role="group" aria-label="移動">'+hold('KeyW',arrow(0),'前進')+hold('KeyA',arrow(-90),'左へ移動')+hold('KeyD',arrow(90),'右へ移動')+hold('KeyS',arrow(180),'後退')+'</div>'+
+ '<div class="ph-stack" id="ph-left"></div><div class="ph-stack" id="ph-actions"></div></div>';
+ body.append(root);
+ const pad=$('ph-pad'),left=$('ph-left'),right=$('ph-actions'),moves=$('ph-move'),pressed=new Map(),held=new Set();
+ let look=null,sheet='',lastMode='',lastBusy=false,lastVR=false;
+ const blocked=()=>menuOpen12||scene.is('vr-mode')||!!sheet||!!expCountdown258||savePaused242||body.classList.contains('fullclean13');
+ function refresh(){
+  const oldSpace=held.has('Space');held.clear();
+  for(const p of pressed.values())for(const k of p.keys)held.add(k);
+  if(oldSpace&&!held.has('Space')&&spaceHeld15){spaceHeld15=false;spaceReleased15=Number.isFinite(lastSpace13);}
+  for(const b of moves.querySelectorAll('[data-hold]'))b.classList.toggle('held',held.has(b.dataset.hold));
+ }
+ function release(){
+  look=null;
+  if(pressed.size){pressed.clear();refresh();}
+ }
+ function openSheet(which){
+  release();clearKeys8();sheet=which;
+  for(const id of ['hud','panel']){
+   const on=id===which;body.classList.toggle('ph-'+id,on);
+   $('ph-'+id).setAttribute('aria-expanded',String(on));if(on)$(id).open=true;
+  }
+  $('ph-back').hidden=!which;
+  if(!which&&document.activeElement?.closest?.('#panel,#hud'))document.activeElement.blur();
+ }
+ for(const id of ['hud','panel'])$('ph-'+id).onclick=()=>openSheet(sheet===id?'':id);
+ $('ph-back').onclick=()=>openSheet('');
+ $('ph-menu').onclick=()=>{openSheet('');openMenu12();};
+ $('panel').querySelector('.buttons').after($('fullscreen28'),$('immersive28'));
+ if(!document.documentElement.requestFullscreen)$('fullscreen28').hidden=true;
+ $('hud').addEventListener('click',e=>{
+  if(e.target.closest('#map button,#aerial,#street,#presetStart250,#exp-new30')&&!menuOpen12)openSheet('');
+ });
+ $('panel').addEventListener('click',e=>{
+  if(e.target.closest('#drive14,#aerial,#street,#lidar-view28,#perspective-toggle,#fullscreen28,#immersive28,#demo13,#reset')&&!menuOpen12)openSheet('');
+ });
+ $('menu-home12').querySelector('.menu-note12').textContent='メニューを開いている間は移動と交通が停止します。';
+ $('menu-help12').insertAdjacentHTML('afterbegin','<section id="ph-help"><h2>スマホの操作方法</h2><p><b>移動と視点</b><br>左の方向ボタンを押したまま指をずらすと斜めにも進めます。背景をスワイプして見回し、「視点」でカメラを切り替えます。</p><p><b>歩行と飛行</b><br>方向ボタンと「走る」を同時に長押しすると走ります。「ジャンプ」をすばやく2回押すと飛行に切り替わります。</p><p><b>乗車と運転</b><br>車両に近づいて「乗る」を押します。「設定」から試乗もできます。左右でハンドルを切りながら、アクセル・ブレーキ・後退を長押しします。停止後に「降車」か「自動」を選べます。</p><p><b>対象の選択</b><br>中央の＋を対象に合わせ、背景をタップします。配送ロボットのふたも開閉できます。地区の切り替えや計測は「地区・実験」から操作します。</p></section>');
+ function sync(){
+  const vr=scene.is('vr-mode'),busy=!!(savePaused242||expCountdown258);
+  if(vr!==lastVR){lastVR=vr;body.classList.toggle('ph-vr',vr);openSheet('');}
+  if(busy!==lastBusy){lastBusy=busy;body.classList.toggle('ph-busy',busy);release();}
+  if(sheet&&(menuOpen12||expCountdown258))openSheet('');
+  const ride=seat13?.kind==='ride',manual=ride&&!!seat13.a.manual14;
+  const mode=ride?(manual?'drive':'auto')+seat13.a.key+(lidarMode28?'scan':'')+(expLocked258()?'lock':''):
+    seat13?'sit':aerial?'aerial':follow5?'follow':flight13?'fly':view5;
+  if(mode===lastMode)return;
+  lastMode=mode;release();root.dataset.mode=mode;
+  pad.hidden=!!(seat13||follow5);left.hidden=!manual;
+  const view=action('view',eye+'視点','','視点切替'),leave=action('use','降車'),go=action('back','歩行へ','primary');
+  let l='',r='';
+  if(ride){
+   if(seat13.a.key==='bus'&&!expLocked258())r+=action('lidar',lidarMode28?'通常視点':'LiDAR','ph-wide');
+   if(manual){
+    l=view+hold('KeyS','後退','後退')+hold('KeyA',arrow(-90),'左に曲がる','pedal')+hold('KeyD',arrow(90),'右に曲がる','pedal');
+    r+=action('driver','自動')+leave+hold('Space','ブレーキ','ブレーキ','brake pedal')+hold('KeyW','アクセル','アクセル','primary pedal');
+   }else r+=view+leave+(driveKeys14.has(seat13.a.key)?action('driver','手動運転','primary ph-wide'):'');
+  }else if(seat13)r=action('use','立つ','primary ph-wide');
+  else if(aerial||flight13)r=(aerial?go:action('land','飛行終了','ph-wide'))+hold('KeyC','下降','下降')+hold('Space','上昇','上昇','primary');
+  else if(follow5)r=view+go;
+  else{
+   r=view+(view5==='walk'?hold('ShiftLeft','走る','走る')+hold('Space','ジャンプ','ジャンプ'):'')+action('use','乗る','primary');
+  }
+  left.innerHTML=l;right.innerHTML=r;
+ }
+ function hint(t){
+  if(seat13)return seat13.kind==='ride'?(seat13.a.manual14?'手動':'自動')+'　'+(seat13.a.v*3.6).toFixed(0)+' km/h':'';
+  if(follow5||aerial||flight13)return '';
+  const use=right.querySelector('[data-do="use"]');
+  const lift=physics10?.grounded&&Math.abs(physics10.y-liftY13)<.06&&footprint10(physics10.x,physics10.z,physics10.config.w,boxLift13());
+  const label=lift?'昇降':isDelivery2734(t)?(selectedObject13?.a===t.a?'閉じる':'開く'):t&&!t.a&&t.action?'使う':t&&!t.action?'詳細':'乗る';
+  if(use&&use.textContent!==label)use.textContent=label;
+  return lift?'リフト':t?.name||'';
+ }
+ function dpad(e,rect){
+  const x=(e.clientX-rect.left)/rect.width*2-1,y=(e.clientY-rect.top)/rect.height*2-1;
+  if(Math.max(Math.abs(x),Math.abs(y))>1.55||Math.hypot(x,y)<.21)return [];
+  const keys=[];
+  if(Math.abs(x)>.46*Math.abs(y))keys.push(x>0?'KeyD':'KeyA');
+  if(Math.abs(y)>.46*Math.abs(x))keys.push(y>0?'KeyS':'KeyW');
+  return keys;
+ }
+ moves.addEventListener('pointerdown',e=>{
+  if(blocked()||e.button!==0)return;
+  const btn=e.target.closest('[data-hold]'),onPad=pad.contains(e.target);
+  if(!onPad&&!btn)return;
+  e.preventDefault();
+  const rect=(onPad?pad:btn).getBoundingClientRect(),code=btn?.dataset.hold;
+  const keys=onPad?dpad(e,rect):[code];
+  pressed.set(e.pointerId,{rect,onPad,code,keys});
+  moves.setPointerCapture(e.pointerId);
+  if(code==='Space'&&!held.has(code)&&!seat13&&!flight13&&!aerial)pressSpace15(performance.now());
+  refresh();sync();
+ });
+ moves.addEventListener('pointermove',e=>{
+  const p=pressed.get(e.pointerId);if(!p)return;
+  const b=p.rect;
+  const next=p.onPad?dpad(e,b):e.clientX>b.left-10&&e.clientX<b.right+10&&e.clientY>b.top-10&&e.clientY<b.bottom+10?[p.code]:[];
+  if(p.keys.join()!==next.join()){p.keys=next;refresh();}
+ });
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])moves.addEventListener(type,e=>{
+  if(pressed.delete(e.pointerId))refresh();
+ });
+ moves.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]');if(!b||blocked())return;
+  switch(b.dataset.do){
+   case 'view':cyclePerspective9();break;
+   case 'use':{
+    const t=target13();
+    if(!seat13&&isDelivery2734(t))selectDelivery2734(t);
+    else if(!seat13&&t&&!t.action&&b.textContent==='詳細')info13(t);
+    else interact13();break;
+   }
+   case 'driver':toggleDriver14();break;
+   case 'back':if(!expLocked258())select(selected);break;
+   case 'land':toggleFlight13();break;
+   case 'lidar':if(!expLocked258())toggleLidar28();break;
+  }
+  sync();
+ });
+ root.addEventListener('contextmenu',e=>e.preventDefault());
+ canvas.addEventListener('pointerdown',e=>{
+  if(blocked()||look||e.button!==0)return;
+  e.preventDefault();canvas.setPointerCapture(e.pointerId);
+  look={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false,t:performance.now()};
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(look?.id!==e.pointerId||blocked())return;
+  const dx=e.clientX-look.x,dy=e.clientY-look.y;
+  if(!look.drag&&Math.hypot(dx,dy)<4)return;
+  const lc=player.components['look-controls'],p=player.object3D.rotation;
+  const scale=2.25/Math.max(320,Math.min(innerWidth,innerHeight))*prefs13.sensitivity/100;
+  orient((lc?.yawObject?.rotation.y??p.y)-dx*scale,clamp((lc?.pitchObject?.rotation.x??p.x)-dy*scale,-1.56,1.56));
+  look.x=e.clientX;look.y=e.clientY;look.drag=true;
+ });
+ canvas.addEventListener('pointerup',e=>{
+  if(look?.id!==e.pointerId)return;
+  const tap=!look.drag&&Math.hypot(e.clientX-look.x,e.clientY-look.y)<6&&performance.now()-look.t<480;
+  look=null;if(tap&&!blocked())selectObject13();
+ });
+ for(const type of ['pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(look?.id===e.pointerId)look=null;});
+ for(const type of ['pagehide','orientationchange'])window.addEventListener(type,clearKeys8);
+ for(const type of ['enter-vr','exit-vr'])scene.addEventListener(type,sync);
+ // The default portrait frustum is narrower than the entrance boards.
+ // Resize the display mesh only, leaving the signpost, player and experiment coordinates unchanged.
+ const boards=zones.map(d=>d.scenery.getObjectByName('district-sign-'+d.i));
+ function fitEntrance(){
+  const aspect=innerWidth/Math.max(1,innerHeight);
+  boards.forEach((m,i)=>{
+   if(!m)return;
+   const scale=aspect>=1||scene.is('vr-mode')?1:clamp(aspect*(i===0?1.50:1.15),i===0?.58:.40,1);
+   m.scale.set(scale,Math.max(scale,.64),1);
+   m.updateMatrix();m.matrixWorld.multiplyMatrices(m.parent.matrixWorld,m.matrix);
+  });
+ }
+ window.addEventListener('resize',fitEntrance);
+ for(const type of ['enter-vr','exit-vr'])scene.addEventListener(type,fitEntrance);
+ fitEntrance();sync();return {held,release,sync,hint};
+}
+
+function start(){baseParked263=new Map(zones.map(d=>[d,(d.parked10||[]).map(el=>({el,p:el.object3D.position.clone(),yaw:el.object3D.rotation.y}))]));freezeStatic262();select(0);visibility();environment5();for(const d of zones){for(const a of d.actors)spawn11(a.el,a.x,a.y,a.initial,0,a.dir);resetCross2737(d);updateSignal(d,0);updateRail(d,0);}initialMix2661(true);densityChange20();updateJunctions15();updateLidarButton28();initPreset250();initControls258();expInit30();initG12731();initKyoto270();loadCBR2733();loadDelivery2734();loadGR2735();if(isPhone2738&&!phone2738)phone2738=mountPhone2738();}
 if(scene.hasLoaded)start();else scene.addEventListener('loaded',start,{once:true});
-AFRAME.registerComponent('world-simulation',{tick(time,ms){if(!scene.hasLoaded||!ms)return;xrTick265(Math.min(ms/1000,.05));expControlTick258();if(expSession30?.active&&expSession30.control258?.initial&&expSession30.seq===0&&!paused&&!menuOpen12&&!savePaused242){try{expTick30();}catch(e){expSession30.active=false;expSession30.reason='初期計測エラー：'+e.message;expUI30();}return;}if(menuOpen12||savePaused242||expCountdown258||paused&&expSession30?.active)return;const cpuStart23=performance.now();const dt=Math.min(ms/1000,.05);try{performanceTick20(ms);}catch(e){if(!perfFault20){perfFault20=true;console.warn('FPS optimization disabled',e);}}if(!paused){elapsed+=dt;for(const d of [zones[selected]]){updateRail(d,elapsed);updateSignal(d,dt);}returnTick264(dt);roadIndexStart257();try{for(const d of [zones[selected]]){updateActors(d,dt);for(const l of d.lidars)l.scan.object3D.rotation.y+=dt*2.5;}}finally{roadIndexEnd257();}finishTransfers14();dispatchConnectors26();updateJunctions15();researchTick(dt);try{densityTick20(dt);trainTick20();}catch(e){if(!densityFault20){densityFault20=true;console.warn('Traffic density update disabled',e);}}}if(!paused)driverTick14(dt);interactionTick13(dt);viewTick5(dt);movementTick8(dt);cameraTick9(dt);cameraEffects13(dt);uiTick13(dt);environmentTick5(dt,ms);tick6(dt);if(replacements6.size){turnWheels269();stepDelivery2734(dt);}updateCockpit16(Math.min(ms/1000,.15));lidarTick28(ms/1000);try{expTick30();}catch(e){if(expSession30){expSession30.active=false;expSession30.reason='計測エラー：'+e.message;expUI30();}console.warn('Experiment recorder stopped:',e);}perfCPU23+=performance.now()-cpuStart23;hudTime+=dt;if(hudTime>.3){hudTime=0;researchStatus();const d=zones[selected];const cv=trafficCoverage256(),here=cv.get(d).local;$('coverage256').textContent=`現在地区の車道：北側 ${here[0]}台 / 南側 ${here[1]}台 / 折返し中 ${cv.get(d).turning}台`;const waiting25=d.actors.filter(a=>networkActor14(a)&&!a.route14&&!a.manual14&&!a.densityOff20&&a.el.object3D.position.z*a.dir>=endStop24(a)-.01&&junctionAspect24(d,a.dir)===0&&speeds[a.key]>0);const reasons25=[...new Set(waiting25.map(a=>a.waitReason25).filter(Boolean))];$('net14').textContent='地区内循環 / 折返し中 '+cv.get(d).turning+' 台'+(waiting25.length?'\n現在地区の青信号待機 '+waiting25.length+' 台：'+(reasons25.join('・')||'進入確認'):'');$('status').textContent=`${paused?'停止中':'走行中'} / ${Math.floor(elapsed)}秒\n現在地：${d.name}　車両信号：${['青','黄','赤'][d.car]||'青'}\n歩行者信号：${d.ped?'青':d.pedFlashing24?'青点滅':'赤'}${d.signalWait2681?'（'+d.signalWait2681+'）':''}${d.train?'　踏切：'+(d.railClosed?'閉':'開'):''}\n地区内の移動主体：${d.actors.filter(a=>!a.densityOff20&&a.el.object3D.visible).length+(d.cross?1:0)+(d.train?.object3D.visible?1:0)}体`;}}});scene.setAttribute('world-simulation','');
+AFRAME.registerComponent('world-simulation',{tick(time,ms){if(!scene.hasLoaded||!ms)return;xrTick265(Math.min(ms/1000,.05));expControlTick258();phone2738?.sync();if(expSession30?.active&&expSession30.control258?.initial&&expSession30.seq===0&&!paused&&!menuOpen12&&!savePaused242){try{expTick30();}catch(e){expSession30.active=false;expSession30.reason='初期計測エラー：'+e.message;expUI30();}return;}if(menuOpen12||savePaused242||expCountdown258||paused&&expSession30?.active)return;const cpuStart23=performance.now();const dt=Math.min(ms/1000,.05);try{performanceTick20(ms);}catch(e){if(!perfFault20){perfFault20=true;console.warn('FPS optimization disabled',e);}}if(!paused){elapsed+=dt;for(const d of [zones[selected]]){updateRail(d,elapsed);updateSignal(d,dt);}returnTick264(dt);roadIndexStart257();try{for(const d of [zones[selected]]){updateActors(d,dt);for(const l of d.lidars)l.scan.object3D.rotation.y+=dt*2.5;}}finally{roadIndexEnd257();}finishTransfers14();dispatchConnectors26();updateJunctions15();researchTick(dt);try{densityTick20(dt);trainTick20();}catch(e){if(!densityFault20){densityFault20=true;console.warn('Traffic density update disabled',e);}}}if(!paused)driverTick14(dt);interactionTick13(dt);viewTick5(dt);movementTick8(dt);cameraTick9(dt);cameraEffects13(dt);uiTick13(dt);environmentTick5(dt,ms);tick6(dt);if(replacements6.size){turnWheels269();stepDelivery2734(dt);}updateCockpit16(Math.min(ms/1000,.15));lidarTick28(ms/1000);try{expTick30();}catch(e){if(expSession30){expSession30.active=false;expSession30.reason='計測エラー：'+e.message;expUI30();}console.warn('Experiment recorder stopped:',e);}perfCPU23+=performance.now()-cpuStart23;hudTime+=dt;if(hudTime>.3){hudTime=0;researchStatus();const d=zones[selected];const cv=trafficCoverage256(),here=cv.get(d).local;$('coverage256').textContent=`現在地区の車道：北側 ${here[0]}台 / 南側 ${here[1]}台 / 折返し中 ${cv.get(d).turning}台`;const waiting25=d.actors.filter(a=>networkActor14(a)&&!a.route14&&!a.manual14&&!a.densityOff20&&a.el.object3D.position.z*a.dir>=endStop24(a)-.01&&junctionAspect24(d,a.dir)===0&&speeds[a.key]>0);const reasons25=[...new Set(waiting25.map(a=>a.waitReason25).filter(Boolean))];$('net14').textContent='地区内循環 / 折返し中 '+cv.get(d).turning+' 台'+(waiting25.length?'\n現在地区の青信号待機 '+waiting25.length+' 台：'+(reasons25.join('・')||'進入確認'):'');$('status').textContent=`${paused?'停止中':'走行中'} / ${Math.floor(elapsed)}秒\n現在地：${d.name}　車両信号：${['青','黄','赤'][d.car]||'青'}\n歩行者信号：${d.ped?'青':d.pedFlashing24?'青点滅':'赤'}${d.signalWait2681?'（'+d.signalWait2681+'）':''}${d.train?'　踏切：'+(d.railClosed?'閉':'開'):''}\n地区内の移動主体：${d.actors.filter(a=>!a.densityOff20&&a.el.object3D.visible).length+(d.cross?1:0)+(d.train?.object3D.visible?1:0)}体`;}}});scene.setAttribute('world-simulation','');
 })();
 </script>
 
